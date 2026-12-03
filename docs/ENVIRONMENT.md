@@ -13,11 +13,13 @@ Le "Decisioni da concordare" dell'audit riguardano la pipeline storica della tes
 | Strumento | Stato verificato il 3 dicembre 2026 |
 |---|---|
 | Claude Code | Estensione VS Code ufficiale, autenticazione Claude Pro. CLI non presente nel `PATH` |
-| Git | 2.43.0. Autenticazione SSH GitHub funzionante. L'identità è configurata solo localmente in ciascuna repository |
+| Git | 2.43.0. Autenticazione SSH GitHub funzionante. L'identità è configurata solo localmente in ciascuna repository: email globale nella repository privata, indirizzo GitHub noreply nei fork pubblici |
 | Python | `python3` 3.12 di sistema. Gli ambienti della tesi useranno `venv` dentro le repository |
 | Docker | Presente. Permessi d'uso non verificati |
 | Node.js | Assente. Il controllo JavaScript della CI di DAGonWeb non è eseguibile localmente |
 | GitHub CLI, `uv` | Non installati per decisione |
+
+Privacy dell'account Claude (Step 15): "Location metadata" e "Help improve our AI models" sono disattivate.
 
 ## Vincoli
 

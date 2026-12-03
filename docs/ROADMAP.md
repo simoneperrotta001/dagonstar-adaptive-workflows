@@ -7,10 +7,10 @@ Ogni step richiede l'autorizzazione esplicita dell'utente. I criteri di accettaz
 | Step | Attività | Stato |
 |---|---|---|
 | 14 | Autenticazione GitHub SSH | Completato |
-| 15 | Privacy e permessi iniziali | Esiti da documentare. Restano da verificare i permessi delle trascrizioni e le impostazioni di privacy dell'account |
+| 15 | Privacy e permessi iniziali | Completato: impostazioni di privacy dell'account Claude disattivate. I permessi delle trascrizioni locali restano da verificare nello Step 22 |
 | 16 | Migrazione e pianificazione Claude Code | Completato il 3 dicembre 2026, piano approvato con precisazioni |
-| 17 | Inizializzazione della repository privata | In corso |
-| 18 | Clonazione dei fork e configurazione `origin`/`upstream` | Da avviare |
+| 17 | Inizializzazione della repository privata | Completato il 3 dicembre 2026, primo commit `e289595` |
+| 18 | Clonazione dei fork e configurazione `origin`/`upstream` | Completato il 3 dicembre 2026, approvato |
 | 19 | Struttura professionale, branching e worktree | Da avviare |
 | 20 | Architettura multi-agente e subagenti | Da avviare |
 | 21 | Skills, hooks, rules e permessi granulari | Da avviare |

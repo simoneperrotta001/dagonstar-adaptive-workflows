@@ -43,12 +43,22 @@
 | Nota nella memoria locale di Claude Code mantenuta. La documentazione versionata resta la fonte ufficiale. Gestione della memoria automatica nello Step 22 | Separare preferenze operative locali e decisioni condivise |
 | Primo commit e primo push autorizzati solo per la repository privata | Approvazione esplicita dell'utente |
 
+## Decisioni approvate il 3 dicembre 2026 (Step 15 e Step 18)
+
+| Decisione | Motivazione o provenienza |
+|---|---|
+| Disattivate le impostazioni dell'account Claude "Location metadata" e "Help improve our AI models" | Step 15, eseguito e confermato dall'utente |
+| Fork clonati via SSH in `dagonstar/` e `DAGonWeb/`; `upstream` in HTTPS solo per il fetch, con push URL non valido | Protezione contro push accidentali verso le repository ufficiali |
+| `user.email` locale dei fork uguale all'indirizzo GitHub noreply dell'account | Preferenza dell'utente: non esporre l'email personale nei commit pubblici. Indirizzo ricavato dall'ID pubblico dell'account con il formato documentato da GitHub. L'utente ha confermato che coincide con quello delle impostazioni GitHub |
+| I divieti espliciti valgono anche per simulazioni e `--dry-run`. Regola aggiunta ad [AGENTS.md](../AGENTS.md) | Nello Step 18 è stato eseguito un `git push --dry-run upstream` nonostante il divieto. Si è fermato localmente senza effetti, ma resta una deviazione |
+| Esclusioni locali in `.git/info/exclude` dei fork per file personali di Claude Code, worktree e ambienti virtuali | Non modificare i file ufficiali dei fork |
+| Riferimento scientifico iniziale: DAGonStar `c5ae84a`, DAGonWeb `efcf77b` (baseline DAGonWeb con DAGonStar `f62ceea`) | SHA concordati e verificati alla clonazione. Gli aggiornamenti futuri dell'upstream non aggiornano la baseline automaticamente |
+
 ## Proposte e punti aperti
 
 - Esplorare una soluzione modulare e riutilizzabile per la creazione adattiva dei workflow, utilizzabile anche indipendentemente dall'interfaccia DAGonWeb. Dopo lo studio dell'architettura originale, valutare la collocazione nel motore DAGonStar, in DAGonWeb o in un modulo indipendente.
 - Confermare con il relatore l'autonomia scientifica dell'obiettivo 1 e concordare metriche, baseline e benchmark.
 - Destinazione delle future pull request upstream: `main` o `development`.
 - Disposizioni istituzionali sull'uso dell'IA, inclusa l'eventuale dichiarazione nei commit pubblici, ed eventuali vincoli sulla pubblicazione scientifica.
-- Email pubblica per i commit nei fork, da definire nello Step 18.
 - Permessi delle trascrizioni locali di Claude Code, sandbox e funzionalità Claude Code non ancora confermate, da verificare negli step pertinenti.
 - Eventuali backend LLM autorizzati, da scegliere in una fase successiva.

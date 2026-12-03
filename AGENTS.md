@@ -20,6 +20,7 @@ Dopo ogni attività significativa aggiorna STATUS.md con data, obiettivo, attivi
 ## Autorizzazioni e vincoli
 
 - Esegui solo lo step autorizzato esplicitamente dall'utente e indicato in STATUS.md. Mantieni la modalità di approvazione manuale.
+- Rispetta rigorosamente i divieti espliciti, anche quando un'operazione sembra innocua: simulazioni, `--dry-run` e verifiche alternative rientrano nel divieto. In caso di dubbio chiedi prima di agire.
 - Commit, push, merge e pull request richiedono approvazione esplicita.
 - Senza autorizzazione esplicita è vietato: modificare le repository della tesi triennale; modificare ambienti Python o Conda esistenti; installare software o dipendenze globali; usare `sudo`; modificare driver NVIDIA, CUDA o configurazioni di sistema; terminare processi altrui; modificare configurazioni Git globali o configurazioni globali degli agenti.
 - Non leggere, esportare o pubblicare credenziali, segreti, dati personali o informazioni infrastrutturali non necessarie. Non pubblicare risultati scientifici inediti senza autorizzazione.
