@@ -1,0 +1,62 @@
+# Cloni indipendenti
+/dagonstar/
+/DAGonWeb/
+
+# Ambienti e cache
+.venv/
+venv/
+venvs/
+env/
+.envs/
+conda-env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.ipynb_checkpoints/
+
+# Credenziali e configurazioni locali
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+credentials*
+secrets*
+token
+tokens/
+token.*
+*.token
+*.pem
+*.key
+.aws/
+.ssh/
+dagon.ini
+
+# Configurazioni locali di Claude Code
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# Esportazioni di contesto generate localmente
+/exports/
+
+# Dataset, pesi e checkpoint (ancorati alla radice per non escludere fixture di benchmark)
+/data/
+/datasets/
+/models/
+/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf
+
+# Log e output grezzi
+*.log
+logs/
+/results/raw/
+/results/runs/
