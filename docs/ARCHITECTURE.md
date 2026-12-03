@@ -1,36 +1,36 @@
-# Architettura da verificare
+# Architecture to verify
 
-Repository ufficiali indicate per il successivo studio.
+Official repositories selected for the upcoming study:
 
-- [DAGonStar](https://github.com/DagOnStar/dagonstar), `main` a `c5ae84a22c2791c61fd54c9d003076f3ef67dd6b`
-- [DAGonWeb](https://github.com/DagOnStar/DAGonWeb), `main` a `efcf77b4ebe9dd63debb762349c0c0c57b9f1f29`
+- [DAGonStar](https://github.com/DagOnStar/dagonstar), `main` at `c5ae84a22c2791c61fd54c9d003076f3ef67dd6b`
+- [DAGonWeb](https://github.com/DagOnStar/DAGonWeb), `main` at `efcf77b4ebe9dd63debb762349c0c0c57b9f1f29`
 
-Il 3 dicembre 2026 è stata verificata sul remoto, senza checkout, la presenza dei percorsi sotto indicati. Il comportamento resta da riconfermare sui checkout.
+On 3 December 2026 the presence of the paths below was verified on the remote, without a checkout. Their behaviour remains to be reconfirmed on the checkouts.
 
-| Elemento | Comportamento da riconfermare sui checkout |
+| Element | Behaviour to reconfirm on the checkouts |
 |---|---|
-| `TaskType.LLM`, `dagon/llm.py` | `LLMTask` invia una singola richiesta a un provider compatibile con OpenAI e salva la risposta nel workflow |
-| `TaskType.AGENTIC`, `dagon/agentic/` | `AgenticTask` esegue un ciclo decisionale con budget, strumenti, valutazione, feedback e guardrail |
-| Assistente DAGonWeb, `app/agents/` (`assistant.py`, `llm.py`, `tools.py`, `routes.py`) | Modifica e valida una bozza del workflow mediante tool calling. Secondo l'`AGENTS.md` upstream, l'assistente modifica solo bozze e l'utente le applica |
-| `examples/llm/`, `examples/agentic/` | Individuare le fixture deterministiche e verificare come eseguirle |
+| `TaskType.LLM`, `dagon/llm.py` | `LLMTask` sends a single request to an OpenAI-compatible provider and stores the response in the workflow |
+| `TaskType.AGENTIC`, `dagon/agentic/` | `AgenticTask` runs a decision loop with budget, tools, evaluation, feedback and guardrails |
+| DAGonWeb assistant, `app/agents/` (`assistant.py`, `llm.py`, `tools.py`, `routes.py`) | Edits and validates a workflow draft through tool calling. According to the upstream `AGENTS.md`, the assistant only edits drafts and the user applies them |
+| `examples/llm/`, `examples/agentic/` | Identify the deterministic fixtures and verify how to run them |
 
-## Elementi verificati sul remoto
+## Elements verified on the remote
 
-- Entrambe le repository hanno un proprio `AGENTS.md` con vincoli per gli agenti, che va rispettato nei fork.
-- DAGonStar: test con `unittest`, controlli `ruff` e `mypy` su un insieme definito di file, supporto a Python dalla 3.8 alla 3.13, interoperabilità CWL obbligatoria e metadati FAIR opzionali. La release 3.0 introduce anche `TaskType.META` e `TaskType.VOLUME`. La repository contiene `AUDIT_REPORT_AGENTIC_TASK_2026-11-14.md`, utile allo studio della baseline.
-- DAGonWeb: test con `pytest`, migrazioni Alembic, vincoli di accessibilità e GDPR. `app/task_specs.py` è il registro unico dei tipi di task. `requirements.txt` dichiara DAGonStar al commit `f62ceea`.
-- Branch upstream: DAGonStar `main`, `development`, `testing`; DAGonWeb `main`, `development` e branch `feature/*`. Le pull request recenti confluiscono in `main`.
+- Both repositories have their own `AGENTS.md` with agent constraints, which must be followed in the forks.
+- DAGonStar: tests with `unittest`, `ruff` and `mypy` checks on a defined set of files, Python 3.8 to 3.13 support, mandatory CWL interoperability and optional FAIR metadata. Release 3.0 also introduces `TaskType.META` and `TaskType.VOLUME`. The repository contains `AUDIT_REPORT_AGENTIC_TASK_2026-11-14.md`, useful for the baseline study.
+- DAGonWeb: tests with `pytest`, Alembic migrations, accessibility and GDPR constraints. `app/task_specs.py` is the single registry of task types. `requirements.txt` declares DAGonStar at commit `f62ceea`.
+- Upstream branches: DAGonStar `main`, `development`, `testing`; DAGonWeb `main`, `development` and `feature/*` branches. Recent pull requests merge into `main`.
 
-## Vincoli operativi dagli `AGENTS.md` ufficiali
+## Operational constraints from the official `AGENTS.md` files
 
-Gli `AGENTS.md` sono stati letti sui checkout locali del 3 dicembre 2026, agli SHA di riferimento. Vincoli rilevanti per la tesi:
+The `AGENTS.md` files were read on the local checkouts on 3 December 2026, at the reference SHAs. Constraints relevant to the thesis:
 
-- DAGonStar, Agentic Task e LLM Task: la configurazione di provider e agenti risiede nei profili di `dagon.ini`. Le chiavi si leggono da variabili d'ambiente e non vanno mai salvate, registrate o esportate. Test ed esempi usano l'adapter deterministico `mock` o un server in loopback e non richiedono un modello reale. Una modifica richiede l'aggiornamento coerente di `tests/test_agentic_*.py`, dei test di interoperabilità, di `examples/agentic/`, delle lezioni del tutorial, di `docs/agentic_*.md`, della documentazione CWL/FAIR/JSON e di `coverage.json`.
-- DAGonStar in generale: l'export CWL va preservato, i metadati FAIR restano opzionali, la compatibilità minima è Python 3.8. Le modifiche al percorso strutturato `workflow://` richiedono test di regressione per i task FaaS, LLM, Web e Native. La documentazione deve descrivere solo comportamenti implementati.
-- DAGonWeb: l'assistente LLM modifica solo bozze, che l'utente applica. `app/task_specs.py` è il registro unico dei tipi di task. Il formato JSON del documento DAGonStar va preservato e i metadati di DAGonWeb vanno solo nell'estensione `dagonweb`. Ogni modifica a un modello richiede una migrazione Alembic. Le modifiche all'interfaccia vanno verificate secondo WCAG 2.1 AA e il GDPR.
+- DAGonStar, Agentic Task and LLM Task: provider and agent configuration lives in `dagon.ini` profiles. Keys are read from environment variables and must never be persisted, logged or exported. Tests and examples use the deterministic `mock` adapter or a loopback server and do not require a live model. A change requires consistent updates to `tests/test_agentic_*.py`, the interoperability tests, `examples/agentic/`, the tutorial lessons, `docs/agentic_*.md`, the CWL/FAIR/JSON documentation and `coverage.json`.
+- DAGonStar in general: CWL export must be preserved, FAIR metadata stays optional, minimum compatibility is Python 3.8. Changes to structured `workflow://` traversal require regression tests for FaaS, LLM, Web and Native tasks. Documentation must describe only implemented behaviour.
+- DAGonWeb: the LLM assistant only edits drafts, which the user applies. `app/task_specs.py` is the single registry of task types. The DAGonStar JSON document format must be preserved, and DAGonWeb metadata goes only in the `dagonweb` extension. Every model change requires an Alembic migration. Interface changes must be checked against WCAG 2.1 AA and GDPR.
 
-Questi vincoli incidono sul costo di eventuali contributi upstream e vanno considerati nella scelta della collocazione del modulo adattivo.
+These constraints affect the cost of any upstream contribution and must be considered when choosing where the adaptive module lives.
 
-## Indicazioni per lo studio
+## Study guidelines
 
-Il relatore ha suggerito lo studio di DAGonWeb e dei tipi di task IA. Registrare SHA, branch, percorsi effettivi e interfacce osservate. Come ipotesi progettuale, valutare un punto di integrazione per la fase di creazione e un'interfaccia distinta per un futuro adattamento in esecuzione. I punti di integrazione dipendono dall'analisi del codice.
+The supervisor suggested studying DAGonWeb and the AI task types. Record SHAs, branches, actual paths and observed interfaces. As a design hypothesis, evaluate an integration point for the creation phase and a separate interface for future adaptation during execution. The integration points depend on the code analysis.

@@ -1,0 +1,57 @@
+# ADR-0003 — Worktrees for parallel activities
+
+- **Status:** accepted on 3 December 2026
+- **Date:** 3 December 2026
+
+## Context
+
+Parallel activities, including multi-agent ones, on the same repository require isolation. Git 2.43 provides `worktree add/list/lock/move/prune/remove/repair` but not the relative-path option (introduced in Git 2.48): the links between worktrees and their repository use absolute paths. The forks are nested and ignored, so a worktree of the private repository does not contain them.
+
+## Decision
+
+**Usage**
+
+- Worktrees are used only for genuinely parallel activities. Sequential work happens in the main checkout, on a dedicated branch.
+- No permanent worktree without a need.
+
+**Paths**
+
+- Worktrees are created in `worktrees/<repo>/<slug>/`, where `<repo>` is `dagonstar`, `DAGonWeb` or `private` and `<slug>` is the branch name with `/` replaced by `-`.
+- The `/worktrees/` directory is ignored by the private repository and is outside the fork directories.
+- Example: `git -C dagonstar worktree add ../worktrees/dagonstar/feature-x -b feature/x thesis-baseline-2026-12-03`.
+
+**One-to-one assignment**
+
+- Each activity has one branch, one worktree and at most one writing agent. Git prevents checking out the same branch in two worktrees.
+- `STATUS.md`, `docs/DECISIONS.md` and `docs/ROADMAP.md` are modified only by the main session in the private repository's main checkout, to avoid conflicts.
+
+**Nested repositories**
+
+- A worktree of the private repository (`worktrees/private/...`) contains only versioned files: no forks, environments or ignored outputs. It is used only for documentation work.
+- For code, a worktree of the relevant fork is created.
+
+**Claude Code**
+
+- `claude --worktree` and `isolation: worktree` create worktrees of the session's repository in `.claude/worktrees/`, which is excluded in the private repository and in the forks.
+- A session started at the root would produce a worktree of the private repository, without the forks. The behaviour with nested repositories must be verified in Step 20 before adopting these mechanisms for fork code.
+
+**Environments**
+
+- A worktree that runs code has its own `.venv`, excluded through `.git/info/exclude`, which is shared by all worktrees of the same repository. Editable installs point to the worktree path. Configuration is deferred to Step 24.
+
+**Integration and review**
+
+- Before integration: diff against the base (`git diff <base>...<branch>`), checks required by the official `AGENTS.md` files run in the worktree, review.
+- Integration happens in the main checkout, after approval.
+
+**Safe cleanup**
+
+- `git worktree remove <path>`, which refuses worktrees with changes or untracked files, then `git branch -d <branch>`, which refuses unmerged branches, and finally `git worktree prune`.
+- `--force` and `-D` only with approval.
+- A long-lived worktree is protected with `git worktree lock --reason`.
+
+## Consequences
+
+- The workspace must not be moved. If it is moved, use `git worktree repair`.
+- Tools launched from the root must exclude `worktrees/`.
+- Worktrees are listed with `git worktree list` in each of the three repositories.

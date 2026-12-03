@@ -1,8 +1,11 @@
-# Cloni indipendenti
+# Independent clones (forks)
 /dagonstar/
 /DAGonWeb/
 
-# Ambienti e cache
+# Local worktrees (ADR-0003)
+/worktrees/
+
+# Environments and caches
 .venv/
 venv/
 venvs/
@@ -17,7 +20,7 @@ __pycache__/
 .cache/
 .ipynb_checkpoints/
 
-# Credenziali e configurazioni locali
+# Credentials and local configuration
 .env
 .env.*
 !.env.example
@@ -35,15 +38,15 @@ token.*
 .ssh/
 dagon.ini
 
-# Configurazioni locali di Claude Code
+# Local Claude Code configuration
 .claude/settings.local.json
 .claude/worktrees/
 CLAUDE.local.md
 
-# Esportazioni di contesto generate localmente
+# Locally generated context exports
 /exports/
 
-# Dataset, pesi e checkpoint (ancorati alla radice per non escludere fixture di benchmark)
+# Datasets, weights and checkpoints (anchored to the root so benchmark fixtures are not excluded)
 /data/
 /datasets/
 /models/
@@ -55,7 +58,7 @@ CLAUDE.local.md
 *.onnx
 *.gguf
 
-# Log e output grezzi
+# Logs and raw outputs
 *.log
 logs/
 /results/raw/

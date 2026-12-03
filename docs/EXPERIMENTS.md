@@ -1,9 +1,9 @@
-# Esperimenti
+# Experiments
 
-Stato iniziale. Nessun esperimento di tesi eseguito. Le prove GPU dell'audit documentano la workstation.
+Initial state. No thesis experiment has been run. The GPU checks in the audit document the workstation.
 
-Per ogni esperimento registrare domanda, ipotesi, baseline, variabile cambiata, fixture o dataset autorizzato, split se applicabile, seed, versioni e SHA delle tre repository, ambiente, comandi, metriche, esito e limiti. Definire in anticipo criteri di successo e metodo di aggregazione.
+For each experiment, record question, hypothesis, baseline, changed variable, authorized fixture or dataset, split if applicable, seed, versions and SHAs of the three repositories, environment, commands, metrics, outcome and limitations. Define success criteria and aggregation method in advance.
 
-Come proposta per l'obiettivo 1, confrontare sui medesimi casi deterministici la validità dei workflow, la conformità ai requisiti dei task e il costo in interazioni. Concordare rubriche e metriche prima delle misure. L'eventuale obiettivo 2 avrà un protocollo separato.
+As a proposal for objective 1, compare on the same deterministic cases the validity of the workflows, compliance with task requirements and cost in interactions. Agree on rubrics and metrics before measuring. Objective 2, if activated, will have a separate protocol.
 
-Salvare in `results/` solo risultati selezionati e metadati riproducibili. Usare `results/raw/` o `results/runs/` per output grezzi locali.
+Each experiment will have the directory `experiments/<EXP-NNN-slug>/` and its selected results in `results/<EXP-NNN-slug>/` ([ADR-0001](adr/0001-workspace-structure.md)). Store in `results/` only selected results and reproducible metadata. Use `results/raw/` or `results/runs/` for local raw outputs.

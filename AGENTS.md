@@ -1,28 +1,35 @@
-# Istruzioni per gli agenti
+# Agent instructions
 
-Prima di ogni attività leggi questo file, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), [STATUS.md](STATUS.md) e [docs/DECISIONS.md](docs/DECISIONS.md). Consulta gli altri documenti solo quando pertinenti. Nei fork `dagonstar/` e `DAGonWeb/` rispetta anche l'`AGENTS.md` della repository.
+Before every activity, read this file, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md), [STATUS.md](STATUS.md) and [docs/DECISIONS.md](docs/DECISIONS.md). Consult other documents only when relevant. In the `dagonstar/` and `DAGonWeb/` forks, also follow that repository's own `AGENTS.md`.
 
-## Ruoli
+## Roles
 
-- ChatGPT supporta ricerca scientifica, progettazione, revisione e analisi critica.
-- Claude Code analizza il codice reale, implementa, esegue test, fa debugging e conduce esperimenti.
-- La documentazione versionata in questa repository è la fonte di riferimento condivisa. ChatGPT la riceve tramite esportazioni selettive e deterministiche, non tramite accesso diretto.
+- ChatGPT supports scientific research, design, review and critical analysis.
+- Claude Code analyses the actual code, implements, runs tests, debugs and conducts experiments.
+- The versioned documentation in this repository is the shared source of truth. ChatGPT receives it through selective, deterministic exports, not through direct access.
 
-## Repository
+## Repositories
 
-- `dagonstar-adaptive-workflows`: repository privata di coordinamento scientifico. Deve restare privata.
-- `dagonstar/` e `DAGonWeb/`: fork pubblici, clonati nella directory principale, con versionamento indipendente ed esclusi da questa repository tramite `.gitignore`. Il loro `main` replica l'upstream e non riceve contributi propri. Lo sviluppo avviene su branch dedicati.
+- `dagonstar-adaptive-workflows`: private scientific coordination repository. It must remain private.
+- `dagonstar/` and `DAGonWeb/`: public forks, cloned in the root directory, versioned independently and excluded from this repository through `.gitignore`. Their `main` mirrors upstream and receives no own contributions. Development happens on dedicated branches ([ADR-0002](docs/adr/0002-git-branching-and-baseline.md)).
 
-## Documentazione
+## Language
 
-Dopo ogni attività significativa aggiorna STATUS.md con data, obiettivo, attività completate, file modificati, repository/branch/commit interessati, test ed esiti, decisioni motivate, problemi aperti, prossima attività e approvazioni necessarie. Aggiorna gli altri documenti quando pertinente, senza duplicare contenuti. Distingui fatti verificati, ipotesi, proposte e decisioni approvate. Usa l'italiano per la documentazione interna e le convenzioni upstream per codice, commenti, commit e documentazione a esso destinata.
+- English is the official language of all technical and scientific artifacts: documentation (including this file, README, PROJECT_CONTEXT, STATUS, ADRs, ROADMAP and DECISIONS), agent configuration (subagents, skills, rules, hooks), code, comments, docstrings, commits, issues, pull requests, tests, benchmarks, notebooks and experimental protocols.
+- Conversations with the user and operational reports are in Italian.
+- The thesis keeps both official titles, Italian and English.
+- The original workstation audit stays in its original form, unchanged byte for byte. The forks' official documents are never translated or modified.
 
-## Autorizzazioni e vincoli
+## Documentation
 
-- Esegui solo lo step autorizzato esplicitamente dall'utente e indicato in STATUS.md. Mantieni la modalità di approvazione manuale.
-- Rispetta rigorosamente i divieti espliciti, anche quando un'operazione sembra innocua: simulazioni, `--dry-run` e verifiche alternative rientrano nel divieto. In caso di dubbio chiedi prima di agire.
-- Commit, push, merge e pull request richiedono approvazione esplicita.
-- Senza autorizzazione esplicita è vietato: modificare le repository della tesi triennale; modificare ambienti Python o Conda esistenti; installare software o dipendenze globali; usare `sudo`; modificare driver NVIDIA, CUDA o configurazioni di sistema; terminare processi altrui; modificare configurazioni Git globali o configurazioni globali degli agenti.
-- Non leggere, esportare o pubblicare credenziali, segreti, dati personali o informazioni infrastrutturali non necessarie. Non pubblicare risultati scientifici inediti senza autorizzazione.
-- I servizi LLM esistenti della workstation sono esclusi da ogni uso, interrogazione, modifica e arresto.
-- Preserva integralmente il report di audit originale della workstation.
+After every significant activity, update STATUS.md with date, objective, completed activities, modified files, affected repositories/branches/commits, tests and outcomes, motivated decisions, open issues, next activity and required approvals. Update other documents when relevant, without duplicating content. Distinguish verified facts, hypotheses, proposals and approved decisions. Follow upstream conventions for code, comments, commits and documentation intended for the forks.
+
+## Authorizations and constraints
+
+- Execute only the step explicitly authorized by the user and recorded in STATUS.md. Keep the manual approval mode.
+- Follow explicit prohibitions strictly, even when an operation seems harmless: simulations, `--dry-run` and alternative checks fall under the prohibition. When in doubt, ask before acting.
+- Commits, pushes, merges and pull requests require explicit approval.
+- Without explicit authorization it is forbidden to: modify the repositories of the previous bachelor's thesis; modify existing Python or Conda environments; install software or global dependencies; use `sudo`; modify NVIDIA drivers, CUDA or system configuration; terminate other users' processes; modify global Git configuration or global agent configuration.
+- Do not read, export or publish credentials, secrets, personal data or unnecessary infrastructure information. Do not publish unpublished scientific results without authorization.
+- The existing LLM services on the workstation are excluded from any use, query, modification and shutdown.
+- Preserve the original workstation audit report in full.

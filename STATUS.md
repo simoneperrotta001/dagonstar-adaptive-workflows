@@ -1,46 +1,64 @@
-# Stato del progetto
+# Project status
 
-**Aggiornamento:** 3 dicembre 2026  
-**Step autorizzati:** 18 approvato, con commit e push delle sole modifiche documentali nella repository privata. Step 19 autorizzato, senza commit o push prima di approvazione.  
-**Prossima attività:** Step 19, struttura professionale, branching e worktree.
+**Last update:** 3 December 2026 (end-of-day checkpoint)  
+**Current state:** Steps 14–19 completed. No step is currently authorized.  
+**Next step:** Step 20 — Multi-agent architecture and custom subagents, to start only after explicit authorization.
 
-## Completato
+## Completed steps
 
-- **Step 15:** disattivate le impostazioni dell'account Claude "Location metadata" e "Help improve our AI models", come confermato dall'utente.
-- **Step 17:** primo commit della repository privata `e2895957cfa37bc09ff88c77b8ecb43ae162e410` ("Initialize thesis research workspace") con 13 file. Push di `main` verso `origin` con tracking: SHA locale e remoto coincidenti, working tree pulito, SHA-256 dell'audit invariato.
-- **Step 18:**
-  - Verificato prima della clonazione che le destinazioni non esistessero e che gli SHA remoti coincidessero con quelli concordati.
-  - Clonati via SSH i due fork. Configurato `upstream` in HTTPS con push URL non valido ed eseguito il fetch.
-  - Identità solo locale nei fork: `user.name` "Simone Perrotta" e indirizzo GitHub noreply, confermato dall'utente rispetto alle impostazioni GitHub.
-  - Deviazione: è stato eseguito un `git push --dry-run upstream` nonostante il divieto. Si è fermato localmente senza effetti. La regola corrispondente è stata aggiunta ad [AGENTS.md](AGENTS.md).
-  - Esclusioni locali in `.git/info/exclude` per i file personali di Claude Code, i worktree e gli ambienti virtuali. Nessun file ufficiale dei fork modificato.
-  - Letti gli `AGENTS.md` ufficiali. I vincoli rilevanti sono in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+| Step | Outcome |
+|---|---|
+| 14 | GitHub SSH authentication |
+| 15 | Claude account privacy settings "Location metadata" and "Help improve our AI models" disabled |
+| 16 | Claude Code migration plan approved with clarifications |
+| 17 | Private repository initialized. First commit `e2895957cfa37bc09ff88c77b8ecb43ae162e410`, push verified |
+| 18 | Forks cloned with `origin`/`upstream`, push to upstream disabled, local identity with GitHub noreply address. Commit `78fe75464a59be83f2b5e0782ef2f211d4ab8bc6`, push verified |
+| 19 | ADRs 0001–0003 accepted (workspace structure, Git strategy, worktrees). Empty directories removed, `/worktrees/` ignored. Baseline tags created and pushed to the forks' `origin`. Documentation translated into English. The closing commit is the one that introduces this version of the file; its SHA will be recorded at the next update |
 
-## Repository
+## Repositories
 
-| Repository | Percorso | Branch e tracking | HEAD |
+| Repository | Path | Branch and tracking | Reference |
 |---|---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` (privata) | `.` | `main` → `origin/main` | Commit di consolidamento dello Step 18 ("Configure DAGonStar and DAGonWeb development forks") successivo a `e289595` |
-| `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | `c5ae84a22c2791c61fd54c9d003076f3ef67dd6b` |
-| `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | `efcf77b4ebe9dd63debb762349c0c0c57b9f1f29` |
+| `simoneperrotta001/dagonstar-adaptive-workflows` (private) | `.` | `main` → `origin/main` | Step 19 closing commit, after `78fe754` |
+| `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | HEAD `c5ae84a`, clean |
+| `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | HEAD `efcf77b`, clean |
 
-In entrambi i fork HEAD, `origin/main` e `upstream/main` coincidono, senza divergenze, e il working tree è pulito. Branch upstream disponibili: DAGonStar `development` e `testing`; DAGonWeb `development` e `feature/dagonstar-3.0-meta-volume`.
+No development branch or worktree exists yet.
 
-## Verifiche
+## Baseline SHAs
 
-- La repository privata ignora `dagonstar/` e `DAGonWeb/` tramite `.gitignore` e non traccia alcun file dei fork.
-- Un tentativo di push verso `upstream` fallisce localmente, senza contatti di rete. La prova è stata eseguita con `--dry-run`.
-- Le esclusioni locali sono state verificate con `git check-ignore`.
-- La repository della tesi triennale è invariata. Configurazione Git globale invariata.
-- Nessuna dipendenza installata, nessun ambiente creato, nessun test eseguito.
+| Repository | Full SHA | Git reference |
+|---|---|---|
+| DAGonStar | `c5ae84a22c2791c61fd54c9d003076f3ef67dd6b` | Annotated tag `thesis-baseline-2026-12-03` (object `380c51a5`), local and on `origin` |
+| DAGonWeb | `efcf77b4ebe9dd63debb762349c0c0c57b9f1f29` | Annotated tag `thesis-baseline-2026-12-03` (object `78390f2b`), local and on `origin` |
+| DAGonStar declared by DAGonWeb | `f62ceea7757ae313ce8d7fc6130896c9e7e83326` | Upstream tag `v3.0.0` |
 
-## Decisioni e motivazioni
+The DAGonWeb baseline (with DAGonStar `f62ceea`) is separate from the integrated development environment (with DAGonStar `c5ae84a`), whose compatibility is not assumed. Details in [docs/BASELINE.md](docs/BASELINE.md).
 
-- Le decisioni dello Step 15 e dello Step 18 sono registrate in [docs/DECISIONS.md](docs/DECISIONS.md).
-- La baseline DAGonWeb usa DAGonStar `f62ceea`, la versione dichiarata. L'ambiente integrato di sviluppo con DAGonStar `c5ae84a` resta distinto e la sua compatibilità non è assunta.
+## Approved decisions
 
-## Punti aperti e approvazioni
+Recorded in [docs/DECISIONS.md](docs/DECISIONS.md), with rationale and consequences in [docs/adr/](docs/adr/). Key points: private coordination repository with nested, ignored forks; fork `main` mirrors upstream; development on `feature/*`, `fix/*`, `experiment/*` and `docs/*` branches; worktrees only for parallel work; English for all technical and scientific artifacts, Italian for conversations and operational reports.
 
-- Registrare nel prossimo aggiornamento lo SHA verificato del commit di consolidamento dello Step 18.
-- Destinazione delle future pull request upstream, disposizioni istituzionali sull'uso dell'IA, vincoli sulla pubblicazione scientifica, conferma del relatore sull'obiettivo 1.
-- Allo Step 19: directory vuote, branch di sviluppo e worktree.
+## Open decisions
+
+- Target branch of future upstream pull requests (`main` or `development`).
+- Institutional rules on AI use, including disclosure in public commits, and constraints on scientific publication.
+- Supervisor confirmation of the scientific self-sufficiency of objective 1. Baseline, metrics and adaptive strategy remain open.
+- To verify in later steps: Claude Code `isolation: worktree` with nested repositories (Step 20), permissions of local transcripts and sandbox (Step 22).
+
+## Operational and security constraints
+
+The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the next session:
+
+- Manual approval mode. Commits, pushes, merges and pull requests only with explicit approval. Explicit prohibitions also cover `--dry-run` and simulations.
+- No push to upstream. No installation, global configuration changes or `sudo`.
+- Do not touch the previous thesis repositories, existing environments or the existing LLM services.
+- The audit stays unchanged byte for byte (SHA-256 `de92cfeddcae1a5f2966c07133b77896629ca16cfadc84b73f25467ba3d72319`) and is excluded from exports and public repositories.
+- No massive documentation checks through subagents.
+
+## Resuming the next session
+
+1. Read `AGENTS.md`, `PROJECT_CONTEXT.md`, this file and `docs/DECISIONS.md`.
+2. Check the state: `git status -sb` and `git log -1` in the three repositories, plus `git -C dagonstar rev-parse thesis-baseline-2026-12-03^{commit}` and the same command in `DAGonWeb`.
+3. Record the SHA of the Step 19 closing commit in this file.
+4. Wait for the user's authorization of Step 20 (multi-agent architecture and custom subagents). Its first task is to verify the behaviour of `isolation: worktree` with the nested forks before any subagent configuration.

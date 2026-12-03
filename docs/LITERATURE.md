@@ -1,12 +1,12 @@
-# Letteratura
+# Literature
 
-Bibliografia da costruire. Al momento non sono state validate fonti bibliografiche per la tesi.
+Bibliography to be built. No bibliographic sources have been validated for the thesis yet.
 
-Filoni da esaminare dopo approvazione.
+Research threads to examine after approval:
 
-- Creazione assistita di workflow e definizione dei task in sistemi DAG.
-- Valutazione di assistenti agentici con tool calling e validazione strutturale.
-- Adattamento con feedback, inclusi Contextual Bandits, Reinforcement Learning, apprendimento supervisionato e approcci ibridi quando pertinenti.
-- Metodologie riproducibili per benchmark di workflow assistiti. Adattamento in esecuzione se verrà attivato l'obiettivo 2.
+- Assisted workflow creation and task definition in DAG systems.
+- Evaluation of agentic assistants with tool calling and structural validation.
+- Feedback-driven adaptation, including Contextual Bandits, Reinforcement Learning, supervised learning and hybrid approaches where relevant.
+- Reproducible methodologies for benchmarking assisted workflows. Adaptation during execution if objective 2 is activated.
 
-Per ogni fonte verificata registrare riferimento, DOI o link, metodo, evidenza, limiti e pertinenza. Distinguere le fonti scientifiche dalla documentazione dei progetti.
+For each verified source, record reference, DOI or link, method, evidence, limitations and relevance. Distinguish scientific sources from project documentation.

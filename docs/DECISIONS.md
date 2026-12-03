@@ -1,64 +1,82 @@
-# Registro delle decisioni
+# Decision log
 
-## Decisioni consolidate il 2 dicembre 2026
+This log lists decisions and approvals in concise form. Architectural decisions that need context, alternatives and consequences are described in the ADRs in [adr/](adr/).
 
-| Decisione | Motivazione o provenienza |
+## Architecture Decision Records
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](adr/0001-workspace-structure.md) | Workspace structure | Accepted |
+| [0002](adr/0002-git-branching-and-baseline.md) | Git strategy and baseline preservation | Accepted |
+| [0003](adr/0003-git-worktrees.md) | Worktrees for parallel activities | Accepted |
+
+## Decisions consolidated on 2 December 2026
+
+| Decision | Rationale or origin |
 |---|---|
-| Perimetro scientifico esteso all'ecosistema DAGonStar | La creazione assistita include task e workflow e considera DAGonWeb |
-| Obiettivo 1 obbligatorio, obiettivo 2 opzionale | Garantire un contributo autonomo con valutazione separata e possibile integrazione |
-| Metodologia aperta | Scegliere l'algoritmo in base al problema e alle evidenze |
-| Fork personali di DAGonStar e DAGonWeb a partire da `main` | Confermato con il relatore per entrambe le repository ufficiali. `origin` al fork personale, `upstream` all'ufficiale, branch dedicati ed eventuali pull request verso upstream. Le modifiche dipenderanno dai componenti coinvolti nella soluzione scelta |
-| Esempi deterministici e mock iniziali | Riproducibilità e avvio indipendente da servizi LLM |
-| Fase limitata alla documentazione | Istruzione esplicita dell'utente, con approvazioni manuali. Superata dall'autorizzazione per step del 3 dicembre 2026 |
+| Scientific scope extended to the DAGonStar ecosystem | Assisted creation covers tasks and workflows and considers DAGonWeb |
+| Objective 1 mandatory, objective 2 optional | Ensure a self-contained contribution with separate evaluation and possible integration |
+| Open methodology | Choose the algorithm based on the problem and the evidence |
+| Personal forks of DAGonStar and DAGonWeb starting from `main` | Confirmed with the supervisor for both official repositories. `origin` points to the personal fork, `upstream` to the official one, dedicated branches and possible pull requests to upstream. Changes will depend on the components involved in the chosen solution |
+| Initial deterministic examples and mocks | Reproducibility and a start independent of LLM services |
+| Phase limited to documentation | Explicit user instruction, with manual approvals. Superseded by the per-step authorization of 3 December 2026 |
 
-## Decisioni approvate il 3 dicembre 2026 (revisione dello Step 16)
+## Decisions approved on 3 December 2026 (Step 16 review)
 
-| Decisione | Motivazione o provenienza |
+| Decision | Rationale or origin |
 |---|---|
-| Claude Code sostituisce Codex come ambiente agentico di sviluppo | Istruzione dell'utente. ChatGPT mantiene il coordinamento scientifico |
-| Repository privata `dagonstar-adaptive-workflows`, che rimane privata | Coordinamento scientifico, documentazione, benchmark e risultati selezionati |
-| Fork annidati nella directory principale, indipendenti ed esclusi da `.gitignore`. Nessun submodule | Versionamenti indipendenti senza la complessità dei submodule. Gli SHA dei fork vanno registrati nei manifest dei risultati e negli export |
-| Strategia Git: `main` della repository privata con branch brevi; `main` dei fork replica l'upstream senza contributi propri; sviluppo su branch dedicati secondo le convenzioni upstream | Semplicità proporzionata a un solo autore e compatibilità con l'upstream. GitFlow non adottato |
-| Sviluppo pubblico del codice della tesi nei fork autorizzato. Ogni push richiede approvazione | Istruzione dell'utente. Nessun mirror privato, Git bundle o sistema di backup dedicato |
-| Identità Git solo locale per ciascuna repository, `user.name` "Simone Perrotta". Email pubblica dei fork da definire nello Step 18 | Divieto di modificare la configurazione Git globale |
-| Nessuna installazione di GitHub CLI né GitHub MCP per ora | Git e SSH sono sufficienti. Si evitano integrazioni ridondanti |
-| Architettura multi-agente dello Step 16 come punto di partenza, con attivazione graduale dei subagenti. Agent Teams disabilitato inizialmente, non escluso | Costo in token e funzionalità sperimentale |
-| Nessuna verifica documentale massiva tramite subagenti | Una singola verifica ha consumato circa 265k token |
-| Compattazione automatica nativa. La compattazione manuale non è obbligatoria a ogni milestone | Evitare procedure rigide senza beneficio dimostrato |
-| Modalità Manual predefinita. Auto Mode non attivo | Mantenere le approvazioni manuali |
-| Nessuna modifica a configurazioni globali di Claude Code o a permessi di sistema | Workstation condivisa |
-| Ambienti `venv` con il Python di sistema, senza installare `uv` | Nessuna installazione aggiuntiva |
-| CI/CD leggera per la repository privata, da realizzare nello Step 24 | Minuti GitHub Actions limitati per le repository private |
-| Numerazione degli Step 14–25 mantenuta | Continuità con la roadmap concordata |
-| Baseline DAGonWeb con DAGonStar `f62ceea`, distinta dall'ambiente di sviluppo con DAGonStar `c5ae84a`, la cui compatibilità non è assunta | DAGonWeb `main` dichiara la dipendenza da `f62ceea` |
-| Le "Decisioni da concordare" dell'audit riguardano la tesi triennale e sono fuori dal perimetro corrente | L'audit resta invariato. La precisazione è registrata in [ENVIRONMENT.md](ENVIRONMENT.md) |
+| Claude Code replaces Codex as the agentic development environment | User instruction. ChatGPT keeps the scientific coordination |
+| Private repository `dagonstar-adaptive-workflows`, which remains private | Scientific coordination, documentation, benchmarks and selected results |
+| Forks nested in the root directory, independent and excluded by `.gitignore`. No submodules | Independent versioning without submodule complexity. Fork SHAs must be recorded in result manifests and exports |
+| Git strategy: private repository `main` with short-lived branches; fork `main` mirrors upstream with no own contributions; development on dedicated branches following upstream conventions ([ADR-0002](adr/0002-git-branching-and-baseline.md)) | Simplicity proportionate to a single author and compatibility with upstream. GitFlow not adopted |
+| Public development of the thesis code in the forks authorized. Every push requires approval | User instruction. No private mirror, Git bundle or dedicated backup system |
+| Git identity only local to each repository, `user.name` "Simone Perrotta". Public email for the forks defined in Step 18 | Prohibition on modifying the global Git configuration |
+| No installation of GitHub CLI or GitHub MCP for now | Git and SSH are sufficient. Redundant integrations are avoided |
+| Step 16 multi-agent architecture as a starting point, with gradual activation of subagents. Agent Teams initially disabled, not ruled out | Token cost and experimental feature |
+| No massive documentation checks through subagents | A single check consumed about 265k tokens |
+| Native automatic compaction. Manual compaction is not mandatory at every milestone | Avoid rigid procedures without demonstrated benefit |
+| Manual mode as default. Auto Mode not enabled | Keep manual approvals |
+| No changes to global Claude Code configuration or system permissions | Shared workstation |
+| `venv` environments with the system Python, without installing `uv` | No additional installation |
+| Lightweight CI/CD for the private repository, to be built in Step 24 | Limited GitHub Actions minutes for private repositories |
+| Step numbering 14–25 kept | Continuity with the agreed roadmap |
+| DAGonWeb baseline with DAGonStar `f62ceea`, separate from the development environment with DAGonStar `c5ae84a`, whose compatibility is not assumed | DAGonWeb `main` declares the dependency on `f62ceea` |
+| The audit's "Decisioni da concordare" concern the bachelor's thesis and are out of the current scope | The audit stays unchanged. The clarification is recorded in [ENVIRONMENT.md](ENVIRONMENT.md) |
 
-## Decisioni approvate il 3 dicembre 2026 (revisione dello Step 17)
+## Decisions approved on 3 December 2026 (Step 17 review)
 
-| Decisione | Motivazione o provenienza |
+| Decision | Rationale or origin |
 |---|---|
-| Audit originale incluso nella repository privata, con contenuto e SHA-256 invariati. Escluso dagli export automatici verso ChatGPT e dalle repository pubbliche | Contiene informazioni infrastrutturali della workstation, prive di segreti |
-| `user.email` locale nella repository privata uguale al valore Git globale esistente. Configurazione globale invariata | Identità solo locale |
-| Directory vuote mantenute senza `.gitkeep`, da gestire nello Step 19 | Evitare file segnaposto prima della definizione della struttura |
-| Nota nella memoria locale di Claude Code mantenuta. La documentazione versionata resta la fonte ufficiale. Gestione della memoria automatica nello Step 22 | Separare preferenze operative locali e decisioni condivise |
-| Primo commit e primo push autorizzati solo per la repository privata | Approvazione esplicita dell'utente |
+| Original audit included in the private repository, with content and SHA-256 unchanged. Excluded from automatic exports to ChatGPT and from the public repositories | It contains workstation infrastructure information, without secrets |
+| Local `user.email` in the private repository equal to the existing global Git value. Global configuration unchanged | Local-only identity |
+| Empty directories kept without `.gitkeep`, to be handled in Step 19 | Avoid placeholder files before the structure is defined |
+| Note in the local Claude Code memory kept. Versioned documentation remains the official source. Automatic memory management in Step 22 | Separate local operational preferences from shared decisions |
+| First commit and first push authorized only for the private repository | Explicit user approval |
 
-## Decisioni approvate il 3 dicembre 2026 (Step 15 e Step 18)
+## Decisions approved on 3 December 2026 (Step 15 and Step 18)
 
-| Decisione | Motivazione o provenienza |
+| Decision | Rationale or origin |
 |---|---|
-| Disattivate le impostazioni dell'account Claude "Location metadata" e "Help improve our AI models" | Step 15, eseguito e confermato dall'utente |
-| Fork clonati via SSH in `dagonstar/` e `DAGonWeb/`; `upstream` in HTTPS solo per il fetch, con push URL non valido | Protezione contro push accidentali verso le repository ufficiali |
-| `user.email` locale dei fork uguale all'indirizzo GitHub noreply dell'account | Preferenza dell'utente: non esporre l'email personale nei commit pubblici. Indirizzo ricavato dall'ID pubblico dell'account con il formato documentato da GitHub. L'utente ha confermato che coincide con quello delle impostazioni GitHub |
-| I divieti espliciti valgono anche per simulazioni e `--dry-run`. Regola aggiunta ad [AGENTS.md](../AGENTS.md) | Nello Step 18 è stato eseguito un `git push --dry-run upstream` nonostante il divieto. Si è fermato localmente senza effetti, ma resta una deviazione |
-| Esclusioni locali in `.git/info/exclude` dei fork per file personali di Claude Code, worktree e ambienti virtuali | Non modificare i file ufficiali dei fork |
-| Riferimento scientifico iniziale: DAGonStar `c5ae84a`, DAGonWeb `efcf77b` (baseline DAGonWeb con DAGonStar `f62ceea`) | SHA concordati e verificati alla clonazione. Gli aggiornamenti futuri dell'upstream non aggiornano la baseline automaticamente |
+| Claude account settings "Location metadata" and "Help improve our AI models" disabled | Step 15, carried out and confirmed by the user |
+| Forks cloned via SSH into `dagonstar/` and `DAGonWeb/`; `upstream` over HTTPS for fetch only, with an invalid push URL | Protection against accidental pushes to the official repositories |
+| Local fork `user.email` set to the account's GitHub noreply address | User preference: do not expose the personal email in public commits. Address derived from the account's public ID using GitHub's documented format. The user confirmed it matches the GitHub settings |
+| Explicit prohibitions also cover simulations and `--dry-run`. Rule added to [AGENTS.md](../AGENTS.md) | In Step 18 a `git push --dry-run upstream` was run despite the prohibition. It stopped locally with no effect, but it remains a deviation |
+| Local exclusions in the forks' `.git/info/exclude` for personal Claude Code files, worktrees and virtual environments | Do not modify the forks' official files |
+| Initial scientific reference: DAGonStar `c5ae84a`, DAGonWeb `efcf77b` (DAGonWeb baseline with DAGonStar `f62ceea`) | SHAs agreed and verified at cloning. Future upstream updates do not update the baseline automatically |
 
-## Proposte e punti aperti
+## Decisions approved on 3 December 2026 (Step 19)
 
-- Esplorare una soluzione modulare e riutilizzabile per la creazione adattiva dei workflow, utilizzabile anche indipendentemente dall'interfaccia DAGonWeb. Dopo lo studio dell'architettura originale, valutare la collocazione nel motore DAGonStar, in DAGonWeb o in un modulo indipendente.
-- Confermare con il relatore l'autonomia scientifica dell'obiettivo 1 e concordare metriche, baseline e benchmark.
-- Destinazione delle future pull request upstream: `main` o `development`.
-- Disposizioni istituzionali sull'uso dell'IA, inclusa l'eventuale dichiarazione nei commit pubblici, ed eventuali vincoli sulla pubblicazione scientifica.
-- Permessi delle trascrizioni locali di Claude Code, sandbox e funzionalità Claude Code non ancora confermate, da verificare negli step pertinenti.
-- Eventuali backend LLM autorizzati, da scegliere in una fase successiva.
+| Decision | Rationale or origin |
+|---|---|
+| ADRs 0001–0003 accepted: workspace structure, Git strategy and worktree strategy | User approval after review with ChatGPT |
+| Annotated tags `thesis-baseline-2026-12-03` created in both forks and pushed only to their `origin` | Keep the baseline commits reachable. The full SHAs remain the definitive reference |
+| English is the official language of technical and scientific artifacts. Conversations and operational reports stay in Italian. Both thesis titles are kept. The audit and the forks' official documents are not translated. Details in [AGENTS.md](../AGENTS.md) | User instruction, for consistency with upstream conventions and potential publication |
+
+## Proposals and open issues
+
+- Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.
+- Confirm with the supervisor the scientific self-sufficiency of objective 1, and agree on metrics, baseline and benchmarks.
+- Target branch of future upstream pull requests: `main` or `development`.
+- Institutional rules on AI use, including any disclosure in public commits, and possible constraints on scientific publication.
+- Permissions of local Claude Code transcripts, sandbox and Claude Code features not yet confirmed, including `isolation: worktree` with nested repositories, to be verified in the relevant steps.
+- Authorized LLM backends, if any, to be chosen in a later phase.

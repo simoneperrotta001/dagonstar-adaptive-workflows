@@ -1,28 +1,28 @@
 # Roadmap
 
-Ogni step richiede l'autorizzazione esplicita dell'utente. I criteri di accettazione dettagliati sono definiti all'autorizzazione di ciascuno step.
+Every step requires the user's explicit authorization. Detailed acceptance criteria are defined when each step is authorized.
 
-## Infrastruttura e metodo di lavoro
+## Infrastructure and working method
 
-| Step | Attività | Stato |
+| Step | Activity | Status |
 |---|---|---|
-| 14 | Autenticazione GitHub SSH | Completato |
-| 15 | Privacy e permessi iniziali | Completato: impostazioni di privacy dell'account Claude disattivate. I permessi delle trascrizioni locali restano da verificare nello Step 22 |
-| 16 | Migrazione e pianificazione Claude Code | Completato il 3 dicembre 2026, piano approvato con precisazioni |
-| 17 | Inizializzazione della repository privata | Completato il 3 dicembre 2026, primo commit `e289595` |
-| 18 | Clonazione dei fork e configurazione `origin`/`upstream` | Completato il 3 dicembre 2026, approvato |
-| 19 | Struttura professionale, branching e worktree | Da avviare |
-| 20 | Architettura multi-agente e subagenti | Da avviare |
-| 21 | Skills, hooks, rules e permessi granulari | Da avviare |
-| 22 | Compattazione, memoria, modelli e ottimizzazione della quota Pro | Da avviare |
-| 23 | Sincronizzazione privata con ChatGPT senza consumo di token | Da avviare |
-| 24 | Ambienti isolati, testing e CI/CD | Da avviare |
-| 25 | Studio e validazione della baseline originale | Da avviare |
+| 14 | GitHub SSH authentication | Completed |
+| 15 | Privacy and initial permissions | Completed: Claude account privacy settings disabled. Permissions of local transcripts to be verified in Step 22 |
+| 16 | Claude Code migration and planning | Completed on 3 December 2026, plan approved with clarifications |
+| 17 | Private repository initialization | Completed on 3 December 2026, first commit `e289595` |
+| 18 | Fork cloning and `origin`/`upstream` configuration | Completed on 3 December 2026, approved |
+| 19 | Professional structure, branching and worktrees | Completed on 3 December 2026: ADRs 0001–0003 accepted, baseline tags created |
+| 20 | Multi-agent architecture and custom subagents | Next |
+| 21 | Skills, hooks, rules and granular permissions | Not started |
+| 22 | Compaction, memory, models and Pro quota optimization | Not started |
+| 23 | Zero-token private synchronization with ChatGPT | Not started |
+| 24 | Isolated environments, testing and CI/CD | Not started |
+| 25 | Study and validation of the original baseline | Not started |
 
-## Fasi scientifiche successive
+## Subsequent scientific phases
 
-1. Concordare domande di ricerca, baseline, benchmark e criteri di valutazione dell'obiettivo 1. Definire i casi con mock prima di scegliere una strategia.
-2. Progettare, implementare e valutare il contributo principale. Documentare limiti, condizioni sperimentali e risultati selezionati.
-3. Valutare l'avvio dell'obiettivo 2 sulla base dei risultati del primo, del tempo e delle risorse disponibili.
+1. Agree on research questions, baseline, benchmarks and evaluation criteria for objective 1. Define the mock-based cases before choosing a strategy.
+2. Design, implement and evaluate the main contribution. Document limitations, experimental conditions and selected results.
+3. Evaluate whether to start objective 2 based on the results of the first, time and available resources.
 
-Il perimetro della tesi non si amplia senza approvazione. La baseline originale va studiata e validata prima di introdurre strategie adattive.
+The thesis scope does not expand without approval. The original baseline must be studied and validated before introducing adaptive strategies.

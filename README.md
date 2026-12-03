@@ -1,22 +1,22 @@
 # DAGonStar Adaptive Workflows
 
-**Progettazione e valutazione di strategie adattive basate sull'Intelligenza Artificiale per workflow agentici in DAGonStar**
+**Design and Evaluation of AI-Based Adaptive Strategies for Agentic Workflows in DAGonStar**
 
-*Design and Evaluation of AI-Based Adaptive Strategies for Agentic Workflows in DAGonStar*
+*Progettazione e valutazione di strategie adattive basate sull'Intelligenza Artificiale per workflow agentici in DAGonStar* (official Italian title)
 
-Repository privata di coordinamento scientifico della tesi magistrale. La tesi studia l'ecosistema DAGonStar, inclusi DAGonWeb, LLM Task e Agentic Task. Il contributo principale riguarda la creazione assistita dei workflow e la definizione dei task. L'adattamento in esecuzione è un secondo contributo opzionale.
+Private scientific coordination repository of the master's thesis. The thesis studies the DAGonStar ecosystem, including DAGonWeb, LLM Task and Agentic Task. The main contribution concerns assisted workflow creation and task definition. Adaptation during execution is an optional second contribution.
 
-- [Contesto scientifico](PROJECT_CONTEXT.md), [stato](STATUS.md) e [protocollo di lavoro](AGENTS.md)
-- [Decisioni](docs/DECISIONS.md), [roadmap](docs/ROADMAP.md) e [architettura](docs/ARCHITECTURE.md)
-- [Ambiente](docs/ENVIRONMENT.md)
-- [Baseline](docs/BASELINE.md), [esperimenti](docs/EXPERIMENTS.md) e [letteratura](docs/LITERATURE.md)
+- [Scientific context](PROJECT_CONTEXT.md), [status](STATUS.md) and [working protocol](AGENTS.md)
+- [Decisions](docs/DECISIONS.md), [roadmap](docs/ROADMAP.md) and [architecture](docs/ARCHITECTURE.md)
+- [Environment](docs/ENVIRONMENT.md)
+- [Baseline](docs/BASELINE.md), [experiments](docs/EXPERIMENTS.md) and [literature](docs/LITERATURE.md)
 
-## Organizzazione
+## Organization
 
-| Repository | Visibilità | Posizione locale |
+| Repository | Visibility | Local location |
 |---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` | Privata | Directory principale |
-| `simoneperrotta001/dagonstar`, fork di `DagOnStar/dagonstar` | Pubblica | `dagonstar/`, ignorata da questa repository |
-| `simoneperrotta001/DAGonWeb`, fork di `DagOnStar/DAGonWeb` | Pubblica | `DAGonWeb/`, ignorata da questa repository |
+| `simoneperrotta001/dagonstar-adaptive-workflows` | Private | Root directory |
+| `simoneperrotta001/dagonstar`, fork of `DagOnStar/dagonstar` | Public | `dagonstar/`, ignored by this repository |
+| `simoneperrotta001/DAGonWeb`, fork of `DagOnStar/DAGonWeb` | Public | `DAGonWeb/`, ignored by this repository |
 
-Le tre repository hanno versionamenti indipendenti. `research/` è destinata alle note di ricerca, `results/` ai risultati selezionati ed `environments/` alle specifiche riproducibili degli ambienti.
+The three repositories are versioned independently. The workspace structure, the Git strategy and the use of worktrees are described in the [ADRs](docs/adr/). Directories are created only when they receive content.
