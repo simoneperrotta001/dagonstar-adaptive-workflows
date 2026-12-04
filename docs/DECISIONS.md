@@ -26,7 +26,7 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | Decision | Rationale or origin |
 |---|---|
 | Claude Code replaces Codex as the agentic development environment | User instruction. ChatGPT keeps the scientific coordination |
-| Private repository `dagonstar-adaptive-workflows`, which remains private | Scientific coordination, documentation, benchmarks and selected results |
+| Private repository `dagonstar-adaptive-workflows`, which remains private. Superseded on 4 December 2026: the repository becomes public | Scientific coordination, documentation, benchmarks and selected results |
 | Forks nested in the root directory, independent and excluded by `.gitignore`. No submodules | Independent versioning without submodule complexity. Fork SHAs must be recorded in result manifests and exports |
 | Git strategy: private repository `main` with short-lived branches; fork `main` mirrors upstream with no own contributions; development on dedicated branches following upstream conventions ([ADR-0002](adr/0002-git-branching-and-baseline.md)) | Simplicity proportionate to a single author and compatibility with upstream. GitFlow not adopted |
 | Public development of the thesis code in the forks authorized. Every push requires approval | User instruction. No private mirror, Git bundle or dedicated backup system |
@@ -38,7 +38,7 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | Manual mode as default. Auto Mode not enabled | Keep manual approvals |
 | No changes to global Claude Code configuration or system permissions | Shared workstation |
 | `venv` environments with the system Python, without installing `uv` | No additional installation |
-| Lightweight CI/CD for the private repository, to be built in Step 24 | Limited GitHub Actions minutes for private repositories |
+| Lightweight CI/CD for the coordination repository, to be built in Step 24 | Originally: limited GitHub Actions minutes for private repositories. The repository has been public since 4 December 2026 |
 | Step numbering 14–25 kept | Continuity with the agreed roadmap |
 | DAGonWeb baseline with DAGonStar `f62ceea`, separate from the development environment with DAGonStar `c5ae84a`, whose compatibility is not assumed | DAGonWeb `main` declares the dependency on `f62ceea` |
 | The audit's "Decisioni da concordare" concern the bachelor's thesis and are out of the current scope | The audit stays unchanged. The clarification is recorded in [ENVIRONMENT.md](ENVIRONMENT.md) |
@@ -47,8 +47,8 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 
 | Decision | Rationale or origin |
 |---|---|
-| Original audit included in the private repository, with content and SHA-256 unchanged. Excluded from automatic exports to ChatGPT and from the public repositories | It contains workstation infrastructure information, without secrets |
-| Local `user.email` in the private repository equal to the existing global Git value. Global configuration unchanged | Local-only identity |
+| Original audit included in the private repository, with content and SHA-256 unchanged. Excluded from automatic exports to ChatGPT and from the public repositories. Superseded on 4 December 2026: the audit is kept outside version control | It contains workstation infrastructure information, without secrets |
+| Local `user.email` in the private repository equal to the existing global Git value. Global configuration unchanged. Superseded on 4 December 2026 by the GitHub noreply address | Local-only identity |
 | Empty directories kept without `.gitkeep`, to be handled in Step 19 | Avoid placeholder files before the structure is defined |
 | Note in the local Claude Code memory kept. Versioned documentation remains the official source. Automatic memory management in Step 22 | Separate local operational preferences from shared decisions |
 | First commit and first push authorized only for the private repository | Explicit user approval |
@@ -72,11 +72,33 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | Annotated tags `thesis-baseline-2026-12-03` created in both forks and pushed only to their `origin` | Keep the baseline commits reachable. The full SHAs remain the definitive reference |
 | English is the official language of technical and scientific artifacts. Conversations and operational reports stay in Italian. Both thesis titles are kept. The audit and the forks' official documents are not translated. Details in [AGENTS.md](../AGENTS.md) | User instruction, for consistency with upstream conventions and potential publication |
 
+## Decisions approved on 4 December 2026 (Step 20)
+
+| Decision | Rationale or origin |
+|---|---|
+| Root `CLAUDE.md` imports `AGENTS.md` and adds only Claude-specific rules, including the orchestration protocol and the worktree fallback | AGENTS.md stays canonical. The import is required because a CLAUDE.md disables native AGENTS.md loading |
+| Five project subagents in `.claude/agents/`: `architect` (opus, read-only tools), `implementer` (sonnet), `test-runner` (haiku, no edit tools), `reviewer` (opus, read-only tools Read, Grep, Glob after the correction requested in the ChatGPT review, effective from the next session start), `research-analyst` (sonnet, read-only tools, no web tools) | Roles approved in the Step 16 plan. Minimum tools for each role. No `permissionMode`, `memory`, `isolation` or Agent tool, so the session's Manual mode applies and delegation cannot recurse |
+| `implementer` does not use native worktree isolation | Native isolation targets the session's repository (the coordination repository) and not the forks |
+| Empirical verification of native worktree targeting deferred until needed. `worktree.baseRef` unchanged | The approved test was stopped because the default `fresh` base fetches from `origin` ([ADR-0003](adr/0003-git-worktrees.md)) |
+
+## Decisions approved on 4 December 2026 (repository visibility)
+
+| Decision | Rationale or origin |
+|---|---|
+| The coordination repository becomes public after privacy remediation. It contains only material authorized for public release | User decision after review with ChatGPT. ChatGPT reviews published commits directly on GitHub |
+| The original workstation audit and other confidential local material stay outside version control. The audit stays unchanged byte for byte | It contains infrastructure information about a shared workstation |
+| History rewritten to remove the audit, personal and unnecessary infrastructure details and the personal commit email, preserving messages, author names and dates. Published with a single approved `--force-with-lease` on `main`. Commit SHAs in this repository's documentation refer to the rewritten history | Privacy remediation. A verified local backup is kept outside the repository |
+| GitHub noreply address as local `user.email` in all three repositories | Do not expose the personal email in public commits |
+| Pre-push confidentiality check for all three repositories ([AGENTS.md](../AGENTS.md)) | Public visibility of the whole workspace |
+| `research/`, `prototypes/`, `experiments/` and `results/` contain only material authorized for public release. Publishing unpublished scientific results requires explicit approval ([ADR-0001](adr/0001-workspace-structure.md)) | Public repository |
+| Step 23 renamed "Selective synchronization with ChatGPT", with numbering unchanged | Direct GitHub access replaces exports of published documentation |
+
 ## Proposals and open issues
 
 - Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.
 - Confirm with the supervisor the scientific self-sufficiency of objective 1, and agree on metrics, baseline and benchmarks.
 - Target branch of future upstream pull requests: `main` or `development`.
 - Institutional rules on AI use, including any disclosure in public commits, and possible constraints on scientific publication.
-- Permissions of local Claude Code transcripts, sandbox and Claude Code features not yet confirmed, including `isolation: worktree` with nested repositories, to be verified in the relevant steps.
+- Permissions of local Claude Code transcripts and the sandbox, to be verified in Step 22.
+- Final republication of the coordination repository, after validation, by the user.
 - Authorized LLM backends, if any, to be chosen in a later phase.

@@ -6,11 +6,11 @@ Before every activity, read this file, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md),
 
 - ChatGPT supports scientific research, design, review and critical analysis.
 - Claude Code analyses the actual code, implements, runs tests, debugs and conducts experiments.
-- The versioned documentation in this repository is the shared source of truth. ChatGPT receives it through selective, deterministic exports, not through direct access.
+- The versioned documentation in this repository is the shared source of truth. ChatGPT reviews published commits directly on GitHub. Uncommitted changes, local test evidence and repository-state reports are shared selectively.
 
 ## Repositories
 
-- `dagonstar-adaptive-workflows`: private scientific coordination repository. It must remain private.
+- `dagonstar-adaptive-workflows`: public scientific coordination repository. It contains only material authorized for public release. Confidential local material, including the original workstation audit, stays outside version control.
 - `dagonstar/` and `DAGonWeb/`: public forks, cloned in the root directory, versioned independently and excluded from this repository through `.gitignore`. Their `main` mirrors upstream and receives no own contributions. Development happens on dedicated branches ([ADR-0002](docs/adr/0002-git-branching-and-baseline.md)).
 
 ## Language
@@ -29,7 +29,8 @@ After every significant activity, update STATUS.md with date, objective, complet
 - Execute only the step explicitly authorized by the user and recorded in STATUS.md. Keep the manual approval mode.
 - Follow explicit prohibitions strictly, even when an operation seems harmless: simulations, `--dry-run` and alternative checks fall under the prohibition. When in doubt, ask before acting.
 - Commits, pushes, merges and pull requests require explicit approval.
+- Before every push to any of the three repositories, check that it contains no credentials, personal data, unnecessary infrastructure information or unauthorized unpublished scientific results.
 - Without explicit authorization it is forbidden to: modify the repositories of the previous bachelor's thesis; modify existing Python or Conda environments; install software or global dependencies; use `sudo`; modify NVIDIA drivers, CUDA or system configuration; terminate other users' processes; modify global Git configuration or global agent configuration.
 - Do not read, export or publish credentials, secrets, personal data or unnecessary infrastructure information. Do not publish unpublished scientific results without authorization.
 - The existing LLM services on the workstation are excluded from any use, query, modification and shutdown.
-- Preserve the original workstation audit report in full.
+- Preserve the original workstation audit report in full. It is kept outside version control and is never published.

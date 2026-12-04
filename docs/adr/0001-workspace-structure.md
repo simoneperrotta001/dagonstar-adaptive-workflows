@@ -5,7 +5,7 @@
 
 ## Context
 
-The workspace hosts the private coordination repository and the two public forks, nested and ignored. The layout decision is recorded in [DECISIONS.md](../DECISIONS.md). A structure is needed that separates upstream code, experimental prototypes and scientific documentation, without empty directories or placeholder files.
+The workspace hosts the coordination repository (private until 4 December 2026, then public) and the two public forks, nested and ignored. The layout decision is recorded in [DECISIONS.md](../DECISIONS.md). A structure is needed that separates upstream code, experimental prototypes and scientific documentation, without empty directories or placeholder files.
 
 ## Decision
 
@@ -29,7 +29,7 @@ Target structure. Each directory is created only when it receives its first cont
 Content separation:
 
 - Upstream code and its modifications live only in the forks, on dedicated branches ([ADR-0002](0002-git-branching-and-baseline.md)).
-- Prototypes that modify DAGonStar or DAGonWeb live in `experiment/*` branches of the forks. Independent prototypes live in `prototypes/` and stay private until their placement is decided.
+- Prototypes that modify DAGonStar or DAGonWeb live in `experiment/*` branches of the forks. Independent prototypes live in `prototypes/` until their placement is decided.
 - Scientific documentation lives in `docs/` and `research/`. Raw outputs stay local in `results/raw/` and `results/runs/`, which are already ignored.
 
 When `research/` and `experiments/` receive content, `docs/LITERATURE.md` and the protocol in `docs/EXPERIMENTS.md` will be moved there to avoid duplication.
@@ -38,4 +38,5 @@ When `research/` and `experiments/` receive content, `docs/LITERATURE.md` and th
 
 - The pre-existing empty directories `research/`, `results/` and `environments/` have been removed and will be recreated with their first content.
 - Tools launched from the root (linters, tests) must exclude `dagonstar/`, `DAGonWeb/` and `worktrees/`.
+- Amendment of 4 December 2026: the coordination repository is public. `research/`, `prototypes/`, `experiments/` and `results/` may contain only material authorized for public release. Publishing unpublished scientific results requires explicit approval. Material not yet authorized stays local and untracked.
 - The final placement of the adaptive module (engine, DAGonWeb or independent package) remains open until the baseline study.

@@ -1,8 +1,8 @@
 # Project status
 
-**Last update:** 3 December 2026 (end-of-day checkpoint)  
-**Current state:** Steps 14–19 completed. No step is currently authorized.  
-**Next step:** Step 20 — Multi-agent architecture and custom subagents, to start only after explicit authorization.
+**Last update:** 4 December 2026  
+**Current state:** Steps 14–20 completed. The coordination repository history has been remediated for public visibility. The repository is still private, pending republication by the user.  
+**Next action:** Step 21 (skills, hooks, rules and granular permissions), to start only after explicit authorization.
 
 ## Completed steps
 
@@ -13,13 +13,15 @@
 | 16 | Claude Code migration plan approved with clarifications |
 | 17 | Private repository initialized. First commit `e2895957cfa37bc09ff88c77b8ecb43ae162e410`, push verified |
 | 18 | Forks cloned with `origin`/`upstream`, push to upstream disabled, local identity with GitHub noreply address. Commit `78fe75464a59be83f2b5e0782ef2f211d4ab8bc6`, push verified |
-| 19 | ADRs 0001–0003 accepted (workspace structure, Git strategy, worktrees). Empty directories removed, `/worktrees/` ignored. Baseline tags created and pushed to the forks' `origin`. Documentation translated into English. The closing commit is the one that introduces this version of the file; its SHA will be recorded at the next update |
+| 19 | ADRs 0001–0003 accepted (workspace structure, Git strategy, worktrees). Empty directories removed, `/worktrees/` ignored. Baseline tags created and pushed to the forks' `origin`. Documentation translated into English. Closing commit `5c1cf99250dfbed1e95d048aef239c49e32b1cc8`, push verified |
+| 20 | Completed on 4 December 2026. Root `CLAUDE.md` (imports `AGENTS.md`) and five subagents in `.claude/agents/` created. Claude Code 2.1.335 capabilities verified and recorded in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md). Native worktree isolation targets the session's repository, so the fallback is recorded in ADR-0003 and CLAUDE.md. Second session, same day, after the ChatGPT review: CLAUDE.md and its AGENTS.md import were loaded and all five agents were discovered. `reviewer` was restricted to Read, Grep and Glob, which takes effect at the next session start. The read-only `architect` smoke test passed (the `dagon/agentic/` handoff); it quoted the project instructions, kept the repository boundaries, changed no files, and its cited lines were spot-checked. The worktree test was approved but stopped before execution, because the default `worktree.baseRef: fresh` fetches from `origin`. The empirical verification is deferred until needed and `worktree.baseRef` is unchanged. The persistent `reviewer` definition contains only Read, Grep and Glob |
+| Visibility (4 December 2026) | Coordination repository made public by the user, then temporarily private again. Read-only privacy audit, then history remediation in an isolated local clone: original workstation audit removed, personal and unnecessary infrastructure details generalized in all historical documents, commit email replaced by the GitHub noreply address, messages, author names and dates preserved. Published with one approved `--force-with-lease`. The workspace was migrated without restoring removed content and the Step 20 changes were preserved exactly. Verified backups and the original audit are kept outside the repository. Public-repository policy recorded in AGENTS.md, DECISIONS and ADRs 0001–0003. Step 23 renamed |
 
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
 |---|---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` (private) | `.` | `main` → `origin/main` | Step 19 closing commit, after `78fe754` |
+| `simoneperrotta001/dagonstar-adaptive-workflows` (private, to be republished) | `.` | `main` → `origin/main` | Step 20 closing commit, after `5c1cf99`. SHAs refer to the rewritten history |
 | `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | HEAD `c5ae84a`, clean |
 | `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | HEAD `efcf77b`, clean |
 
@@ -37,14 +39,17 @@ The DAGonWeb baseline (with DAGonStar `f62ceea`) is separate from the integrated
 
 ## Approved decisions
 
-Recorded in [docs/DECISIONS.md](docs/DECISIONS.md), with rationale and consequences in [docs/adr/](docs/adr/). Key points: private coordination repository with nested, ignored forks; fork `main` mirrors upstream; development on `feature/*`, `fix/*`, `experiment/*` and `docs/*` branches; worktrees only for parallel work; English for all technical and scientific artifacts, Italian for conversations and operational reports.
+Recorded in [docs/DECISIONS.md](docs/DECISIONS.md), with rationale and consequences in [docs/adr/](docs/adr/). Key points: public coordination repository (after remediation) with nested, ignored forks; confidential material outside version control; fork `main` mirrors upstream; development on `feature/*`, `fix/*`, `experiment/*` and `docs/*` branches; worktrees only for parallel work; English for all technical and scientific artifacts, Italian for conversations and operational reports.
 
 ## Open decisions
 
 - Target branch of future upstream pull requests (`main` or `development`).
 - Institutional rules on AI use, including disclosure in public commits, and constraints on scientific publication.
 - Supervisor confirmation of the scientific self-sufficiency of objective 1. Baseline, metrics and adaptive strategy remain open.
-- To verify in later steps: Claude Code `isolation: worktree` with nested repositories (Step 20), permissions of local transcripts and sandbox (Step 22).
+- Republication of the coordination repository by the user. Commits previously published may remain reachable on GitHub by direct SHA until GitHub's cleanup; a GitHub Support request is possible but not authorized.
+- Observing the `reviewer` correction and the Sonnet and Haiku assignments requires a new session or later use. Command- and path-level enforcement for subagents is deferred to Step 21.
+- The fork's `py_compile` verification command does not cover `dagon/agentic/*.py` (`dagonstar/AGENTS.md:89`). Handoffs for agentic work must add it explicitly.
+- Step 22: permissions of local transcripts, sandbox.
 
 ## Operational and security constraints
 
@@ -53,12 +58,13 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 - Manual approval mode. Commits, pushes, merges and pull requests only with explicit approval. Explicit prohibitions also cover `--dry-run` and simulations.
 - No push to upstream. No installation, global configuration changes or `sudo`.
 - Do not touch the previous thesis repositories, existing environments or the existing LLM services.
-- The audit stays unchanged byte for byte (SHA-256 `de92cfeddcae1a5f2966c07133b77896629ca16cfadc84b73f25467ba3d72319`) and is excluded from exports and public repositories.
+- The original workstation audit stays unchanged byte for byte (SHA-256 `de92cfeddcae1a5f2966c07133b77896629ca16cfadc84b73f25467ba3d72319`), outside version control, and is never published.
+- Before every push to any of the three repositories, run the confidentiality check required by AGENTS.md.
 - No massive documentation checks through subagents.
 
 ## Resuming the next session
 
-1. Read `AGENTS.md`, `PROJECT_CONTEXT.md`, this file and `docs/DECISIONS.md`.
-2. Check the state: `git status -sb` and `git log -1` in the three repositories, plus `git -C dagonstar rev-parse thesis-baseline-2026-12-03^{commit}` and the same command in `DAGonWeb`.
-3. Record the SHA of the Step 19 closing commit in this file.
-4. Wait for the user's authorization of Step 20 (multi-agent architecture and custom subagents). Its first task is to verify the behaviour of `isolation: worktree` with the nested forks before any subagent configuration.
+1. `CLAUDE.md` now loads `AGENTS.md` automatically. Read this file and `docs/DECISIONS.md`.
+2. Check the state: `git status -sb` in the three repositories. Expect the coordination repository clean and aligned with `origin/main`, and the forks clean at their baseline tags.
+3. Confirm that `reviewer` is listed with the tools Read, Grep and Glob only.
+4. Wait for the explicit authorization of Step 21.

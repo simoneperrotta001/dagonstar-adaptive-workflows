@@ -9,10 +9,12 @@ The three repositories are versioned independently. The upstreams use `main`, a 
 
 ## Decision
 
-**Private repository**
+**Coordination repository**
 
 - `main` with short-lived branches (`docs/*`, `feature/*`, `experiment/*`) only when useful.
 - Integration into `main` after review. Every push requires approval.
+- Since 4 December 2026 the repository is public. The pre-push confidentiality check described for the forks applies here too.
+- No force push on `main`. The only exception was a single approved `--force-with-lease` on 4 December 2026, to publish the history rewritten for privacy remediation.
 
 **Forks**
 
