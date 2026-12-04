@@ -93,6 +93,18 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | `research/`, `prototypes/`, `experiments/` and `results/` contain only material authorized for public release. Publishing unpublished scientific results requires explicit approval ([ADR-0001](adr/0001-workspace-structure.md)) | Public repository |
 | Step 23 renamed "Selective synchronization with ChatGPT", with numbering unchanged | Direct GitHub access replaces exports of published documentation |
 
+## Decisions taken in Step 21 (4 December 2026, approved)
+
+| Decision | Rationale or origin |
+|---|---|
+| Project permissions in `.claude/settings.json`: Manual mode, bypass and auto modes disabled, narrow `allow` for read-only inspection, `ask` for consequential operations, `deny` for forbidden ones | Increase autonomy for routine inspection while keeping explicit approval ([ENVIRONMENT.md](ENVIRONMENT.md)) |
+| Deterministic `PreToolUse` guard hook with a confidentiality scan before commits and pushes | Enforce repository boundaries and the public-repository policy. It never allows and is not a security boundary |
+| Confidential paths, service names and strings only in ignored local files | They must not be published |
+| A missing local guard configuration keeps the built-in checks and makes commits and pushes prompt; an invalid one blocks all tool calls | Essential protections must not be disabled silently |
+| The guard validates pushes on the resolved remote and refspecs, and asks when they cannot be resolved | A scan of `HEAD` alone can miss what is actually published |
+| Changes to the guard and project settings prompt; changes to user-level Claude Code configuration are denied | Tamper protection without blocking legitimate maintenance |
+| No project rules, one user-invoked skill (`status-update`), no sandbox, no new integrations | Minimal configuration. The sandbox lacks prerequisites on this workstation |
+
 ## Proposals and open issues
 
 - Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.

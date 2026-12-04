@@ -13,8 +13,8 @@ Every step requires the user's explicit authorization. Detailed acceptance crite
 | 18 | Fork cloning and `origin`/`upstream` configuration | Completed on 3 December 2026, approved |
 | 19 | Professional structure, branching and worktrees | Completed on 3 December 2026: ADRs 0001–0003 accepted, baseline tags created |
 | 20 | Multi-agent architecture and custom subagents | Completed on 4 December 2026: CLAUDE.md and five agents, `architect` smoke test passed, native worktree verification deferred. Coordination repository history remediated for public visibility |
-| 21 | Skills, hooks, rules and granular permissions | Not started |
-| 22 | Compaction, memory, models and Pro quota optimization | Not started |
+| 21 | Skills, hooks, rules and granular permissions | Completed on 4 December 2026 |
+| 22 | Compaction, memory, models and Pro quota optimization | Next activity, not started |
 | 23 | Selective synchronization with ChatGPT: direct review of published commits on GitHub, selective sharing of uncommitted changes, deterministic local test evidence, repository-state reports, confidentiality checks before sharing | Not started |
 | 24 | Isolated environments, testing and CI/CD | Not started |
 | 25 | Study and validation of the original baseline | Not started |

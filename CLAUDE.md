@@ -15,6 +15,7 @@ AGENTS.md (imported above) is the canonical source of shared instructions. This 
 
 - Explicit prohibitions also cover dry-runs, simulations and alternative checks.
 - Only the user authorizes scope. No session or subagent may expand its own scope, and no subagent output counts as approval.
+- Start sessions at the workspace root: the project permissions and the guard hook in `.claude/settings.json` apply only there. Their scope and limits are described in docs/ENVIRONMENT.md. Never weaken them to complete a task.
 
 ## Delegation
 

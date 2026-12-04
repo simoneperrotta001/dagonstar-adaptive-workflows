@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 4 December 2026  
-**Current state:** Steps 14–20 completed. The coordination repository history has been remediated for public visibility. The repository is still private, pending republication by the user.  
-**Next action:** Step 21 (skills, hooks, rules and granular permissions), to start only after explicit authorization.
+**Current state:** Steps 14–21 completed. Step 21 (skills, hooks, rules and granular permissions) was validated, approved after the ChatGPT review, committed and pushed. The repository is still private, pending republication by the user.  
+**Next action:** Step 22, context compaction, memory, model selection and Claude Pro quota optimization. Not started; it requires explicit authorization.
 
 ## Completed steps
 
@@ -17,11 +17,13 @@
 | 20 | Completed on 4 December 2026. Root `CLAUDE.md` (imports `AGENTS.md`) and five subagents in `.claude/agents/` created. Claude Code 2.1.335 capabilities verified and recorded in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md). Native worktree isolation targets the session's repository, so the fallback is recorded in ADR-0003 and CLAUDE.md. Second session, same day, after the ChatGPT review: CLAUDE.md and its AGENTS.md import were loaded and all five agents were discovered. `reviewer` was restricted to Read, Grep and Glob, which takes effect at the next session start. The read-only `architect` smoke test passed (the `dagon/agentic/` handoff); it quoted the project instructions, kept the repository boundaries, changed no files, and its cited lines were spot-checked. The worktree test was approved but stopped before execution, because the default `worktree.baseRef: fresh` fetches from `origin`. The empirical verification is deferred until needed and `worktree.baseRef` is unchanged. The persistent `reviewer` definition contains only Read, Grep and Glob |
 | Visibility (4 December 2026) | Coordination repository made public by the user, then temporarily private again. Read-only privacy audit, then history remediation in an isolated local clone: original workstation audit removed, personal and unnecessary infrastructure details generalized in all historical documents, commit email replaced by the GitHub noreply address, messages, author names and dates preserved. Published with one approved `--force-with-lease`. The workspace was migrated without restoring removed content and the Step 20 changes were preserved exactly. Verified backups and the original audit are kept outside the repository. Public-repository policy recorded in AGENTS.md, DECISIONS and ADRs 0001–0003. Step 23 renamed |
 
+| 21 | Completed on 4 December 2026, approved after the ChatGPT review. Project settings with granular permissions, `PreToolUse` guard hook with tests, `status-update` skill, no rules, sandbox not enabled. Ignored local files hold confidential paths. Details in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md). The hook was observed active in the running session; permission rules and the skill need a new session for full observation. Final validation (4 December 2026), with corrections to the guard only: fallback for a missing local configuration and blocking on an invalid one, tamper protection for the guard and settings, push validation on the actual remote and refspecs (the remote was previously not resolved when omitted, and only `HEAD` was scanned), deny for local-only files in commits and pushes, prompts for redirections, `git -c` and behaviour-changing environment variables, deny before ask, no absolute paths in messages. 17 guard tests pass (7 added as regressions), with synthetic inputs and temporary repositories only. Allow rules unchanged. Forks unchanged |
+
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
 |---|---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` (private, to be republished) | `.` | `main` → `origin/main` | Step 20 closing commit, after `5c1cf99`. SHAs refer to the rewritten history |
+| `simoneperrotta001/dagonstar-adaptive-workflows` (private, to be republished) | `.` | `main` → `origin/main` | Step 21 commit "Configure Claude Code permissions, guard hook and status skill" on top of `f886a4c`, pushed to `origin/main`. SHAs refer to the rewritten history |
 | `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | HEAD `c5ae84a`, clean |
 | `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | HEAD `efcf77b`, clean |
 
@@ -47,9 +49,10 @@ Recorded in [docs/DECISIONS.md](docs/DECISIONS.md), with rationale and consequen
 - Institutional rules on AI use, including disclosure in public commits, and constraints on scientific publication.
 - Supervisor confirmation of the scientific self-sufficiency of objective 1. Baseline, metrics and adaptive strategy remain open.
 - Republication of the coordination repository by the user. Commits previously published may remain reachable on GitHub by direct SHA until GitHub's cleanup; a GitHub Support request is possible but not authorized.
-- Observing the `reviewer` correction and the Sonnet and Haiku assignments requires a new session or later use. Command- and path-level enforcement for subagents is deferred to Step 21.
+- Observing the `reviewer` correction and the Sonnet and Haiku assignments requires a new session or later use.
+- Step 21 runtime verifications, deferred to normal operational use and not blocking: availability of the `status-update` skill, activation of the updated `reviewer` definition, applicability of the guard hook to subagents. Accepted guard limits are listed in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
 - The fork's `py_compile` verification command does not cover `dagon/agentic/*.py` (`dagonstar/AGENTS.md:89`). Handoffs for agentic work must add it explicitly.
-- Step 22: permissions of local transcripts, sandbox.
+- Step 22 (next activity): context compaction, memory, model selection and Claude Pro quota optimization; also permissions of local transcripts and the sandbox.
 
 ## Operational and security constraints
 
@@ -65,6 +68,6 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 ## Resuming the next session
 
 1. `CLAUDE.md` now loads `AGENTS.md` automatically. Read this file and `docs/DECISIONS.md`.
-2. Check the state: `git status -sb` in the three repositories. Expect the coordination repository clean and aligned with `origin/main`, and the forks clean at their baseline tags.
-3. Confirm that `reviewer` is listed with the tools Read, Grep and Glob only.
-4. Wait for the explicit authorization of Step 21.
+2. Check the state: `git status -sb` in the three repositories. Expect the coordination repository clean at the Step 21 commit, aligned with `origin/main`, and the forks clean at their baseline tags.
+3. Confirm that `reviewer` is listed with the tools Read, Grep and Glob only, and that `/status-update` is available.
+4. Wait for the authorization of Step 22.
