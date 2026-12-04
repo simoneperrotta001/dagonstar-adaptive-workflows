@@ -85,7 +85,7 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 
 | Decision | Rationale or origin |
 |---|---|
-| The coordination repository becomes public after privacy remediation. It contains only material authorized for public release | User decision after review with ChatGPT. ChatGPT reviews published commits directly on GitHub |
+| The coordination repository becomes public after privacy remediation. It contains only material authorized for public release. Made public again by the user during Step 23, before its completion | User decision after review with ChatGPT. ChatGPT reviews published commits directly on GitHub |
 | The original workstation audit and other confidential local material stay outside version control. The audit stays unchanged byte for byte | It contains infrastructure information about a shared workstation |
 | History rewritten to remove the audit, personal and unnecessary infrastructure details and the personal commit email, preserving messages, author names and dates. Published with a single approved `--force-with-lease` on `main`. Commit SHAs in this repository's documentation refer to the rewritten history | Privacy remediation. A verified local backup is kept outside the repository |
 | GitHub noreply address as local `user.email` in all three repositories | Do not expose the personal email in public commits |
@@ -112,17 +112,28 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | Native automatic compaction, with compaction guidance in a "Compact Instructions" section of CLAUDE.md. No custom summarization scripts, compaction hooks or extra LLM calls | Native mechanism supported by version 2.1.336, without duplicating the documentation |
 | Context, model, effort and usage policy in CLAUDE.md; verified capabilities in [ENVIRONMENT.md](ENVIRONMENT.md). Subagent definitions and model assignments unchanged. No `opusplan`, custom router or Agent Teams | Minimal configuration; per-task model selection already belongs to the main session |
 | Auto memory kept enabled with the native default, limited to operational feedback not yet in the versioned documentation. No subagent memory. Existing entries kept | Low overhead; the versioned documentation stays canonical |
-| Commits in the three repositories carry Simone Perrotta as sole author with the noreply identity, without Claude trailers or promotional PR text. `attribution.commit` and `attribution.pr` empty in the project settings. History unchanged | Explicit user decision. Institutional or publication disclosure requirements still apply |
+| Commits in the three repositories carry Simone Perrotta as sole author with the noreply identity, without Claude trailers or promotional PR text. `attribution.commit` and `attribution.pr` empty in the project settings. History unchanged | Explicit user decision. It concerns Git identity only; any institutional obligation to declare the use of AI tools in the thesis or publications is a separate open question |
 | Resume a session to continue the same activity; start a fresh one for an independent activity, excessive context or updated configuration. `/resume` is not mandatory | Clarification from the ChatGPT review |
 | Negative security tests use synthetic inputs or controlled fixtures only ([AGENTS.md](../AGENTS.md)) | Clarification from the ChatGPT review: the Step 22 smoke test issued a real `git stash drop`, harmless only because no stash existed |
 | Local Claude Code file permissions left unchanged | `~/.claude` is `700` and transcripts are `600`; no access by other users identified |
+
+## Decisions taken in Step 23 (4 December 2026, approved)
+
+| Decision | Rationale or origin |
+|---|---|
+| Evidence for ChatGPT is exported by `scripts/review_export.py`, a standard-library CLI with tests in `tests/`: explicit `REPOSITORY:PATH` selections, verbatim files, staged, unstaged and baseline diffs, repository state and SHA-256 hashes, in one Markdown artifact. No LLM, network, summaries or automatic test runs | ChatGPT cannot reach the workstation, and GitHub access depends on visibility. Deterministic, reviewable evidence |
+| Conservative selection: repository boundaries and canonical paths enforced; traversal, symlinks, binary and non-UTF-8 files refused; local-only, credential, environment, cache, archive and Git-internal paths refused; untracked files need `--allow-untracked`, ignored files and untracked data need `--evidence`; size limit without truncation | Prevent accidental export of confidential or unauthorized material |
+| The content scan reuses the confidential strings and protected paths of the ignored `guard.local.json` by reading its JSON format only, without importing guard code; any finding aborts the export without printing the value. Content exports require that file; without it only a status report is produced | Single local list of confidential values, minimal coupling. Pattern-based, not a guarantee |
+| Exports are written only under the ignored `exports/` directory of the coordination repository (mode 600, no symbolic links in the path) or to standard output, and are inspected by the user before upload. Diffs and comparisons hide protected paths, `exports/` and renames or copies of protected files; repository directories must not be symbolic links | ChatGPT review corrections |
+| The guard denies committing or pushing files under `exports/` of the coordination repository, even when force-added | Scoped guard change authorized in the ChatGPT review |
+| Exporter limitations accepted: pattern-based scan, untracked copies of protected files recognised only by content, worktrees not yet selectable, checks and writes not atomic against concurrent workspace changes ([ENVIRONMENT.md](ENVIRONMENT.md)) | Final ChatGPT review; no further functionality |
+| Documentation duplication reduced: STATUS keeps outcomes and references, baseline SHAs only in BASELINE.md, ENVIRONMENT capability tables consolidated by version | Proposals approved in the ChatGPT review |
 
 ## Proposals and open issues
 
 - Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.
 - Confirm with the supervisor the scientific self-sufficiency of objective 1, and agree on metrics, baseline and benchmarks.
 - Target branch of future upstream pull requests: `main` or `development`.
-- Institutional rules on AI use, including any disclosure in public commits, and possible constraints on scientific publication.
+- Institutional rules on declaring the use of AI tools in the thesis and in publications, to be verified; separate from the sole-author Git convention. Possible constraints on scientific publication.
 - Sandbox not enabled (prerequisites missing, see [ENVIRONMENT.md](ENVIRONMENT.md)). Transcript permissions verified in Step 22.
-- Final republication of the coordination repository, after validation, by the user.
 - Authorized LLM backends, if any, to be chosen in a later phase.

@@ -56,8 +56,8 @@ class GuardTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def run_guard(self, payload, cwd=None, raw=None, config=None):
-        env = {**self.env, "GUARD_LOCAL_CONFIG": config or self.config, "CLAUDE_PROJECT_DIR": self.project}
+    def run_guard(self, payload, cwd=None, raw=None, config=None, project=None):
+        env = {**self.env, "GUARD_LOCAL_CONFIG": config or self.config, "CLAUDE_PROJECT_DIR": project or self.project}
         data = raw if raw is not None else json.dumps({"cwd": cwd or self.project, **payload})
         res = subprocess.run([sys.executable, "-I", GUARD], input=data, capture_output=True, text=True,
                              env=env, timeout=20)
@@ -355,6 +355,21 @@ class GuardTest(unittest.TestCase):
         sh(["git", "add", "a.md"], repo, self.env)
         self.assertEqual(self.bash(f"git commit -m 'ask {LEAK_EMAIL}'", cwd=repo), "deny")
         self.assertIsNone(self.bash("git commit -m 'Clean message'", cwd=repo))
+
+    def test_coordination_exports_never_committed_or_pushed(self):
+        repo = self.make_repo("exports-coordination")
+        self.commit(repo, "a.md", "clean\n", "Initial")
+        sh(["git", "remote", "add", "origin", "git@github.com:someone/fixture.git"], repo, self.env)
+        os.makedirs(os.path.join(repo, "exports"))
+        with open(os.path.join(repo, "exports", "review.md"), "w") as fh:
+            fh.write("clean export\n")
+        sh(["git", "add", "-f", "exports/review.md"], repo, self.env)
+        commit = {"tool_name": "Bash", "tool_input": {"command": "git commit -m add"}}
+        self.assertEqual(self.run_guard(commit, cwd=repo, project=repo), "deny")
+        self.assertIsNone(self.run_guard(commit, cwd=repo), "exports/ is only reserved in the coordination repository")
+        sh(["git", "commit", "-q", "-m", "Fixture commit made outside the guard"], repo, self.env)
+        push = {"tool_name": "Bash", "tool_input": {"command": "git push origin main"}}
+        self.assertEqual(self.run_guard(push, cwd=repo, project=repo), "deny")
 
     def test_fork_messages_do_not_expose_absolute_paths(self):
         res = subprocess.run([sys.executable, "-I", GUARD], capture_output=True, text=True,

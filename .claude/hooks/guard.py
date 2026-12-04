@@ -15,7 +15,8 @@ Checks:
 - confidentiality scan of staged changes and commit messages before
   `git commit`, and of the commits and annotated tags that a `git push`
   would send, resolved from its actual refspecs; unresolvable pushes ask;
-- local-only files (`*.local.*`, `.env*`) in staged or outgoing changes;
+- local-only files (`*.local.*`, `.env*`) in staged or outgoing changes, and
+  generated review exports (`exports/`) of the coordination repository;
 - changes to the guard, its configuration and the project settings (ask),
   and to the user-level Claude Code settings (deny);
 - network, installation, process-signalling, output redirection, `git -c`
@@ -577,10 +578,14 @@ def added_lines(diff):
     return [l[1:] for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")]
 
 
-def check_names(output, what):
+def check_names(output, what, repo):
     names = [n.strip() for n in re.split(r"[\0\n]", output or "") if n.strip()]
     if any(LOCAL_NAME.search(n) for n in names):
         deny(f"Local-only files (*.local.*, .env*) are included in {what}.")
+    project = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.dirname(CLAUDE_DIR))
+    top = git(["rev-parse", "--show-toplevel"], repo)
+    if top and os.path.realpath(top.strip()) == project and any(n.startswith("exports/") for n in names):
+        deny(f"Generated review exports (exports/) are included in {what}.")
 
 
 def scan_commit_message(rest, ctx):
@@ -600,7 +605,7 @@ def scan_staged(repo, ctx):
     if names is None or diff is None:
         ask("Staged changes could not be inspected.")
         return
-    check_names(names, "the staged changes")
+    check_names(names, "the staged changes", repo)
     found = findings(added_lines(diff), ctx)
     if found:
         deny("Confidentiality check failed on staged changes: " + ", ".join(sorted(found)) + ".")
@@ -619,7 +624,7 @@ def scan_revisions(repo, commits, ctx):
     for line in log.splitlines():
         if line.startswith(("AUTHOR ", "COMMITTER ")) and not NOREPLY.search(line.split(" ", 1)[1]):
             deny("An outgoing commit has a non-noreply author or committer e-mail.")
-    check_names(names, "the outgoing commits")
+    check_names(names, "the outgoing commits", repo)
     found = findings(added_lines(log) + messages.splitlines(), ctx)
     if found:
         deny("Confidentiality check failed on outgoing commits: " + ", ".join(sorted(found)) + ".")

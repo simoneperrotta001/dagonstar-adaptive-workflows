@@ -15,8 +15,8 @@ Every step requires the user's explicit authorization. Detailed acceptance crite
 | 20 | Multi-agent architecture and custom subagents | Completed on 4 December 2026: CLAUDE.md and five agents, `architect` smoke test passed, native worktree verification deferred. Coordination repository history remediated for public visibility |
 | 21 | Skills, hooks, rules and granular permissions | Completed on 4 December 2026 |
 | 22 | Compaction, memory, models and Pro quota optimization | Completed on 4 December 2026, approved |
-| 23 | Selective synchronization with ChatGPT: direct review of published commits on GitHub, selective sharing of uncommitted changes, deterministic local test evidence, repository-state reports, confidentiality checks before sharing | Next activity, not started |
-| 24 | Isolated environments, testing and CI/CD | Not started |
+| 23 | Selective synchronization with ChatGPT: direct review of published commits on GitHub, selective sharing of uncommitted changes, deterministic local test evidence, repository-state reports, confidentiality checks before sharing | Completed on 4 December 2026, approved |
+| 24 | Isolated environments, testing and CI/CD | Next activity, not started |
 | 25 | Study and validation of the original baseline | Not started |
 
 ## Subsequent scientific phases

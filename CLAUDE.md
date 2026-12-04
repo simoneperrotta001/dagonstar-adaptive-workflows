@@ -42,4 +42,4 @@ When compacting, keep: the current objective and authorized scope; explicit user
 
 ## Worktrees
 
-Native worktree isolation (`isolation: worktree`, `EnterWorktree`, `claude --worktree`) creates worktrees of the repository the session was started in. From the workspace root, that is the coordination repository, whose worktrees do not contain the forks. For fork code, do not use native isolation. Use either a fork worktree prepared under `worktrees/<repo>/<slug>/` (ADR-0003), with approval, passing its absolute path in the handoff, or a session started in the intended repository.
+Native worktree isolation (`isolation: worktree`, `EnterWorktree`, `claude --worktree`) creates worktrees of the repository the session was started in. From the workspace root, that is the coordination repository, whose worktrees do not contain the forks. For fork code, do not use native isolation. Use a fork worktree prepared under `worktrees/<repo>/<slug>/` (ADR-0003), with approval, passing its absolute path in the handoff. Sessions still start at the workspace root, so the project protections apply.

@@ -6,7 +6,7 @@ Before every activity, read this file, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md),
 
 - ChatGPT supports scientific research, design, review and critical analysis.
 - Claude Code analyses the actual code, implements, runs tests, debugs and conducts experiments.
-- The versioned documentation in this repository is the shared source of truth. ChatGPT reviews published commits directly on GitHub. Uncommitted changes, local test evidence and repository-state reports are shared selectively.
+- The versioned documentation in this repository is the shared source of truth. ChatGPT reviews published commits directly on GitHub. Uncommitted changes, local test evidence and repository-state reports are shared selectively, as verbatim exports produced by `scripts/review_export.py` (examples in its `--help`) and inspected by the user before upload.
 
 ## Repositories
 
@@ -18,7 +18,7 @@ Before every activity, read this file, [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md),
 - English is the official language of all technical and scientific artifacts: documentation (including this file, README, PROJECT_CONTEXT, STATUS, ADRs, ROADMAP and DECISIONS), agent configuration (subagents, skills, rules, hooks), code, comments, docstrings, commits, issues, pull requests, tests, benchmarks, notebooks and experimental protocols.
 - Conversations with the user and operational reports are in Italian.
 - The thesis keeps both official titles, Italian and English.
-- The original workstation audit stays in its original form, unchanged byte for byte. The forks' official documents are never translated or modified.
+- The original workstation audit stays in its original form, unchanged byte for byte. The forks' official documents are never translated, and are modified only when an authorized contribution requires it, following upstream conventions.
 
 ## Documentation
 
