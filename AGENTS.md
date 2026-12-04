@@ -28,6 +28,7 @@ After every significant activity, update STATUS.md with date, objective, complet
 
 - Execute only the step explicitly authorized by the user and recorded in STATUS.md. Keep the manual approval mode.
 - Follow explicit prohibitions strictly, even when an operation seems harmless: simulations, `--dry-run` and alternative checks fall under the prohibition. When in doubt, ask before acting.
+- Negative security tests use synthetic inputs or controlled fixtures. Never attempt a prohibited real operation merely to verify that a guard blocks it.
 - Commits, pushes, merges and pull requests require explicit approval.
 - Before every push to any of the three repositories, check that it contains no credentials, personal data, unnecessary infrastructure information or unauthorized unpublished scientific results.
 - Without explicit authorization it is forbidden to: modify the repositories of the previous bachelor's thesis; modify existing Python or Conda environments; install software or global dependencies; use `sudo`; modify NVIDIA drivers, CUDA or system configuration; terminate other users' processes; modify global Git configuration or global agent configuration.

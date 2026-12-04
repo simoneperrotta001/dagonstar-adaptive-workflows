@@ -105,12 +105,24 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | Changes to the guard and project settings prompt; changes to user-level Claude Code configuration are denied | Tamper protection without blocking legitimate maintenance |
 | No project rules, one user-invoked skill (`status-update`), no sandbox, no new integrations | Minimal configuration. The sandbox lacks prerequisites on this workstation |
 
+## Decisions taken in Step 22 (4 December 2026, approved)
+
+| Decision | Rationale or origin |
+|---|---|
+| Native automatic compaction, with compaction guidance in a "Compact Instructions" section of CLAUDE.md. No custom summarization scripts, compaction hooks or extra LLM calls | Native mechanism supported by version 2.1.336, without duplicating the documentation |
+| Context, model, effort and usage policy in CLAUDE.md; verified capabilities in [ENVIRONMENT.md](ENVIRONMENT.md). Subagent definitions and model assignments unchanged. No `opusplan`, custom router or Agent Teams | Minimal configuration; per-task model selection already belongs to the main session |
+| Auto memory kept enabled with the native default, limited to operational feedback not yet in the versioned documentation. No subagent memory. Existing entries kept | Low overhead; the versioned documentation stays canonical |
+| Commits in the three repositories carry Simone Perrotta as sole author with the noreply identity, without Claude trailers or promotional PR text. `attribution.commit` and `attribution.pr` empty in the project settings. History unchanged | Explicit user decision. Institutional or publication disclosure requirements still apply |
+| Resume a session to continue the same activity; start a fresh one for an independent activity, excessive context or updated configuration. `/resume` is not mandatory | Clarification from the ChatGPT review |
+| Negative security tests use synthetic inputs or controlled fixtures only ([AGENTS.md](../AGENTS.md)) | Clarification from the ChatGPT review: the Step 22 smoke test issued a real `git stash drop`, harmless only because no stash existed |
+| Local Claude Code file permissions left unchanged | `~/.claude` is `700` and transcripts are `600`; no access by other users identified |
+
 ## Proposals and open issues
 
 - Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.
 - Confirm with the supervisor the scientific self-sufficiency of objective 1, and agree on metrics, baseline and benchmarks.
 - Target branch of future upstream pull requests: `main` or `development`.
 - Institutional rules on AI use, including any disclosure in public commits, and possible constraints on scientific publication.
-- Permissions of local Claude Code transcripts and the sandbox, to be verified in Step 22.
+- Sandbox not enabled (prerequisites missing, see [ENVIRONMENT.md](ENVIRONMENT.md)). Transcript permissions verified in Step 22.
 - Final republication of the coordination repository, after validation, by the user.
 - Authorized LLM backends, if any, to be chosen in a later phase.

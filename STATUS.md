@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 4 December 2026  
-**Current state:** Steps 14–21 completed. Step 21 (skills, hooks, rules and granular permissions) was validated, approved after the ChatGPT review, committed and pushed. The repository is still private, pending republication by the user.  
-**Next action:** Step 22, context compaction, memory, model selection and Claude Pro quota optimization. Not started; it requires explicit authorization.
+**Current state:** Steps 14–22 completed. Step 22 (context compaction, memory, model selection and Claude Pro quota optimization) was approved after the ChatGPT review, committed and pushed. The repository is still private, pending republication by the user.  
+**Next action:** Step 23, selective synchronization with ChatGPT. Not started; it requires explicit authorization.
 
 ## Completed steps
 
@@ -18,6 +18,7 @@
 | Visibility (4 December 2026) | Coordination repository made public by the user, then temporarily private again. Read-only privacy audit, then history remediation in an isolated local clone: original workstation audit removed, personal and unnecessary infrastructure details generalized in all historical documents, commit email replaced by the GitHub noreply address, messages, author names and dates preserved. Published with one approved `--force-with-lease`. The workspace was migrated without restoring removed content and the Step 20 changes were preserved exactly. Verified backups and the original audit are kept outside the repository. Public-repository policy recorded in AGENTS.md, DECISIONS and ADRs 0001–0003. Step 23 renamed |
 
 | 21 | Completed on 4 December 2026, approved after the ChatGPT review. Project settings with granular permissions, `PreToolUse` guard hook with tests, `status-update` skill, no rules, sandbox not enabled. Ignored local files hold confidential paths. Details in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md). The hook was observed active in the running session; permission rules and the skill need a new session for full observation. Final validation (4 December 2026), with corrections to the guard only: fallback for a missing local configuration and blocking on an invalid one, tamper protection for the guard and settings, push validation on the actual remote and refspecs (the remote was previously not resolved when omitted, and only `HEAD` was scanned), deny for local-only files in commits and pushes, prompts for redirections, `git -c` and behaviour-changing environment variables, deny before ask, no absolute paths in messages. 17 guard tests pass (7 added as regressions), with synthetic inputs and temporary repositories only. Allow rules unchanged. Forks unchanged |
+| 22 | Completed on 4 December 2026, approved after the ChatGPT review. Running Claude Code verified as 2.1.336 (2.1.335 no longer installed). Policy for context, models, effort, usage and auto memory, plus a "Compact Instructions" section, added to CLAUDE.md; verified capabilities in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md); decisions in [docs/DECISIONS.md](docs/DECISIONS.md). `attribution.commit` and `attribution.pr` set to empty strings in `.claude/settings.json` (user decision: sole human authorship; history unchanged). Subagents, permissions and guard unchanged. Step 21 runtime checks: `reviewer` listed with Read, Grep and Glob only; a single `test-runner` smoke test showed the guard denying a subagent's `git stash drop` and the agent reporting Haiku; `/status-update` is user-invoked only and hidden from the model's skill list, so its availability needs the user to type it. Local permissions: `~/.claude` `700`, transcripts `600`, no change needed. After the review, two clarifications: session resumption is preferred but not mandatory (CLAUDE.md), and negative security tests use only synthetic inputs or controlled fixtures (AGENTS.md); the smoke test's real `git stash drop` is not to be repeated. Guard tests pass. Modified files: `AGENTS.md`, `.claude/settings.json`, `CLAUDE.md`, `STATUS.md`, `docs/DECISIONS.md`, `docs/ENVIRONMENT.md`, `docs/ROADMAP.md`. Forks unchanged |
 
 ## Repositories
 
@@ -49,10 +50,13 @@ Recorded in [docs/DECISIONS.md](docs/DECISIONS.md), with rationale and consequen
 - Institutional rules on AI use, including disclosure in public commits, and constraints on scientific publication.
 - Supervisor confirmation of the scientific self-sufficiency of objective 1. Baseline, metrics and adaptive strategy remain open.
 - Republication of the coordination repository by the user. Commits previously published may remain reachable on GitHub by direct SHA until GitHub's cleanup; a GitHub Support request is possible but not authorized.
-- Observing the `reviewer` correction and the Sonnet and Haiku assignments requires a new session or later use.
-- Step 21 runtime verifications, deferred to normal operational use and not blocking: availability of the `status-update` skill, activation of the updated `reviewer` definition, applicability of the guard hook to subagents. Accepted guard limits are listed in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
+- Sonnet assignments (`implementer`, `research-analyst`) not yet observed in a subagent.
+- `/status-update` availability to be confirmed by the user typing it. Accepted guard limits are listed in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
+- Activation of the attribution setting in subsequent sessions (the Step 22 commit was created in the session that introduced it, with an explicit message and no trailer).
+- Configuration scope when a session starts inside a nested repository (documented as not loading the root settings; not observed).
+- Defaults of `precomputeCompactionEnabled` and `autoDreamEnabled` not verified; neither is set.
 - The fork's `py_compile` verification command does not cover `dagon/agentic/*.py` (`dagonstar/AGENTS.md:89`). Handoffs for agentic work must add it explicitly.
-- Step 22 (next activity): context compaction, memory, model selection and Claude Pro quota optimization; also permissions of local transcripts and the sandbox.
+- Step 23 (next activity): selective synchronization with ChatGPT. Not started.
 
 ## Operational and security constraints
 
@@ -68,6 +72,6 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 ## Resuming the next session
 
 1. `CLAUDE.md` now loads `AGENTS.md` automatically. Read this file and `docs/DECISIONS.md`.
-2. Check the state: `git status -sb` in the three repositories. Expect the coordination repository clean at the Step 21 commit, aligned with `origin/main`, and the forks clean at their baseline tags.
-3. Confirm that `reviewer` is listed with the tools Read, Grep and Glob only, and that `/status-update` is available.
-4. Wait for the authorization of Step 22.
+2. Check the state: `git status -sb` in the three repositories. Expect the forks clean at their baseline tags and the coordination repository clean at the Step 22 commit, aligned with `origin/main`.
+3. On the first authorized commit, confirm that no Claude trailer is added.
+4. Wait for the authorization of Step 23.
