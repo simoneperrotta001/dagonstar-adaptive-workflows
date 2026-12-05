@@ -1,0 +1,652 @@
+{
+  "environment_id": "dagonweb-integrated-c5ae84a",
+  "recorded_from": "installation and smoke evidence of 5 December 2026; nothing was reinstalled",
+  "location": "venvs/dagonweb-integrated-c5ae84a",
+  "platform": {
+    "implementation": "cpython",
+    "python": "3.12.3",
+    "system": "Linux",
+    "machine": "x86_64",
+    "libc": "glibc 2.39",
+    "pip": "24.0"
+  },
+  "isolation": {
+    "include_system_site_packages": false,
+    "user_site_enabled": false
+  },
+  "application": {
+    "repository": "DAGonWeb",
+    "commit": "efcf77b4ebe9dd63debb762349c0c0c57b9f1f29",
+    "installed": false,
+    "note": "original application source with derived requirements; not installed as a distribution"
+  },
+  "repositories_at_installation": {
+    "coordination": {
+      "head": "871572f131aa3e17b8e351915982faa3c6acf303",
+      "note": "coordination files may be uncommitted at installation time; specifications are identified by SHA-256 below"
+    },
+    "dagonstar": {
+      "head": "c5ae84a22c2791c61fd54c9d003076f3ef67dd6b"
+    },
+    "DAGonWeb": {
+      "head": "efcf77b4ebe9dd63debb762349c0c0c57b9f1f29"
+    }
+  },
+  "specifications": [
+    {
+      "path": "environments/dagonweb-integrated-c5ae84a/requirements-dev.txt",
+      "sha256": "3d9db3fa1651f777850789611b7e017fe6b7585c109793e159d5c4db0c2791f5"
+    },
+    {
+      "path": "environments/dagonweb-integrated-c5ae84a/derivation.json",
+      "sha256": "0ba0c6cf20fb68e05bfbccd49253dac44f90739a7886a8f9fbbb991c082cc697"
+    },
+    {
+      "path": "environments/fabric3-pin.txt",
+      "sha256": "b9ced009f905e7255ff7a259b387a4f82dfe32245c5aca15bc94c7bd6546ae46"
+    },
+    {
+      "path": "environments/build-constraints.txt",
+      "sha256": "717246be0711ac6fa33ecbf2106a4ea274b873fb351db74f5a77477aaeec92a7"
+    },
+    {
+      "path": "environments/dagonweb-integrated-c5ae84a/constraints.txt",
+      "sha256": "b8048000f5fbc00a44bbe4e2f54bc43c31e25aa8473ea30e6d2c00546620479d"
+    }
+  ],
+  "scripts": {
+    "installation": {
+      "path": "exports/proposals/step24-env-web-install.sh",
+      "sha256": "11b4e7fc260a697bdf68bc96b4bc5f0f23399f15233ce7de242239160b095fce",
+      "published": false
+    },
+    "smoke": {
+      "path": "exports/proposals/step24-env-web-smoke.sh",
+      "sha256": "ebf041620c57116dfd4896eb186384198e15e4de8919f34feaca0a5dcc0e8024",
+      "published": false
+    }
+  },
+  "vcs_distributions": [
+    {
+      "name": "dagonstar",
+      "version": "3.0.0",
+      "url": "https://github.com/DagOnStar/dagonstar.git",
+      "commit_id": "c5ae84a22c2791c61fd54c9d003076f3ef67dd6b",
+      "extras": [
+        "docker",
+        "kubernetes"
+      ],
+      "locally_built_wheel": {
+        "filename": "dagonstar-3.0.0-py3-none-any.whl",
+        "sha256": "7499d86fda51b7d2595febb48e9fc5888052c075127e2eba3e698a0afb81978a",
+        "note": "built locally; not expected to be reproducible"
+      }
+    }
+  ],
+  "url_archive_distributions": [
+    {
+      "name": "fabric3",
+      "version": "1.10.2.post3",
+      "url": "https://files.pythonhosted.org/packages/a0/18/6d6b6b610f880f4bf62f5a70a29596afb17a8a8e714d6d9ac61ee32cff02/Fabric3-1.10.2.post3.tar.gz",
+      "archive_sha256": "b38ba2e58ee66612449d86056d22a56cbb84270f9338abf0e0175235a3942fbe",
+      "locally_built_wheel": {
+        "filename": "fabric3-1.10.2.post3-py3-none-any.whl",
+        "sha256": "3aa79df095e9e1e0075cd4c21b6e5e81fba9b150bab5d6953db090f6c0111ad9",
+        "note": "built locally; not expected to be reproducible"
+      }
+    }
+  ],
+  "index_distributions": [
+    {
+      "name": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "artifact": "aiohappyeyeballs-2.7.1-py3-none-any.whl",
+      "sha256": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472"
+    },
+    {
+      "name": "aiohttp",
+      "version": "3.14.5",
+      "artifact": "aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584"
+    },
+    {
+      "name": "aiosignal",
+      "version": "1.4.0",
+      "artifact": "aiosignal-1.4.0-py3-none-any.whl",
+      "sha256": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e"
+    },
+    {
+      "name": "alembic",
+      "version": "1.20.1",
+      "artifact": "alembic-1.20.1-py3-none-any.whl",
+      "sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "artifact": "attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+    },
+    {
+      "name": "bcrypt",
+      "version": "5.1.0",
+      "artifact": "bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "af2ca94022c194383f2ce348b865b263d9da264e410333126cb3967698f2b638"
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0",
+      "artifact": "blinker-1.9.0-py3-none-any.whl",
+      "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "artifact": "certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "artifact": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+    },
+    {
+      "name": "cftime",
+      "version": "1.6.6.1",
+      "artifact": "cftime-1.6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "92566dd8c3213b824f8b2e86904efa7f0d8db6a51017cc5ad365b1d20b579617"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "artifact": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "artifact": "click-8.5.1-py3-none-any.whl",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "artifact": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54"
+    },
+    {
+      "name": "dnspython",
+      "version": "2.9.2",
+      "artifact": "dnspython-2.9.2-py3-none-any.whl",
+      "sha256": "af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8"
+    },
+    {
+      "name": "docker",
+      "version": "7.1.0",
+      "artifact": "docker-7.1.0-py3-none-any.whl",
+      "sha256": "c96b93b7f0a746f9e77d325bcfb87422a3d8bd4f03136ae8a85b37f1898d5fc0"
+    },
+    {
+      "name": "durationpy",
+      "version": "0.12",
+      "artifact": "durationpy-0.12-py3-none-any.whl",
+      "sha256": "a102cfd01a9881dc2c9c91c061e9ad22953623ddc95c329d837a44e0c335e796"
+    },
+    {
+      "name": "email-validator",
+      "version": "2.2.0",
+      "artifact": "email_validator-2.2.0-py3-none-any.whl",
+      "sha256": "561977c2d73ce3611850a06fa56b414621e0c8faa9d66f2611407d87465da631"
+    },
+    {
+      "name": "fakeredis",
+      "version": "2.26.2",
+      "artifact": "fakeredis-2.26.2-py3-none-any.whl",
+      "sha256": "86d4129df001efc25793cb334008160fccc98425d9f94de47884a92b63988c14"
+    },
+    {
+      "name": "flask",
+      "version": "3.0.3",
+      "artifact": "flask-3.0.3-py3-none-any.whl",
+      "sha256": "34e815dfaa43340d1d15a5c3a02b8476004037eb4840b34910c6e21679d288f3"
+    },
+    {
+      "name": "flask-login",
+      "version": "0.6.3",
+      "artifact": "Flask_Login-0.6.3-py3-none-any.whl",
+      "sha256": "849b25b82a436bf830a054e74214074af59097171562ab10bfa999e6b78aae5d"
+    },
+    {
+      "name": "flask-migrate",
+      "version": "4.0.7",
+      "artifact": "Flask_Migrate-4.0.7-py3-none-any.whl",
+      "sha256": "5c532be17e7b43a223b7500d620edae33795df27c75811ddf32560f7d48ec617"
+    },
+    {
+      "name": "flask-sqlalchemy",
+      "version": "3.1.1",
+      "artifact": "flask_sqlalchemy-3.1.1-py3-none-any.whl",
+      "sha256": "4ba4be7f419dc72f4efd8802d69974803c37259dd42f3913b0dcf75c9447e0a0"
+    },
+    {
+      "name": "flask-wtf",
+      "version": "1.2.1",
+      "artifact": "flask_wtf-1.2.1-py3-none-any.whl",
+      "sha256": "fa6793f2fb7e812e0fe9743b282118e581fb1b6c45d414b8af05e659bd653287"
+    },
+    {
+      "name": "frozenlist",
+      "version": "1.8.0",
+      "artifact": "frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "494a5952b1c597ba44e0e78113a7266e656b9794eec897b19ead706bd7074383"
+    },
+    {
+      "name": "graphviz",
+      "version": "0.21",
+      "artifact": "graphviz-0.21-py3-none-any.whl",
+      "sha256": "54f33de9f4f911d7e84e4191749cac8cc5653f815b06738c54db9a15ab8b1e42"
+    },
+    {
+      "name": "gunicorn",
+      "version": "22.0.0",
+      "artifact": "gunicorn-22.0.0-py3-none-any.whl",
+      "sha256": "350679f91b24062c86e386e198a15438d53a7a8207235a78ba1b53df4c4378d9"
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "artifact": "idna-3.21-py3-none-any.whl",
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "artifact": "iniconfig-2.3.1-py3-none-any.whl",
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "artifact": "itsdangerous-2.2.0-py3-none-any.whl",
+      "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "artifact": "jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "name": "kubernetes",
+      "version": "36.0.2",
+      "artifact": "kubernetes-36.0.2-py2.py3-none-any.whl",
+      "sha256": "faf9b5241b58de0c4a5069f2a0ffc8ac06fece7215156cd3d3ba081a78a858b6"
+    },
+    {
+      "name": "mako",
+      "version": "1.4.3",
+      "artifact": "mako-1.4.3-py3-none-any.whl",
+      "sha256": "723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f"
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "artifact": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581"
+    },
+    {
+      "name": "multidict",
+      "version": "7.2.1",
+      "artifact": "multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "1fb8c1a3480c130c3a6422d5f16f3cad6552bf08c2089dd288ba7134649183b5"
+    },
+    {
+      "name": "netcdf4",
+      "version": "1.7.2",
+      "artifact": "netCDF4-1.7.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "f9d8a848373723f41ef662590b4f5e1832227501c9fd4513e8ad8da58c269977"
+    },
+    {
+      "name": "networkx",
+      "version": "3.3",
+      "artifact": "networkx-3.3-py3-none-any.whl",
+      "sha256": "28575580c6ebdaf4505b22c6256a2b9de86b316dc63ba9e93abde3d78dfdbcf2"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "artifact": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507"
+    },
+    {
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "artifact": "oauthlib-4.0.1-py3-none-any.whl",
+      "sha256": "498a298876e996301950a5b053d12c31628bb7b895db03666430c69ce182eb61"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "artifact": "packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "name": "paramiko",
+      "version": "3.4.1",
+      "artifact": "paramiko-3.4.1-py3-none-any.whl",
+      "sha256": "8e49fd2f82f84acf7ffd57c64311aa2b30e575370dc23bdb375b10262f7eac32"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "artifact": "pluggy-1.7.0-py3-none-any.whl",
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    },
+    {
+      "name": "propcache",
+      "version": "0.5.4",
+      "artifact": "propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "2814ecd8e818f487bee4b0f921bc4d1c176cc5fc71ac0f072d0fa67eda4ac14b"
+    },
+    {
+      "name": "psycopg2-binary",
+      "version": "2.9.11",
+      "artifact": "psycopg2_binary-2.9.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "fa0f693d3c68ae925966f0b14b8edda71696608039f4ed61b1fe9ffa468d16db"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "artifact": "pycparser-3.12-py3-none-any.whl",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+    },
+    {
+      "name": "pycryptodome",
+      "version": "3.20.0",
+      "artifact": "pycryptodome-3.20.0-cp35-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "76cb39afede7055127e35a444c1c041d2e8d2f1f9c121ecef573757ba4cd2c3c"
+    },
+    {
+      "name": "pymysql",
+      "version": "1.1.1",
+      "artifact": "PyMySQL-1.1.1-py3-none-any.whl",
+      "sha256": "4de15da4c61dc132f4fb9ab763063e693d521a80fd0e87943b9a453dd4c19d6c"
+    },
+    {
+      "name": "pynacl",
+      "version": "1.6.2",
+      "artifact": "pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "c8a231e36ec2cab018c4ad4358c386e36eede0319a0c41fed24f840b1dac59f6"
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.4",
+      "artifact": "pytest-8.3.4-py3-none-any.whl",
+      "sha256": "50e16d954148559c9a74109af1eaf0c945ba2d8f30f0a3d3335edde19788b6f6"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "artifact": "python_dateutil-4.0.0-py3-none-any.whl",
+      "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.0.1",
+      "artifact": "python_dotenv-1.0.1-py3-none-any.whl",
+      "sha256": "f7b63ef50f1b690dddf550d03497b66d609393b40b564ed0d674909a68ebf16a"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "artifact": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0"
+    },
+    {
+      "name": "redis",
+      "version": "5.2.1",
+      "artifact": "redis-5.2.1-py3-none-any.whl",
+      "sha256": "ee7e1056b9aea0f04c6c2ed59452947f34c4940ee025f5dd83e6a6418b6989e4"
+    },
+    {
+      "name": "requests",
+      "version": "2.32.3",
+      "artifact": "requests-2.32.3-py3-none-any.whl",
+      "sha256": "70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6"
+    },
+    {
+      "name": "requests-oauthlib",
+      "version": "2.0.0",
+      "artifact": "requests_oauthlib-2.0.0-py2.py3-none-any.whl",
+      "sha256": "7dd8a5c40426b779b0868c404bdef9768deccf22749cde15852df527e6269b36"
+    },
+    {
+      "name": "rq",
+      "version": "2.1.0",
+      "artifact": "rq-2.1.0-py3-none-any.whl",
+      "sha256": "3c6892c6ca848e5fb47c1875399a66f13656bf0e123bf725d9aa9a12718e2fdf"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "artifact": "six-1.17.0-py2.py3-none-any.whl",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "artifact": "sortedcontainers-2.4.0-py2.py3-none-any.whl",
+      "sha256": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0"
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.1.10",
+      "artifact": "sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "e2a8b2602a100a9c57ce82e9f346360f26348f4da1ec288f7c72b1b08c4e3ca0"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "artifact": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "artifact": "tzdata-2026.6-py2.py3-none-any.whl",
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "artifact": "urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    },
+    {
+      "name": "websocket-client",
+      "version": "1.9.2",
+      "artifact": "websocket_client-1.9.2-py3-none-any.whl",
+      "sha256": "e1a673830a9c7bfa47b1cd3d5e4178f4c9651d80a4eab02c9c23a1c3ec6250ce"
+    },
+    {
+      "name": "werkzeug",
+      "version": "3.0.3",
+      "artifact": "werkzeug-3.0.3-py3-none-any.whl",
+      "sha256": "fc9645dc43e03e4d630d23143a04a7f947a9a3b5727cd535fdfe155a17cc48c8"
+    },
+    {
+      "name": "wtforms",
+      "version": "3.1.2",
+      "artifact": "wtforms-3.1.2-py3-none-any.whl",
+      "sha256": "bf831c042829c8cdbad74c27575098d541d039b1faa74c771545ecac916f2c07"
+    },
+    {
+      "name": "yarl",
+      "version": "1.25.1",
+      "artifact": "yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c6f117789d22dce188e5754e8bc65b7e6ebf8cb73963b9fa761f672a5883769d"
+    }
+  ],
+  "build_backend": {
+    "constraints": "environments/build-constraints.txt",
+    "constraints_status": "provisional",
+    "observed_wheel_generator": {
+      "dagonstar": "setuptools (79.0.1)",
+      "fabric3": "setuptools (79.0.1)"
+    },
+    "wheel_constraint_observed": false
+  },
+  "results": {
+    "installation": {
+      "status": "passed",
+      "report_items": 67,
+      "source_builds": [
+        "dagonstar",
+        "fabric3"
+      ],
+      "phases": [
+        {
+          "phase": "preflight",
+          "ended_utc": "2026-12-05T17:27:21Z",
+          "exit": 0
+        },
+        {
+          "phase": "environment",
+          "ended_utc": "2026-12-05T17:27:22Z",
+          "exit": 0,
+          "seconds": 1.677
+        },
+        {
+          "phase": "artifact",
+          "ended_utc": "2026-12-05T17:27:22Z",
+          "exit": 0,
+          "seconds": 0.145
+        },
+        {
+          "phase": "install",
+          "ended_utc": "2026-12-05T17:27:44Z",
+          "exit": 0,
+          "seconds": 21.668
+        },
+        {
+          "phase": "report",
+          "ended_utc": "2026-12-05T17:27:44Z",
+          "exit": 0,
+          "seconds": 0.078
+        },
+        {
+          "phase": "consistency",
+          "ended_utc": "2026-12-05T17:27:45Z",
+          "exit": 0,
+          "seconds": 0.617
+        },
+        {
+          "phase": "provenance",
+          "ended_utc": "2026-12-05T17:27:45Z",
+          "exit": 0,
+          "seconds": 0.063
+        },
+        {
+          "phase": "fabric3-provenance",
+          "ended_utc": "2026-12-05T17:27:45Z",
+          "exit": 0,
+          "seconds": 0.056
+        }
+      ]
+    },
+    "dependency_consistency": {
+      "status": "passed",
+      "pip_check": "No broken requirements found.",
+      "distributions_including_pip": 68
+    },
+    "provenance": {
+      "status": "passed",
+      "dagonstar": {
+        "tracked_files_under_dagon": 88,
+        "expected": 87,
+        "identical": 87,
+        "not_packaged": [
+          "dagon/pyshm.so"
+        ]
+      },
+      "fabric3": {
+        "modules_expected": 27,
+        "identical_to_archive": 27,
+        "top_level": [
+          "fabfile",
+          "fabric"
+        ]
+      }
+    },
+    "smoke": {
+      "status": "passed",
+      "scope": "imports of third-party, DAGonStar and DAGonWeb modules, a signature-level contract check between them, version output of 3 tools and --help of 3 console scripts",
+      "venv_unchanged": true,
+      "fabric_imported": false,
+      "forks_unchanged": true,
+      "phases": [
+        {
+          "phase": "imports",
+          "ended_utc": "2026-12-05T17:30:36Z",
+          "exit": 0
+        },
+        {
+          "phase": "app-imports",
+          "ended_utc": "2026-12-05T17:30:37Z",
+          "exit": 0
+        },
+        {
+          "phase": "dagon-contract",
+          "ended_utc": "2026-12-05T17:30:38Z",
+          "exit": 0
+        },
+        {
+          "phase": "version-flask",
+          "ended_utc": "2026-12-05T17:30:38Z",
+          "exit": 0
+        },
+        {
+          "phase": "version-gunicorn",
+          "ended_utc": "2026-12-05T17:30:38Z",
+          "exit": 0
+        },
+        {
+          "phase": "version-pytest",
+          "ended_utc": "2026-12-05T17:30:38Z",
+          "exit": 0
+        },
+        {
+          "phase": "help-dagon-agent-runner",
+          "ended_utc": "2026-12-05T17:30:38Z",
+          "exit": 0
+        },
+        {
+          "phase": "help-dagon-iot-runner",
+          "ended_utc": "2026-12-05T17:30:38Z",
+          "exit": 0
+        },
+        {
+          "phase": "help-dagon-meta-runner",
+          "ended_utc": "2026-12-05T17:30:38Z",
+          "exit": 0
+        }
+      ]
+    },
+    "functional_validation": {
+      "status": "not performed"
+    }
+  },
+  "limitations": [
+    "No binary reproducibility is claimed and no reinstallation from these artifacts has been verified.",
+    "Fabric3 1.10.2.post3 is resolver-compatible only; it was not imported, and fabric/tasks.py uses inspect.getargspec, removed in Python 3.11.",
+    "The smoke covers imports, signatures, version and help output only; no application, server, task, workflow, example or test was run.",
+    "Smoke protections (clean environment, closed loopback proxies, nonexistent Docker and Kubernetes endpoints) are not a sandbox; network access was not monitored.",
+    "DAGonWeb source was imported from an archive of the pinned commit, not from an installed distribution.",
+    "The wheel build constraint was not observed in use: both locally built wheels report setuptools 79.0.1 as generator.",
+    "Dependencies that DAGonWeb does not pin, SQLAlchemy and click among them, resolved to the releases current at installation; pip check and the smoke do not establish their runtime compatibility.",
+    "DAGonWeb declares DAGonStar f62ceea; its compatibility with the commit installed here is established only for imports and task class signatures.",
+    "dagon/pyshm.so is tracked upstream but not packaged.",
+    "Platform scope is the one recorded above; artifacts and hashes may differ elsewhere."
+  ]
+}

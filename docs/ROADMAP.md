@@ -16,8 +16,19 @@ Every step requires the user's explicit authorization. Detailed acceptance crite
 | 21 | Skills, hooks, rules and granular permissions | Completed on 4 December 2026 |
 | 22 | Compaction, memory, models and Pro quota optimization | Completed on 4 December 2026, approved |
 | 23 | Selective synchronization with ChatGPT: direct review of published commits on GitHub, selective sharing of uncommitted changes, deterministic local test evidence, repository-state reports, confidentiality checks before sharing | Completed on 4 December 2026, approved |
-| 24 | Isolated environments, testing and CI/CD | Next activity, not started |
+| 24 | Isolated environments, testing and CI/CD | In progress: 24.1–24.3 completed and approved on 5 December 2026. Next: 24.4, not started. Phases below |
 | 25 | Study and validation of the original baseline | Not started |
+
+## Step 24 phases
+
+| Phase | Activity | Status |
+|---|---|---|
+| 24.1 | Read-only inspection | Completed, reviewed |
+| 24.2 | Design of environments, testing and CI | Completed, reviewed with corrections |
+| 24.3 | Reference environments A, B and C, constraints and provenance manifests, import-level smoke validation | Completed on 5 December 2026, approved. Full functional baseline validation not included |
+| 24.4 | Testing | Next activity, not started |
+| 24.5 | CI/CD | Not started |
+| 24.6 | Final consolidation, including the selective preservation and cleanup of local exports: inventory with checksums, preservation of the inputs needed to verify the environments and of the evidence behind decisions, private backup, then removal only of the approved items | Not started |
 
 ## Subsequent scientific phases
 

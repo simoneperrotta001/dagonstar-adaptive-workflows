@@ -1,0 +1,3 @@
+# Reference environment A (dagonstar-c5ae84a): standalone DAGonStar, non-editable and commit-pinned.
+# Extras as installed by the upstream CI test job (dagonstar/.github/workflows/ci.yml, "Install package").
+dagonstar[docker,kubernetes] @ git+https://github.com/DagOnStar/dagonstar.git@c5ae84a22c2791c61fd54c9d003076f3ef67dd6b

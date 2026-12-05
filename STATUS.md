@@ -1,8 +1,8 @@
 # Project status
 
-**Last update:** 4 December 2026  
-**Current state:** Steps 14–23 completed. Step 23 (selective synchronization with ChatGPT) was approved after the final ChatGPT review, committed and pushed. The coordination repository is public again, republished by the user.  
-**Next action:** Step 24, isolated environments, testing and CI/CD. Not started; it requires explicit authorization.
+**Last update:** 5 December 2026  
+**Current state:** Steps 14–23 and 24.1–24.3 completed and approved. Step 24 (isolated environments, testing and CI/CD) in progress: reference environments A, B and C installed, verified and smoke-validated, with constraints and provenance manifests recorded. Full functional baseline validation pending.  
+**Next action:** Step 24.4 — Testing: next activity, not started. It needs explicit authorization, including for any preliminary phase.
 
 ## Completed steps
 
@@ -20,11 +20,157 @@
 | 22 | Completed on 4 December 2026, approved. Claude Code 2.1.336; context, model, effort, usage and memory policy and "Compact Instructions" in CLAUDE.md; empty `attribution.commit` and `attribution.pr` (sole human authorship); negative security tests only with synthetic inputs (AGENTS.md). `reviewer` tools and guard enforcement on subagent calls observed. Details in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) and [docs/DECISIONS.md](docs/DECISIONS.md) |
 | 23 | Completed on 4 December 2026, approved after the final ChatGPT review. `scripts/review_export.py` exports explicitly selected files, diffs, baseline comparisons, repository state and local evidence as one verbatim Markdown artifact under the ignored `exports/`; tests in `tests/`. Review corrections: repository directories that are symlinks refused, output restricted to `exports/` with symlink checks, protected paths and `exports/` hidden in diffs and comparisons, renames of protected files detected, content exports require the local confidentiality configuration; the guard denies committing or pushing `exports/` of the coordination repository. Documentation duplication reduced as approved. Decisions in [docs/DECISIONS.md](docs/DECISIONS.md) |
 
+## Step 24 progress (5 December 2026)
+
+The entries below are chronological: expressions such as "uncommitted" or "awaiting review" describe the state at the time of each entry. The current state is given by the closure of Step 24.3 and by the header.
+
+| Phase | Outcome |
+|---|---|
+| 24.1 | Read-only verification of repository state, prerequisites, dependencies and tests. All references match [docs/BASELINE.md](docs/BASELINE.md); the three repositories were clean and aligned with their remote-tracking branches. Findings in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) |
+| 24.2 | Design and static inspection, accepted by ChatGPT with corrections. It identified the context-script request to ipinfo.io, the Docker and Kubernetes constructors, the `/tmp` scratch base and checkout imports in the upstream tests |
+| 24.3 | Specification preparation, coordination repository only, uncommitted. New: `environments/` (README, A specification, C derivation and derived requirements, provisional build constraints), `scripts/environment_spec.py`, `tests/test_environment_spec.py`. Amended: ADR-0001, ADR-0003, ENVIRONMENT, DECISIONS, BASELINE, ROADMAP, this file. Review correction: `environment_spec.py` now requires the repository directory to be its own Git top level, with a regression test. No environment, installation, upstream test run, fork change or commit |
+
+Coordination test evidence for Step 24.3 (synthetic fixtures only; no upstream tests or examples):
+
+| Where | Python | Command | Result |
+|---|---|---|---|
+| ChatGPT environment, before the review correction | 3.12.16 | `python3 -m unittest discover -s tests -p 'test_environment_spec.py' -v` | 25 tests passed, 1.193 s, exit 0 |
+| Workstation, after the review correction | 3.12.3 | same command | 26 tests passed, 1.081 s reported by unittest, exit 0 |
+| Workstation | 3.12.3 | `python3 -m unittest discover -s tests -v` | 48 tests passed (review exporter and environment specification), 4.103 s, exit 0 |
+| Workstation | 3.12.3 | `python3 scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json` | Output matches the derivation, exit 0 |
+
+Installation of environment A (authorized phases 0–5, 5 December 2026) **failed** in phase 2. Preflight and environment phases passed: CPython 3.12.3, pip 24.0, `include-system-site-packages = false`, user site disabled, `sys.path` limited to the system standard library and the venv. DAGonStar `c5ae84a` was cloned from GitHub at the pinned commit and its metadata built with the constrained backend. pip then stopped with `ResolutionImpossible` after 8.9 s: DAGonStar requires `paramiko==3.4.1` and the unpinned `fabric3`, but every `fabric3` version available as a wheel (1.11.1.post1 to 1.14.post1) requires `paramiko<3.0`. Under the binary-only policy, sdist-only `fabric3` versions were not considered; whether any of them would resolve is unverified. Nothing was installed beyond pip. As authorized, `venvs/dagonstar-c5ae84a/`, the temporary directory and the evidence in `exports/evidence/step24/dagonstar-c5ae84a/` are kept, not removed. The installation script is `exports/proposals/step24-env-a-install.sh` (local, ignored).
+
+Authorized read-only investigation of the conflict (5 December 2026): public PyPI and GitHub requests, source archives under the ignored `exports/investigations/step24-fabric3/` read without execution. Findings summarized in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) and `findings.md` there. Proposed, not executed: pin `fabric3` 1.10.2.post3 by URL and SHA-256, retry script `exports/proposals/step24-env-a-retry.sh` and pin draft `exports/proposals/step24-fabric3-pin.txt` (only `bash -n` and static parsing of the embedded Python). The failed environment and evidence are preserved; the retry uses `-attempt2` paths.
+
+Second installation of environment A (authorized, 5 December 2026): `environments/fabric3-pin.txt` created, `--use-pep517` added to the script, phases 0–7 all exit 0.
+
+| Level | Result for `dagonstar-c5ae84a` (`venvs/dagonstar-c5ae84a-attempt2/`) |
+|---|---|
+| Installation | CPython 3.12.3, pip 24.0, isolated venv; 34 resolved items (32 PyPI wheels, DAGonStar from Git, the approved Fabric3 archive); install phase 19.0 s; exactly two source builds, both with setuptools 79.0.1 as wheel generator |
+| Dependency consistency | `pip check` clean; 35 distributions (pip included), none outside the venv, no duplicates; Fabric3 1.10.2.post3, paramiko 3.4.1 |
+| Provenance | DAGonStar `commit_id` `c5ae84a22c2791c61fd54c9d003076f3ef67dd6b`, 87 of 87 expected files identical to the Git tree (`dagon/pyshm.so` not packaged), 3 console scripts present; Fabric3 27 of 27 modules identical to the verified archive, top-level `fabric` and `fabfile` only |
+| Functional compatibility | Not verified at installation time (see the smoke checkpoint below; tests and examples not run) |
+
+First attempt environment and evidence unchanged; forks clean at their baselines.
+
+Smoke validation and reproducibility checkpoint of environment A (authorized, 5 December 2026), after ChatGPT accepted the installation, consistency and provenance results:
+
+- The smoke script was strengthened (before and after snapshots of paths, file SHA-256 and link targets, recorded also on failure; closed proxy port checked). `bash -n` passed; SHA-256 `0fb761d84dff51ee9fd70f9cc8d1b217c4fb81fcf88492daa3d71e34a04e91d4`.
+- Smoke passed: 12 modules imported from the venv, `fabric` not imported, `--help` of the three console scripts exit 0, venv unchanged (7989 entries), temporary home left empty. These protections are not a sandbox and network access was not monitored.
+- Recorded `environments/dagonstar-c5ae84a/constraints.txt` (32 index distributions) and `manifest.json`, derived from the evidence without reinstalling and cross-checked against the installation report, the raw freeze and the 35 installed distributions. No binary reproducibility or verified reinstallation is claimed.
+
+ChatGPT approved A's installation, dependency consistency, provenance, smoke, constraints and manifest (reported by the user, 5 December 2026).
+
+Preparation of environments B and C (authorized, 5 December 2026; coordination repository only, uncommitted, nothing installed or smoke-run). Objective: reusable recording of constraints and provenance, and reviewable B and C procedures.
+
+- Checkpoint verified: coordination `871572f` with the expected uncommitted changes, forks clean at `c5ae84a` and `efcf77b`, A, its evidence and the failed first attempt preserved, B and C absent.
+- New `scripts/environment_record.py` (standard library; `check-spec`, `check-report`, `generate`, `verify`) with a `record.json` per environment and `tests/test_environment_record.py`. It replaces the one-off `exports/evidence/step24/record_env_a.py` (kept). `verify` reproduces A's approved `constraints.txt` and `manifest.json` byte for byte from the existing evidence; they were not rewritten.
+- Proposed, not executed: `exports/proposals/step24-env-web-install.sh` and `step24-env-web-smoke.sh`, each taking `baseline` (B) or `integrated` (C); only `bash -n`. SHA-256 `11b4e7fc260a697bdf68bc96b4bc5f0f23399f15233ce7de242239160b095fce` and `ebf041620c57116dfd4896eb186384198e15e4de8919f34feaca0a5dcc0e8024`. Their embedded Python for the smoke has never run.
+- Static findings in [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md). No substantive incompatibility found statically; resolution of B and C is unverified.
+
+| Command (workstation, Python 3.12.3, synthetic fixtures or read-only checks) | Result |
+|---|---|
+| `python3 -B -m unittest discover -s tests -p 'test_environment_record.py' -v` | 16 tests passed, exit 0 |
+| `python3 -B -m unittest discover -s tests -v` | 64 tests passed, exit 0 |
+| `python3 -B -m unittest discover -s .claude/hooks -v` | 18 tests passed, exit 0 |
+| `python3 -B scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json` | Matches, exit 0 |
+| `environment_record.py verify` on A; `check-spec` on B and C | Identical to the approved files; inputs verified, exit 0 |
+
+ChatGPT approved `environment_record.py`, the three records and the B/C installation procedure, after checking the 16 export digests and reproducing the 16 new tests (reported by the user, 5 December 2026).
+
+Installation of environment B (authorized, 5 December 2026): `bash exports/proposals/step24-env-web-install.sh baseline`, script SHA-256 `11b4e7fc260a697bdf68bc96b4bc5f0f23399f15233ce7de242239160b095fce`, one attempt, all phases exit 0.
+
+| Level | Result for `dagonweb-baseline-efcf77b` (`venvs/dagonweb-baseline-efcf77b/`) |
+|---|---|
+| Installation | CPython 3.12.3, pip 24.0, isolated venv; 67 resolved items (65 PyPI wheels, DAGonStar from Git, the approved Fabric3 archive, hash verified); install phase 20.2 s; exactly two source builds, both with setuptools 79.0.1 as wheel generator |
+| Declarations | 22 requested distributions equal the 22 declared; 20 of 20 `==` pins satisfied; DAGonWeb requirement files identical to their pinned blobs |
+| Dependency consistency | `pip check` clean; 68 distributions (pip included), none outside the venv, no duplicates; installed metadata, report and raw freeze agree |
+| Provenance | DAGonStar `commit_id` `f62ceea7757ae313ce8d7fc6130896c9e7e83326`, 87 of 87 expected files identical to the Git tree (`dagon/pyshm.so` not packaged), 3 console scripts; Fabric3 27 of 27 modules identical to the archive |
+| Preservation | Forks unchanged and clean (ignored files included); A's two venv directories (paths, sizes, times), three evidence directories (contents) and approved artifacts unchanged; `verify` on A passes |
+| Functional compatibility | Not verified: B's smoke has not run |
+
+- Resolved independently of A: of 32 index distributions shared with A, only `requests` differs (2.32.3, pinned by DAGonWeb; A 2.34.2). Transitive dependencies that DAGonWeb does not pin resolved to current releases (for example SQLAlchemy 2.1.10, click 8.5.1, numpy 2.5.5, alembic 1.20.1); `pip check` covers declared metadata only, so their compatibility is unverified.
+- B's `constraints.txt` and `manifest.json` are not generated: the mechanism requires smoke evidence.
+- Evidence in `exports/evidence/step24/dagonweb-baseline-efcf77b/` (sanitized copies in `sanitized/`); temporary directory (listed in `created-paths.txt`) and the environment kept.
+
+ChatGPT approved B's installation after checking the 18 export artifacts, dependency consistency and provenance (reported by the user, 5 December 2026).
+
+Smoke validation of environment B (authorized, 5 December 2026): `bash exports/proposals/step24-env-web-smoke.sh baseline`, script SHA-256 `ebf041620c57116dfd4896eb186384198e15e4de8919f34feaca0a5dcc0e8024`, verified before the run; one attempt, nine phases exit 0.
+
+- 31 third-party and DAGonStar modules imported from B's venv; 41 DAGonWeb modules (all `.py` files under `app/`) imported from an archive of `efcf77b`; `Workflow` accepts the parameters DAGonWeb passes and 21 of 21 DAGonWeb task types resolve to a DAGonStar class with an inspectable signature; Flask 3.0.3, gunicorn 22.0.0, pytest 8.3.4; `--help` of the three console scripts; `fabric` not imported.
+- B's venv unchanged (13599 entries), both forks unchanged, temporary home and working directory left empty. A's venv directories, evidence and approved artifacts unchanged. These protections are not a sandbox and network access was not monitored.
+- Before generation, three observed facts were added to the limitations in B's `record.json` (wheel build constraint not observed, unpinned dependencies at current releases, `dagon/pyshm.so` not packaged). `environment_record.py generate` then wrote `environments/dagonweb-baseline-efcf77b/constraints.txt` (65 index distributions) and `manifest.json`; `verify` passes on B and on A. No reinstallation or binary reproducibility is claimed.
+- Evidence in `exports/evidence/step24/dagonweb-baseline-efcf77b-smoke/` (sanitized copies in `sanitized/`); temporary directory (listed in `created-paths.txt`) kept.
+
+ChatGPT definitively approved environment B (installation, consistency, provenance, smoke, constraints and manifest), after checking the 22 export digests, the 65 dependencies across constraints, manifest and installation report, and that the `record.json` changes are limited to the limitations (reported by the user, 5 December 2026).
+
+Installation of environment C (authorized, 5 December 2026): `bash exports/proposals/step24-env-web-install.sh integrated`, script SHA-256 `11b4e7fc260a697bdf68bc96b4bc5f0f23399f15233ce7de242239160b095fce`, verified before the run, as was the derivation; one attempt, all phases exit 0.
+
+| Level | Result for `dagonweb-integrated-c5ae84a` (`venvs/dagonweb-integrated-c5ae84a/`) |
+|---|---|
+| Installation | CPython 3.12.3, pip 24.0, isolated venv; 67 resolved items (65 PyPI wheels, DAGonStar from Git, the approved Fabric3 archive, hash verified); install phase 21.7 s; exactly two source builds, both with setuptools 79.0.1 as wheel generator |
+| Declarations | Derived requirements verified and unchanged; 22 requested distributions equal the 22 declared; 20 of 20 `==` pins satisfied |
+| Dependency consistency | `pip check` clean; 68 distributions (pip included), none outside the venv, no duplicates; installed metadata, report and raw freeze agree |
+| Provenance | DAGonStar `commit_id` `c5ae84a22c2791c61fd54c9d003076f3ef67dd6b`, 87 of 87 expected files identical to the Git tree (`dagon/pyshm.so` not packaged), 3 console scripts; Fabric3 27 of 27 modules identical to the archive |
+| Preservation | Forks unchanged and clean (ignored files included); venvs of A and B (content), their five evidence directories and approved artifacts identical before and after; `verify` passes on A and B |
+| Functional compatibility | Not verified: C's smoke has not run |
+
+- B and C were resolved independently, without constraints of another environment, and have the same 65 index distributions with identical versions, artifact names and SHA-256. They differ in the DAGonStar commit (`f62ceea`, `c5ae84a`). Locally built wheel SHA-256 differ between installations from identical sources (Fabric3 in A, B and C; DAGonStar `c5ae84a` in A and C): they are not artifact provenance.
+- C's `constraints.txt` and `manifest.json` are not generated: the mechanism requires smoke evidence.
+- Before the run, the guard hook blocked one read-only preparation command because a helper shell function was named like the `snap` package manager; nothing of that command ran. The function was renamed; the guard is unchanged.
+- Evidence in `exports/evidence/step24/dagonweb-integrated-c5ae84a/` (sanitized copies in `sanitized/`); temporary directory (listed in `created-paths.txt`) and the environment kept.
+
+ChatGPT approved C's installation after checking the 18 export digests and independently confirming that the 65 index dependencies of B and C are identical in versions, artifacts and SHA-256 (reported by the user, 5 December 2026).
+
+Smoke validation of environment C (authorized, 5 December 2026): `bash exports/proposals/step24-env-web-smoke.sh integrated`, script SHA-256 `ebf041620c57116dfd4896eb186384198e15e4de8919f34feaca0a5dcc0e8024`, verified before the run; one attempt, nine phases exit 0.
+
+- 31 third-party and DAGonStar modules imported from C's venv; 41 DAGonWeb modules from an archive of `efcf77b`; `Workflow` signature accepted and 21 of 21 task types resolved against DAGonStar `c5ae84a`; expected tool versions and `--help` texts; `fabric` not imported. All eleven phase and fork-state outputs are identical to B's.
+- C's venv unchanged (13599 entries), both forks unchanged, temporary home and working directory left empty. Venvs and evidence of A and B, C's installation evidence and approved artifacts unchanged. Not a sandbox; network access not monitored.
+- Before generation, four observations were added to the limitations in C's `record.json`. `generate` wrote `environments/dagonweb-integrated-c5ae84a/constraints.txt` (65 index distributions) and `manifest.json`; `verify` passes on A, B and C and the derivation check passes. B's and C's constraint lines are identical, and their manifests list the same index versions, artifacts and SHA-256.
+- Evidence in `exports/evidence/step24/dagonweb-integrated-c5ae84a-smoke/` (sanitized copies in `sanitized/`); temporary directory (listed in `created-paths.txt`) kept.
+- Coordination tests were not rerun in this checkpoint: scripts and tests are unchanged since their last run (64 tests and 18 guard tests passed).
+
+### Step 24.3 checkpoint (5 December 2026)
+
+| Environment | DAGonStar | DAGonWeb | Index distributions | State |
+|---|---|---|---|---|
+| A `dagonstar-c5ae84a` | `c5ae84a` | not used | 32 | Installed and smoke-validated; constraints and manifest recorded |
+| B `dagonweb-baseline-efcf77b` | `f62ceea` | `efcf77b` | 65 | Installed and smoke-validated; constraints and manifest recorded |
+| C `dagonweb-integrated-c5ae84a` | `c5ae84a` | `efcf77b` | 65, identical to B | Installed and smoke-validated; constraints and manifest recorded |
+
+| Item | State |
+|---|---|
+| A, B and C | Installed, verified and smoke-validated; approved |
+| Constraints and provenance manifests | Recorded for all three environments; approved |
+| Full functional baseline validation | Pending |
+| Step 24.4 — Testing | Next activity, not started |
+| Step 24.5 — CI/CD | Not started |
+| Step 24.6 — Final consolidation, including the selective preservation and cleanup of local exports | Not started |
+| Step 25 | Not started |
+
+The smokes establish imports, signature-level compatibility (B, C), versions and help output. They are not functional validation, and no reinstallation from the constraints has been verified. The wheel build constraint has not been observed in use in any environment and remains provisional.
+
+### Closure of Step 24.3 (5 December 2026)
+
+ChatGPT concluded the independent review of Step 24.3 positively, after verifying the artifacts of A, B and C (reported by the user). Authorized: this record, the coordination and guard tests, the manifest verifications, the confidentiality checks, one commit and a normal push to `origin/main` of the coordination repository. Not authorized: any phase of Step 24.4, including a network namespace (`unshare`) check; fork changes; removals.
+
+| Check before the commit (workstation, Python 3.12.3) | Result |
+|---|---|
+| `python3 -B -m unittest discover -s tests -v` | 64 tests passed, exit 0 |
+| `python3 -B -m unittest discover -s .claude/hooks -v` | 18 tests passed, exit 0 |
+| `environment_record.py verify` for A, B and C | Identical to the recorded files, exit 0 |
+| `environment_spec.py check` for C | Matches the derivation, exit 0 |
+
+The commit contains the documentation changes of Step 24, `environments/`, `scripts/environment_spec.py`, `scripts/environment_record.py` and their tests. Local review exports, raw evidence, installation and smoke scripts under `exports/`, virtual environments and local configuration are not published. The forks are unchanged. Open issues: the Step 24.4 design must address network isolation (proxy settings do not block direct connections) and the `/tmp` scratch base of the upstream DAGonStar test helper; the earlier Step 24.2 test commands are superseded where they conflict with the approved testing decision.
+
+Required approvals: any activity of Step 24.4 and later.
+
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
 |---|---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 23 commit "Add deterministic review export for ChatGPT synchronization" on top of `952d250`, pushed. SHAs refer to the rewritten history |
+| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history |
 | `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | HEAD `c5ae84a`, clean |
 | `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | HEAD `efcf77b`, clean |
 
@@ -65,7 +211,8 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 
 ## Resuming the next session
 
-1. `CLAUDE.md` now loads `AGENTS.md` automatically. Read this file and `docs/DECISIONS.md`.
-2. Check the state: `git status -sb` in the three repositories. Expect the forks clean at their baseline tags and the coordination repository clean at the Step 23 commit, aligned with `origin/main`.
-3. On the first authorized commit, confirm that no Claude trailer is added.
-4. Wait for the authorization of Step 24.
+1. Start at the workspace root. Read `AGENTS.md` (loaded through `CLAUDE.md`), `PROJECT_CONTEXT.md`, this file and `docs/DECISIONS.md`; for fork work, also the fork's `AGENTS.md`.
+2. Check the state with `git status -sb` in the three repositories. Expected: coordination `main` clean and aligned with `origin/main`, at the commit "Complete isolated reference environments and smoke validation" or later; `dagonstar` clean at `c5ae84a`; `DAGonWeb` clean at `efcf77b`.
+3. Check the environments without reinstalling or repeating any smoke, from the workspace root, for each `<id>` of `dagonstar-c5ae84a`, `dagonweb-baseline-efcf77b` and `dagonweb-integrated-c5ae84a`: `/usr/bin/python3.12 -I -B scripts/environment_record.py verify environments/<id>/record.json`. Then `python3 -B scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json`.
+4. Keep unchanged the local, ignored inputs of `verify`: `venvs/` (A uses `dagonstar-c5ae84a-attempt2`; `dagonstar-c5ae84a` is the preserved failed attempt), `exports/evidence/step24/` and `exports/proposals/` (script hashes are recorded in the manifests). They are not published and exist only on the workstation. The temporary directories listed in the `created-paths.txt` files are not inputs. Remove nothing without approval; selective cleanup belongs to Step 24.6.
+5. Start Step 24.4 (Testing) only when explicitly authorized. Constraints already recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.

@@ -1,0 +1,75 @@
+{
+  "environment_id": "dagonweb-baseline-efcf77b",
+  "venv": "venvs/dagonweb-baseline-efcf77b",
+  "installation_evidence": "exports/evidence/step24/dagonweb-baseline-efcf77b",
+  "smoke_evidence": "exports/evidence/step24/dagonweb-baseline-efcf77b-smoke",
+  "libc": "glibc 2.39",
+  "requirements": [
+    {
+      "path": "DAGonWeb/requirements-dev.txt",
+      "repository": "DAGonWeb",
+      "commit": "efcf77b4ebe9dd63debb762349c0c0c57b9f1f29",
+      "blob": "6babcdb40b5f16e5f19390675d77b1295cc988b6"
+    },
+    {
+      "path": "DAGonWeb/requirements.txt",
+      "repository": "DAGonWeb",
+      "commit": "efcf77b4ebe9dd63debb762349c0c0c57b9f1f29",
+      "blob": "1ec38e9b2b6e3571be2620413ec8b9639e64acf9"
+    }
+  ],
+  "fabric3_pin": "environments/fabric3-pin.txt",
+  "build_constraints": "environments/build-constraints.txt",
+  "build_constraints_status": "provisional",
+  "dagonstar": {
+    "url": "https://github.com/DagOnStar/dagonstar.git",
+    "commit": "f62ceea7757ae313ce8d7fc6130896c9e7e83326"
+  },
+  "application": {
+    "repository": "DAGonWeb",
+    "commit": "efcf77b4ebe9dd63debb762349c0c0c57b9f1f29",
+    "note": "original application and requirements, run from source; not installed as a distribution"
+  },
+  "repositories": {
+    "coordination": {
+      "note": "coordination files may be uncommitted at installation time; specifications are identified by SHA-256 below"
+    },
+    "dagonstar": {
+      "head": "c5ae84a22c2791c61fd54c9d003076f3ef67dd6b"
+    },
+    "DAGonWeb": {
+      "head": "efcf77b4ebe9dd63debb762349c0c0c57b9f1f29"
+    }
+  },
+  "scripts": {
+    "installation": "exports/proposals/step24-env-web-install.sh",
+    "smoke": "exports/proposals/step24-env-web-smoke.sh"
+  },
+  "scripts_recorded_in_evidence": true,
+  "smoke": {
+    "scope": "imports of third-party, DAGonStar and DAGonWeb modules, a signature-level contract check between them, version output of 3 tools and --help of 3 console scripts",
+    "phases": [
+      "imports",
+      "app-imports",
+      "dagon-contract",
+      "version-flask",
+      "version-gunicorn",
+      "version-pytest",
+      "help-dagon-agent-runner",
+      "help-dagon-iot-runner",
+      "help-dagon-meta-runner"
+    ],
+    "forks_unchanged": true
+  },
+  "limitations": [
+    "No binary reproducibility is claimed and no reinstallation from these artifacts has been verified.",
+    "Fabric3 1.10.2.post3 is resolver-compatible only; it was not imported, and fabric/tasks.py uses inspect.getargspec, removed in Python 3.11.",
+    "The smoke covers imports, signatures, version and help output only; no application, server, task, workflow, example or test was run.",
+    "Smoke protections (clean environment, closed loopback proxies, nonexistent Docker and Kubernetes endpoints) are not a sandbox; network access was not monitored.",
+    "DAGonWeb source was imported from an archive of the pinned commit, not from an installed distribution.",
+    "The wheel build constraint was not observed in use: both locally built wheels report setuptools 79.0.1 as generator.",
+    "Dependencies that DAGonWeb does not pin, SQLAlchemy and click among them, resolved to the releases current at installation; pip check and the smoke do not establish their runtime compatibility.",
+    "dagon/pyshm.so is tracked upstream but not packaged.",
+    "Platform scope is the one recorded above; artifacts and hashes may differ elsewhere."
+  ]
+}

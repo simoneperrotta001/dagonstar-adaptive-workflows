@@ -1,0 +1,20 @@
+{
+  "repository": "DAGonWeb",
+  "commit": "efcf77b4ebe9dd63debb762349c0c0c57b9f1f29",
+  "requirements": {
+    "path": "requirements.txt",
+    "blob": "1ec38e9b2b6e3571be2620413ec8b9639e64acf9"
+  },
+  "dev_requirements": {
+    "path": "requirements-dev.txt",
+    "blob": "6babcdb40b5f16e5f19390675d77b1295cc988b6",
+    "extra_lines": [
+      "pytest==8.3.4",
+      "fakeredis==2.26.2"
+    ]
+  },
+  "package": "dagonstar",
+  "original_declaration": "dagonstar[docker,kubernetes] @ git+https://github.com/DagOnStar/dagonstar.git@f62ceea7757ae313ce8d7fc6130896c9e7e83326",
+  "replacement_declaration": "dagonstar[docker,kubernetes] @ git+https://github.com/DagOnStar/dagonstar.git@c5ae84a22c2791c61fd54c9d003076f3ef67dd6b",
+  "output": "environments/dagonweb-integrated-c5ae84a/requirements-dev.txt"
+}

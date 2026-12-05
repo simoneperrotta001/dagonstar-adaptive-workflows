@@ -38,7 +38,8 @@ Parallel activities, including multi-agent ones, on the same repository require 
 
 **Environments**
 
-- A worktree that runs code has its own `.venv`, excluded through `.git/info/exclude`, which is shared by all worktrees of the same repository. Editable installs point to the worktree path. Configuration is deferred to Step 24.
+- Amended in Step 24 (5 December 2026). The reference environments of the baseline configurations are not tied to a checkout: they live in the ignored root `venvs/<environment-id>/` and install DAGonStar non-editable, pinned to a commit ([environments/README.md](../../environments/README.md)).
+- A development worktree that runs code may have its own `.venv`, created only when parallel development justifies it. `.venv/` is excluded through `.git/info/exclude`, which is shared by all worktrees of the same repository. Editable installs point to the worktree path and use the resolved constraints of the corresponding reference environment, once recorded.
 
 **Integration and review**
 

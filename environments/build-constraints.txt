@@ -1,0 +1,5 @@
+# PROVISIONAL build-backend pins for building DAGonStar from Git (its pyproject.toml requires
+# setuptools>=42 and wheel). Applied to isolated builds through PIP_CONSTRAINT. Not yet validated
+# by an installation: revise or confirm after the first authorized installation.
+setuptools==79.0.1
+wheel==0.45.1

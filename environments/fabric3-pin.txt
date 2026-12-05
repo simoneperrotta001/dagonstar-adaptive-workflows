@@ -1,0 +1,4 @@
+# Dependency pin shared by the reference environments, installed in the same resolution as their requirements.
+# DAGonStar requires paramiko==3.4.1 and an unversioned fabric3; every fabric3 wheel requires paramiko<3.
+# 1.10.2.post3 (source distribution only) declares paramiko>=1.16.0. Resolver compatibility only: not a runtime claim.
+fabric3 @ https://files.pythonhosted.org/packages/a0/18/6d6b6b610f880f4bf62f5a70a29596afb17a8a8e714d6d9ac61ee32cff02/Fabric3-1.10.2.post3.tar.gz#sha256=b38ba2e58ee66612449d86056d22a56cbb84270f9338abf0e0175235a3942fbe
