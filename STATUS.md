@@ -224,7 +224,7 @@ Modified versioned files: this file only. No fork or environment change, install
 
 Open issues: choice of the next test group and its profile; whether the harness is proposed for versioned integration; recording the testing and network decisions in `docs/DECISIONS.md` (not updated, not authorized); size of the local run directories, to be handled in Step 24.6.
 
-Next activity: to be chosen by the user. Required approvals: further testing, any versioned change including the commit of this update, and Step 24.5.
+Next activity: to be chosen by the user. Required approvals: further testing, any versioned change, and Step 24.5.
 
 ## Repositories
 
