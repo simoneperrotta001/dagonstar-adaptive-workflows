@@ -147,6 +147,21 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | Step 24.3 definitively approved. Step 24.4 (Testing) is the next activity and is not started; no preliminary phase of it is authorized | Positive conclusion of the independent ChatGPT review, reported by the user, 5 December 2026 |
 | The selective preservation and cleanup of local exports is an activity of Step 24.6. Evidence needed to verify and reproduce the environments is preserved, and every removal needs explicit approval | User instruction, 5 December 2026 |
 
+## Decisions taken in Step 24.4 (6–7 December 2026, approved)
+
+| Decision | Rationale or origin |
+|---|---|
+| Testing runs only controlled, explicitly reviewed selections, test by test, with pinned harness files and allowlist; one authorized execution, stop at the first failure, no relaxation of controls to obtain a pass | User authorizations and ChatGPT reviews of Phases 2–5 |
+| Reference environments and forks are preserved; tests run from `git archive` copies and every execution is checked by before and after snapshots | Reproducibility of the baselines |
+| Providers are replaced by deterministic mocks and synthetic local HTTP fixtures owned by the test process | No real LLM or existing service is needed for infrastructure testing |
+| The safeguards (environment built from nothing, shims, audit guard also in Python children, timeouts, survivor cleanup) are defence in depth, not an OS-level sandbox | Unprivileged network namespaces are unavailable; native code and non-Python children are not observed |
+| Network and real service access require a justified purpose and specific authorization. This is not a general prohibition: real local execution, including Batch, Slurm and agentic runs, remains a legitimate later target | User statement, 7 December 2026 |
+| Shell execution controls are targeted safeguards for explicitly selected tests (expected command and script forms, refusal of anything else), not an OS-level sandbox or a guarantee of complete network or filesystem isolation. No generic shell sandbox is built | ChatGPT review of the Phase 6 proposal |
+| The Step 24 exclusions stay in force (ipinfo.io; real SSH daemon, Slurm, Docker and Kubernetes integration tests). The previous decision is not an authorization to run them | Phase 6 instructions |
+| Residual limitations of the Phase 6 safeguards accepted strictly for the eight selected executions | User execution authorization after ChatGPT review, 7 December 2026 |
+| Phase 6 results accepted; no further infrastructure testing campaign is required at this stage. Step 24.4 is closed with 193 successful executions of 156 distinct tests (Phases 4–6). This is not full upstream coverage, real Slurm validation or scientific baseline validation, which remains Step 25 | Independent ChatGPT review of the exported results, reported by the user, 7 December 2026 |
+| The test harness and detailed evidence stay local and ignored. Reusable CI test infrastructure is decided in Step 24.5; evidence inventory, private backup and selective cleanup belong to Step 24.6 | User instruction, 7 December 2026 |
+
 ## Proposals and open issues
 
 - Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.

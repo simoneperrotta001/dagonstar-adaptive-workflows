@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 7 December 2026  
-**Current state:** Steps 14–23 and 24.1–24.3 completed and approved. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4: Phases 1–4 carried out; the first controlled group of upstream tests passed in A, B and C (72 of 72 executions) and its results were reviewed positively. This covers workflow definition and validation only; full functional baseline validation is still pending.  
-**Next action:** None authorized. Any further testing in Step 24.4, and Step 24.5, need explicit authorization.
+**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25.  
+**Next action:** The next activity is Step 24.5 (CI/CD), not started and not authorized.
 
 ## Completed steps
 
@@ -22,7 +22,7 @@
 
 ## Step 24 progress (5 December 2026)
 
-The entries below are chronological: expressions such as "uncommitted" or "awaiting review" describe the state at the time of each entry. The current state is given by the closure of Step 24.3 and by the header.
+The entries below are chronological: expressions such as "uncommitted" or "awaiting review" describe the state at the time of each entry. The current state is given by the closures of Steps 24.3 and 24.4 and by the header.
 
 | Phase | Outcome |
 |---|---|
@@ -212,7 +212,7 @@ Coverage limits:
 - Blocking network connections belongs to the profiles of these five groups, none of which needs one. It is not a project-wide ban: network and API access are allowed when needed and specifically authorized (user statement, 7 December).
 - Real local Batch, Slurm and agentic validation remains eligible under later authorization.
 
-Modified versioned files: this file only. No fork or environment change, installation, commit or push. Harness, allowlist, logs and review exports are local and ignored, under `exports/evidence/step24/testing/` (`preflight/`, `classification/`, `safeguards/`), and are kept. Review export SHA-256:
+Modified versioned files in Phases 1–4: this file only. No fork or environment change, installation, commit or push during those phases; this describes the execution phases before their documentation commits (`3a0c14679846feeaaa5f7b48446448f134466274` and `d05351095cfc3a6f6db892c38594268d4aaabd7b`, later pushed to `origin/main` with authorization). Harness, allowlist, logs and review exports are local and ignored, under `exports/evidence/step24/testing/` (`preflight/`, `classification/`, `safeguards/`), and are kept. Review export SHA-256:
 
 | Export | SHA-256 |
 |---|---|
@@ -222,15 +222,101 @@ Modified versioned files: this file only. No fork or environment change, install
 | `safeguards/review-export-phase4-plan.md` | `0f5bcdfe2f8fccc40add90352934d76b8a82d4bf29355f37658daf78fadcf9be` |
 | `safeguards/review-export-phase4-results.md` | `97a0a62f51fa9cb19ac4a49b6cc3286c3ed617d97a38bcee9edd65068a0005c9` |
 
-Open issues: choice of the next test group and its profile; whether the harness is proposed for versioned integration; recording the testing and network decisions in `docs/DECISIONS.md` (not updated, not authorized); size of the local run directories, to be handled in Step 24.6.
+### Phase 5 — Controlled functional testing (7 December 2026)
 
-Next activity: to be chosen by the user. Required approvals: further testing, any versioned change, and Step 24.5.
+Coordination checkpoint `d05351095cfc3a6f6db892c38594268d4aaabd7b`; forks and environments as above. Objective: extend controlled testing to LLM tasks, agentic tasks and assisted creation. Infrastructure-level testing, not the Step 25 baseline validation.
+
+| Stage | Outcome |
+|---|---|
+| Preparation | 113 executions in 11 groups selected test by test; no test of Phase 4 repeated. A copy of the harness adds three agentic profiles in which the guard is also installed in Python child processes. Synthetic validation only |
+| Review and revision | ChatGPT accepted the selection and requested a corrective pass on the multiprocess safeguards: process identity before signalling, cleanup on handled interruption, bounded survivor verification, all new profiles exercised with the venv interpreter, proof of guard installation in children. Done and validated synthetically; allowlist unchanged |
+| Execution | After approval of the revision, one run of `phase5/harness/phase5.py`, exit 0, no retry and no change |
+| Review of results | Approved by ChatGPT (reported by the user): 23 artifact checksums, 113 test identifiers against the allowlist, harness hashes and preservation evidence |
+
+| Groups | Environment | Content | Passed |
+|---|---|---|---|
+| `A-llm`, `A-agentic-static`, `A-interop` | A | LLM tasks with mocked provider; agentic declarations, configuration, guardrails, metrics; cross-type contracts | 46 of 46 |
+| `B-definition`, `C-definition` | B, C | LLM and agentic definition, import and export, settings | 10 of 10 each |
+| `B-dryrun`, `C-dryrun` | B, C | Guest dry run | 3 of 3 each |
+| `A-agentic-worker`, `A-containment`, `A-containment-descendants` | A | Agent loop, tools, checkpoint, timeout and cancellation containment | 35 of 35 |
+| `A-provider-loopback` | A | Built-in adapter against a test-owned loopback server | 6 of 6 |
+
+87 Python child processes were started and all installed the guard; the dry runs started only `bash -n`. Nine connections, all to listeners owned by the test process. No violation, shim call, timeout, unguarded child or surviving process. Repository state, `venvs/` listing and manifest verifications identical before and after.
+
+Combined with Phase 4: 185 successful executions, 150 distinct tests.
+
+Scope limits: mocked or loopback providers only; no live LLM, Batch, Slurm, container, SSH or portable shell execution; not a full upstream suite and not a functional baseline; one run does not establish the stability of timing-sensitive tests. The safeguards are defence in depth, not an OS-level sandbox.
+
+| Export (`testing/phase5/`) | SHA-256 |
+|---|---|
+| `review-export-phase5-plan.md` | `c5194ed64f954e292b11578e0fbf9980277efe29e7fc6c1a55f810c6de5aa14b` |
+| `review-export-phase5-revised-plan.md` | `691e9444d5af7153394f89260833900ded9ede0c47b08157a83bc77dd2e8f814` |
+| `review-export-phase5-results.md` | `d824124cc9a54dfcf3ba6e051d1d30d86b11a6bba66d4bba530a2f6bc2e0fd4d` |
+
+No fork or environment change, installation, removal, commit or push in Phase 5. Harness, evidence and exports are local and ignored.
+
+### Phase 6 — Targeted local execution (7 December 2026, preparation)
+
+Authorized: this documentation update and a static proposal for local execution coverage, under `exports/evidence/step24/testing/phase6/` (local, ignored). Not authorized: test execution, commit, push. Static finding: upstream provides a canned context script and a mock scheduler, so a small real launcher and staging pipeline can be tested without context discovery or Slurm. At the end of this preparation the proposal was awaiting review and no harness change had been implemented.
+
+Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md` (uncommitted). Open at that time: review of the Phase 6 proposal (since accepted, see below); whether the harness is proposed for versioned integration; size of the local run directories. Required approvals then: any execution, commit or push, and Step 24.5.
+
+### Phase 6 — Implementation and synthetic validation (7 December 2026)
+
+ChatGPT accepted the eight selected executions (six distinct tests) and required a targeted safety revision of the `local-shell` profile. Implemented under `exports/evidence/step24/testing/phase6/harness/` (local, ignored; Phase 4 and 5 harnesses unchanged): every shell start is reviewed beforehand, generated scripts must equal the expected text byte for byte, and links in the test scratch tree are refused. Synthetic validation: 23/23 new checks and 110/110 inherited checks. No upstream test was executed, collected or imported; no installation, removal, commit or push.
+
+The shell controls are targeted safeguards, not an OS-level sandbox, and do not guarantee complete network or filesystem isolation. The stage-in and compute script forms were derived statically and had not yet been compared with real output (see the execution below). Plan and limitations: `phase6/revision/phase6-revised-plan.md`; review export `phase6/review-export-phase6-revised-plan.md`. The plan was then reviewed positively (see below).
+
+### Phase 6 — Controlled execution (7 December 2026)
+
+The revised plan was reviewed positively and one execution authorized. Result: exit 0; 8/8 passed in six groups (B, C and A); no skip, violation, shim call, timeout, unguarded child or survivor; 6/6 mock children guarded; repositories, venvs and manifests unchanged. All reviewed scripts matched the expected forms. The scheduler was the upstream mock; no real Slurm, LLM or external service. Results and limitations: `phase6/results/phase6-results.md`; export `phase6/review-export-phase6-results.md` (local, ignored). No commit or push. ChatGPT then reviewed the results export, its SHA-256, embedded artifact checksums, group results, guard logs, process counts and preservation evidence, and the results were accepted (reported by the user).
+
+| Export (`testing/phase6/`) | Content | SHA-256 |
+|---|---|---|
+| `review-export-phase6-plan.md` | Proposal | `0e6239a09345a9e4e3100f4203878464c40cb71d753ef808ccd6d6a6606542aa` |
+| `review-export-phase6-revised-plan.md` | Revised plan, implementation, synthetic validation | `4e739598a88bc31b7d1fb7082e801a520845f1929787219dadebd8f261c3184e` |
+| `review-export-phase6-results.md` | Execution results | `55f7bf3652fbbe3adc25426993904fe81d0649ee8b8068366b6f1401d42bd501` |
+
+### Closure of Step 24.4 (7 December 2026)
+
+Phases 1–6 are completed and were independently reviewed through exported evidence. No further infrastructure testing campaign is required at this stage.
+
+| Phase | Upstream test executions | Passed | Failed or skipped |
+|---|---|---|---|
+| 4 | 72 | 72 | 0 |
+| 5 | 113 | 113 | 0 |
+| 6 | 8 | 8 | 0 |
+| Total | 193 (156 distinct tests) | 193 | 0 |
+
+Phases 1–3 (preflight, classification, safeguards) ran no upstream test suite or test group.
+
+Coverage achieved, only for the selected tests:
+
+| Area | A (DAGonStar `c5ae84a`) | B (DAGonWeb, DAGonStar `f62ceea`) | C (DAGonWeb, DAGonStar `c5ae84a`) |
+|---|---|---|---|
+| Definition, graph, serialization, import and export, configuration | yes | yes | yes |
+| LLM, agentic and assistant paths with mock or loopback providers | LLM, agentic, provider adapter | assistant, definition, dry run | assistant, definition, dry run |
+| Local shell execution | portable emulation and launcher pipeline | Slurm template in portable emulation | Slurm template in portable emulation |
+| Scheduler-aware staging with the upstream mock scheduler | yes | no | no |
+
+Limitations and residual risks:
+
+- This is a reviewed selection, not full upstream coverage; every test outside the allowlists is unverified.
+- No real Slurm queue, allocation or `sbatch`; no live LLM or real context discovery; no SSH or remote tasks, containers, Kubernetes, browser interface, LINK, parallel or Slurm stagers, checkpoint resume of pre-staged tasks, or pipeline failure paths.
+- The safeguards are targeted, not an OS-level sandbox: no network or filesystem isolation; native code and shell processes are not observed; script review and execution are not atomic.
+- One run of each selection does not establish the stability of timing-sensitive tests.
+- Guard log details are truncated at 300 characters, so full process arguments are not preserved.
+- The harness and detailed evidence exist only on the workstation (local, ignored), without a private backup yet.
+
+This is infrastructure testing, not a scientific baseline: full baseline validation remains pending under Step 25.
+
+Deferred: whether to build reusable CI test infrastructure (Step 24.5); evidence inventory, private backup and selective cleanup (Step 24.6). Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`. No fork or environment change, installation or removal. The independent ChatGPT review of this closure was positive (export SHA-256 `5cd329a5dc6449133dc97e0927d06286f057a52633159546e594dfab8de16352`, reported by the user), and the user authorized one commit and a normal push to `origin/main` of the coordination repository. The start of Step 24.5 needs explicit authorization.
 
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
 |---|---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history |
+| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history. Step 24.4 closure: commit "Record Step 24.4 Phases 5-6 and close testing" on top of `d053510` |
 | `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | HEAD `c5ae84a`, clean |
 | `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | HEAD `efcf77b`, clean |
 
@@ -272,7 +358,7 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 ## Resuming the next session
 
 1. Start at the workspace root. Read `AGENTS.md` (loaded through `CLAUDE.md`), `PROJECT_CONTEXT.md`, this file and `docs/DECISIONS.md`; for fork work, also the fork's `AGENTS.md`.
-2. Check the state with `git status -sb` in the three repositories. Expected: coordination `main` clean and aligned with `origin/main`, at the commit "Complete isolated reference environments and smoke validation" or later; `dagonstar` clean at `c5ae84a`; `DAGonWeb` clean at `efcf77b`.
+2. Check the state with `git status -sb` in the three repositories. Expected: coordination `main` clean and aligned with `origin/main`, at the commit "Record Step 24.4 Phases 5-6 and close testing" or later; `dagonstar` clean at `c5ae84a`; `DAGonWeb` clean at `efcf77b`.
 3. Check the environments without reinstalling or repeating any smoke, from the workspace root, for each `<id>` of `dagonstar-c5ae84a`, `dagonweb-baseline-efcf77b` and `dagonweb-integrated-c5ae84a`: `/usr/bin/python3.12 -I -B scripts/environment_record.py verify environments/<id>/record.json`. Then `python3 -B scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json`.
 4. Keep unchanged the local, ignored inputs of `verify`: `venvs/` (A uses `dagonstar-c5ae84a-attempt2`; `dagonstar-c5ae84a` is the preserved failed attempt), `exports/evidence/step24/` and `exports/proposals/` (script hashes are recorded in the manifests). They are not published and exist only on the workstation. The temporary directories listed in the `created-paths.txt` files are not inputs. Remove nothing without approval; selective cleanup belongs to Step 24.6.
-5. Continue Step 24.4 (Testing) only when explicitly authorized, and keep the local evidence under `exports/evidence/step24/testing/`. Constraints already recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.
+5. Step 24.4 is completed; start Step 24.5 (CI/CD) only when explicitly authorized, and keep the local evidence under `exports/evidence/step24/testing/`. Testing constraints that stay recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.
