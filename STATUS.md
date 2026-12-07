@@ -1,8 +1,8 @@
 # Project status
 
-**Last update:** 5 December 2026  
-**Current state:** Steps 14–23 and 24.1–24.3 completed and approved. Step 24 (isolated environments, testing and CI/CD) in progress: reference environments A, B and C installed, verified and smoke-validated, with constraints and provenance manifests recorded. Full functional baseline validation pending.  
-**Next action:** Step 24.4 — Testing: next activity, not started. It needs explicit authorization, including for any preliminary phase.
+**Last update:** 7 December 2026  
+**Current state:** Steps 14–23 and 24.1–24.3 completed and approved. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4: Phases 1–4 carried out; the first controlled group of upstream tests passed in A, B and C (72 of 72 executions) and its results were reviewed positively. This covers workflow definition and validation only; full functional baseline validation is still pending.  
+**Next action:** None authorized. Any further testing in Step 24.4, and Step 24.5, need explicit authorization.
 
 ## Completed steps
 
@@ -166,6 +166,66 @@ The commit contains the documentation changes of Step 24, `environments/`, `scri
 
 Required approvals: any activity of Step 24.4 and later.
 
+## Step 24.4 — Testing (6–7 December 2026)
+
+Objective: establish a controlled, reproducible way to run selected upstream tests without changing the forks or the reference environments. Coordination checkpoint `a3448abf0ff9ac89ad3066ecad49b367362cbdf8` on `main`; forks `main` at DAGonStar `c5ae84a` and DAGonWeb `efcf77b`. Each phase was separately authorized by the user.
+
+| Environment | `venvs/` directory | DAGonStar installed | DAGonWeb tested |
+|---|---|---|---|
+| A | `dagonstar-c5ae84a-attempt2` | `c5ae84a` | not used |
+| B | `dagonweb-baseline-efcf77b` | `f62ceea` (declared by DAGonWeb) | `efcf77b` |
+| C | `dagonweb-integrated-c5ae84a` | `c5ae84a` | `efcf77b` |
+
+| Phase | Outcome |
+|---|---|
+| 1 — Preflight (6 December) | Repositories at the checkpoint; manifests of A, B, C and the derivation of C verified. Unprivileged `unshare` is installed but not usable (`Operation not permitted`), so no network namespace exists; no alternative attempted. ChatGPT review positive (reported by the user), and the limitation accepted for preliminary design |
+| 2 — Static classification (7 December) | Upstream tests classified from source, without execution or collection, into deterministic, controllable, real local integration and external. Accepted by ChatGPT as a preliminary classification, not a safety certification (reported by the user) |
+| 3 — Safeguards (7 December) | Local harness: run directory per group, environment built from nothing, command shims, source copy from `git archive`, in-process audit guard, timeouts; explicit allowlist. Validated with synthetic fixtures; no upstream test |
+| 4 preparation (7 December) | Harness gaps found on review and fixed: commands did not stop on every failure, runner paths never exercised, pytest not confined to the copy. Final synthetic validation 63 of 63; guarded import probe in A, B, C; canary of the real context discovery in A, B, C |
+| 4 — Execution (7 December) | One authorized run of `harness/phase4.py`, exit 0, with no retry and no change to harness, allowlist or profiles. ChatGPT review of the results positive (reported by the user) |
+
+Findings from Phases 2 and 3 that affect later testing:
+
+- Non-emulated command tasks run context discovery, which requests an external IP service and also queries local services and generates a key. Present at both `f62ceea` and `c5ae84a`.
+- Constructing a Docker task queries the Docker daemon, also in portable emulation.
+- One DAGonWeb template test requests an external site, and one cluster test would query the real local scheduler. Neither was selected.
+- Some upstream helpers use the shared temporary directory as scratch base, and running from a checkout imports `dagon` from the checkout instead of the installed distribution.
+- The supervisor agreed to make the external IP request optional upstream (reported by the user). On 7 December upstream `main` was still `c5ae84a` (checked by ChatGPT, reported by the user). The change does not exist in the tested commits and would not remove the other effects of context discovery.
+
+Phase 4 results:
+
+| Group | Environment | Content | Passed | Failed or skipped | Exit |
+|---|---|---|---|---|---|
+| `A-definition` | A | DAGonStar definition, dependencies, references, configuration, staging text | 28 of 28 | 0 | 0 |
+| `B-definition` | B | DAGonWeb graph validation, serialization, DAGonStar alignment, Python import | 18 of 18 | 0 | 0 |
+| `C-definition` | C | Same cases as B | 18 of 18 | 0 | 0 |
+| `B-assistant` | B | Assistant with a fake LLM transport, shell syntax check | 4 of 4 | 0 | 0 |
+| `C-assistant` | C | Same cases as B | 4 of 4 | 0 | 0 |
+
+These are 50 distinct tests and 72 executions. No guard violation, shim call, timeout or leftover process. Permitted events: one local ephemeral-port bind per group, without traffic, and `bash -n` nine times in each assistant group. Repository state, the `venvs/` listing and the manifest verifications were identical before and after the run.
+
+Coverage limits:
+
+- Not verified: task execution, staging transfers, local Batch or Slurm, containers, SSH, agentic execution, a real LLM, the web interface in a browser, and every upstream test outside the allowlist. This is not a functional baseline, and no upstream suite was run in full.
+- The safeguards are defence in depth, not a sandbox: no network or filesystem isolation; native code and child processes are not seen by the guard; command shims can be bypassed by absolute paths or a replaced `PATH`.
+- The canary shows interception of context discovery only. The restricted `PATH` lacks tools a command-executing group would need, and the long run paths exceed the Unix-socket path limit.
+- Blocking network connections belongs to the profiles of these five groups, none of which needs one. It is not a project-wide ban: network and API access are allowed when needed and specifically authorized (user statement, 7 December).
+- Real local Batch, Slurm and agentic validation remains eligible under later authorization.
+
+Modified versioned files: this file only. No fork or environment change, installation, commit or push. Harness, allowlist, logs and review exports are local and ignored, under `exports/evidence/step24/testing/` (`preflight/`, `classification/`, `safeguards/`), and are kept. Review export SHA-256:
+
+| Export | SHA-256 |
+|---|---|
+| `preflight/review-export-phase1.md` | `0c34c4126b893a0e3cba479a9d3270eaf6bf07f6fd26af33b0b0fcf6a7c3005c` |
+| `classification/review-export-phase2.md` | `83f65c120be5af2e397dd5b4fd4f5edddf7e6ba1588e38b9d2988165c9156371` |
+| `safeguards/review-export-phase3.md` | `7be13a6286b5a2fc6de9fce1691c675e8121b1c063290bc82d48adaea7510b84` |
+| `safeguards/review-export-phase4-plan.md` | `0f5bcdfe2f8fccc40add90352934d76b8a82d4bf29355f37658daf78fadcf9be` |
+| `safeguards/review-export-phase4-results.md` | `97a0a62f51fa9cb19ac4a49b6cc3286c3ed617d97a38bcee9edd65068a0005c9` |
+
+Open issues: choice of the next test group and its profile; whether the harness is proposed for versioned integration; recording the testing and network decisions in `docs/DECISIONS.md` (not updated, not authorized); size of the local run directories, to be handled in Step 24.6.
+
+Next activity: to be chosen by the user. Required approvals: further testing, any versioned change including the commit of this update, and Step 24.5.
+
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
@@ -215,4 +275,4 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 2. Check the state with `git status -sb` in the three repositories. Expected: coordination `main` clean and aligned with `origin/main`, at the commit "Complete isolated reference environments and smoke validation" or later; `dagonstar` clean at `c5ae84a`; `DAGonWeb` clean at `efcf77b`.
 3. Check the environments without reinstalling or repeating any smoke, from the workspace root, for each `<id>` of `dagonstar-c5ae84a`, `dagonweb-baseline-efcf77b` and `dagonweb-integrated-c5ae84a`: `/usr/bin/python3.12 -I -B scripts/environment_record.py verify environments/<id>/record.json`. Then `python3 -B scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json`.
 4. Keep unchanged the local, ignored inputs of `verify`: `venvs/` (A uses `dagonstar-c5ae84a-attempt2`; `dagonstar-c5ae84a` is the preserved failed attempt), `exports/evidence/step24/` and `exports/proposals/` (script hashes are recorded in the manifests). They are not published and exist only on the workstation. The temporary directories listed in the `created-paths.txt` files are not inputs. Remove nothing without approval; selective cleanup belongs to Step 24.6.
-5. Start Step 24.4 (Testing) only when explicitly authorized. Constraints already recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.
+5. Continue Step 24.4 (Testing) only when explicitly authorized, and keep the local evidence under `exports/evidence/step24/testing/`. Constraints already recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.
