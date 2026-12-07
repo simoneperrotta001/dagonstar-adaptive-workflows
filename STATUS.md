@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 7 December 2026  
-**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: `Coordination CI` completed on 7 December 2026, integrated into `main` at `6d1f3e90f7e3fdcee7e52a1fad6fbfe1ca695e3e` and validated by two GitHub Actions runs. `Reference CI` (R0, R1) not started and not authorized.  
-**Next action:** Further Step 24.5 activity requires explicit user authorization. Reference CI (R0, R1) remains proposed and not authorized.
+**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: `Coordination CI` completed on 7 December 2026, integrated into `main` at `6d1f3e90f7e3fdcee7e52a1fad6fbfe1ca695e3e` and validated by two GitHub Actions runs. `Reference CI` R0 implemented locally, with the review correction of the archive download, checked synthetically and statically and awaiting review of the correction; never run on GitHub Actions, not validated.  
+**Next action:** Review of the R0 download correction, then explicit user authorization for commit, push and pull request. R1 is not authorized.
 
 ## Completed steps
 
@@ -388,6 +388,54 @@ Modified versioned files: this file, `docs/ROADMAP.md` and `docs/DECISIONS.md` (
 Open: the design of R0 and R1; whether Actions is enabled on the forks, to be checked before any push to them because of the DAGonWeb image publication.
 
 Required approvals: commit and push of this documentation; R0 and R1; deletion of the feature branch, if wanted.
+
+### Reference CI, R0 — inspection and design (7 December 2026)
+
+Authorized: static inspection, a design proposal and a review export. Starting checkpoint `e8fb8f1334a48bcfe77b5aba7b9bdd54ad5ce283`, forks at the baseline SHAs, all three clean.
+
+Verified, read-only: the SHA-256 recorded in the three manifests for specifications, constraints and scripts match the current files. No static incompatibility with an `ubuntu-24.04` runner was found; reconstruction is not verified.
+
+Proposed, not approved: reconstruct A, B and C from their recorded constraints and compare with the manifests; a `reference-ci.yml` workflow (manual dispatch, plus a pull request trigger limited to its own files) and one small versioned script with synthetic tests, porting the local verification checks and reusing `environment_record.py` unchanged. R0 runs no upstream test.
+
+Main open points: `venv` creation on the runner image is unverified; the constraints have never been used for a reinstallation.
+
+No implementation, installation, test execution, commit, push or Actions run. Forks, environments, manifests and `Coordination CI` unchanged. Modified versioned files: this file (uncommitted). Plan `exports/evidence/step24/cicd/r0/plan.md` and review export `exports/step24-5-r0-design-review.md` (local, ignored).
+
+Required approvals: R0 implementation after review; then commit, push and pull request (first run); R1.
+
+### Reference CI, R0 — local implementation (7 December 2026)
+
+The design review was positive and its four decisions approved (reported by the user). Authorized: local implementation with additions ([docs/DECISIONS.md](docs/DECISIONS.md)) and the synthetic and static checks of the plan (section 6, points 1–4). Checkpoint `e8fb8f1`, forks at the baseline SHAs.
+
+- New: `.github/workflows/reference-ci.yml`, `scripts/reference_check.py`, `tests/test_reference_check.py`. Updated: `environments/README.md` (limits), this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`. All uncommitted.
+- Differences from the plan: the two original provenance programs run verbatim and their output is validated by `Record.provenance()`, which the plan did not reuse; the venv and fork snapshots of the original smoke are kept; besides `GITHUB_ACTIONS`, a GitHub-hosted runner is required; the runner distribution (Ubuntu 24.04) is also checked.
+
+| Check (workstation, CPython 3.12.3) | Result |
+|---|---|
+| `python3 -B -m unittest discover -s tests -v` | 85 tests passed (21 new), exit 0 |
+| `python3 -B -m unittest discover -s .claude/hooks -v` | 18 tests passed, exit 0 |
+| `exports/evidence/step24/cicd/r0/static_check.py` | Workflow assertions, `bash -n`, fidelity to the local scripts; 0 failures |
+| `reference_check.py inputs` for A, B, C | Passed |
+| `environment_record.py verify` for A, B, C; derivation check | Identical to the recorded files; matches |
+
+Deviation: after these checks, `reference_check.py install dagonstar-c5ae84a` was also invoked on the workstation to show the refusal. `AGENTS.md` forbids attempting a prohibited operation to verify its guard; the synthetic tests already cover this. It stopped at the runner check (exit 1), before creating or installing anything; the `venvs/` listing is unchanged.
+
+Not verified: any real installation, upstream import or smoke; the Actions schema and expressions (`actionlint` is not installed); `venv` creation on the runner image. The independent review of fidelity is pending. No installation, GitHub Actions run, commit, push or pull request. Forks, environments, manifests and `Coordination CI` unchanged. Review export `exports/step24-5-r0-implementation-review.md` (local, ignored).
+
+### Reference CI, R0 — review correction (7 December 2026)
+
+The independent review was positive subject to one correction (reported by the user): 9 export checksums verified, the 21 new tests reproduced and the fidelity check rerun. Authorized: the correction, mocked tests, the synthetic and static checks, this record and an incremental export.
+
+`fetch_archive()` used `urllib`, which inherits proxies, follows redirects and limits only single socket operations. It now runs the `curl` command of the original installation script: HTTPS only, clean environment without proxies, no curl configuration, redirects not followed, 120 s total and 180 s outer timeout, 1,000,000-byte limit, mandatory SHA-256; the URL scheme and host are also checked first. No other change in behaviour.
+
+| Check (workstation, CPython 3.12.3) | Result |
+|---|---|
+| `python3 -B -m unittest discover -s tests -v` | 90 tests passed (5 new, `curl` mocked), exit 0 |
+| `python3 -B -m unittest discover -s .claude/hooks -v` | 18 tests passed, exit 0 |
+| `r0/fix1/fetch_check.py` and `r0/static_check.py` | 0 failures |
+| `reference_check.py inputs` and `environment_record.py verify` for A, B, C; derivation check | All exit 0 |
+
+No network request, installation, upstream import, guarded command, GitHub Actions run, commit, push or pull request. `curl` on the runner and the real download are not verified. Modified versioned files: `scripts/reference_check.py`, `tests/test_reference_check.py`, this file. Incremental export `exports/step24-5-r0-fix1-review.md` (local, ignored).
 
 ## Repositories
 

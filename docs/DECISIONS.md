@@ -171,6 +171,8 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | Test counts are not workflow requirements. `check-spec` is not presented as validation of installation evidence or provenance manifests | Counts change with the tests; the evidence exists only on the workstation |
 | `feature/ci-coordination` integrated into `main` by fast-forward, without merge commit; the branch is kept | User authorization after the pull request run |
 | `Coordination CI` accepted as completed and validated. Step 24.5 remains in progress | Independent ChatGPT verification of the integration and of runs `47871212863` and `47871826022`, reported by the user |
+| R0 design accepted: reconstruction from the recorded constraints compared with the manifests; one versioned script `reference_check.py` reusing `environment_record.py` unchanged, instead of publishing the shell harness; manual dispatch plus a pull request trigger limited to the workflow and the script; no artifact upload. Local implementation with synthetic and static checks authorized; no run on GitHub Actions | Positive independent ChatGPT review and user approval, 7 December 2026 |
+| R0 additions: platform and pip verified before dependency installation; the path and symbolic link rules of `environment_record.py` respected; the protections of the original smoke preserved; limits of the trigger and of the reconstruction documented; report, manifest, installed metadata and provenance cross-checked, without locally built wheel hashes | User instruction with the R0 authorization |
 
 ## Proposals and open issues
 

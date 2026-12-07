@@ -1,0 +1,95 @@
+name: Reference CI
+
+# R0: rebuild the reference environments A, B and C on a GitHub-hosted runner
+# from their recorded specifications and constraints, and compare them with the
+# provenance manifests. Installation, consistency, provenance and an import-level
+# smoke. No upstream test, secret, cache, artifact or deployment.
+#
+# A pass is not binary reproducibility, functional validation or a statement about
+# the original environments. Locally built wheel hashes are not compared.
+#
+# The pull request trigger covers only this workflow and its script. Changes to
+# specifications, constraints, manifests or environment_record.py do not start
+# it: run it manually.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/reference-ci.yml"
+      - "scripts/reference_check.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  reconstruction:
+    name: Reconstruct ${{ matrix.environment }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        environment:
+          - dagonstar-c5ae84a
+          - dagonweb-baseline-efcf77b
+          - dagonweb-integrated-c5ae84a
+    env:
+      ENVIRONMENT_ID: ${{ matrix.environment }}
+      DAGONSTAR_SHA: c5ae84a22c2791c61fd54c9d003076f3ef67dd6b
+      DAGONWEB_SHA: efcf77b4ebe9dd63debb762349c0c0c57b9f1f29
+    steps:
+      - name: Check out the coordination repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the DAGonStar fork
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: simoneperrotta001/dagonstar
+          ref: ${{ env.DAGONSTAR_SHA }}
+          path: dagonstar
+          fetch-depth: 0 # the commit declared by DAGonWeb is an ancestor
+          persist-credentials: false
+      - name: Check out the DAGonWeb fork
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: simoneperrotta001/DAGonWeb
+          ref: ${{ env.DAGONWEB_SHA }}
+          path: DAGonWeb
+          persist-credentials: false
+      - name: Verify the checkouts and record the tools
+        timeout-minutes: 2
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C dagonstar rev-parse HEAD)" = "$DAGONSTAR_SHA"
+          test "$(git -C DAGonWeb rev-parse HEAD)" = "$DAGONWEB_SHA"
+          {
+            echo "coordination: $GITHUB_SHA"
+            echo "environment: $ENVIRONMENT_ID"
+            git --version
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check the declared inputs against the manifest
+        timeout-minutes: 5
+        run: /usr/bin/python3.12 -I -B scripts/reference_check.py inputs "$ENVIRONMENT_ID"
+      - name: Verify the platform and install
+        timeout-minutes: 12
+        run: /usr/bin/python3.12 -I -B scripts/reference_check.py install "$ENVIRONMENT_ID"
+      - name: Check dependency consistency
+        timeout-minutes: 5
+        run: /usr/bin/python3.12 -I -B scripts/reference_check.py consistency "$ENVIRONMENT_ID"
+      - name: Check provenance
+        timeout-minutes: 5
+        run: /usr/bin/python3.12 -I -B scripts/reference_check.py provenance "$ENVIRONMENT_ID"
+      - name: Run the compatibility smoke
+        timeout-minutes: 5
+        run: /usr/bin/python3.12 -I -B scripts/reference_check.py smoke "$ENVIRONMENT_ID"

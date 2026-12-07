@@ -49,6 +49,21 @@ It checks that the requested distributions are exactly the declared ones, the pi
 
 DAGonWeb is not installed into B or C: its `pyproject.toml` has no build system, and upstream runs it from the source tree. Their manifests record the application commit separately from the installed distributions.
 
+## Reference CI (R0)
+
+Implemented, not yet run on GitHub Actions and therefore not validated. [reference-ci.yml](../.github/workflows/reference-ci.yml) and `scripts/reference_check.py` rebuild A, B and C on a GitHub-hosted `ubuntu-24.04` runner from the specifications and `constraints.txt`, then compare with `manifest.json`: platform, installation, dependency consistency, provenance and the import-level smoke. No upstream test runs. All commands except `inputs` refuse to run elsewhere.
+
+Trigger limits: manual dispatch, which GitHub offers once the workflow is on the default branch, and pull requests that change the workflow or the script. Changes to specifications, constraints, records, manifests, `environment_record.py`, `environment_spec.py` or the fork SHAs do not start it. Nothing runs on a schedule, so decay stays unnoticed until the next run.
+
+Reconstruction limits:
+
+- It resolves with the recorded constraints; the original installations resolved without them.
+- Artifact hashes are compared after installation: a difference is detected, not prevented.
+- Hashes of the locally built DAGonStar and Fabric3 wheels are not compared; their installed files are compared with the Git tree and the source archive.
+- The build-backend pins stay provisional, and the `wheel` pin is not observed.
+- The runner is not a sandbox: builds and imports have network access and `sudo` exists on the image.
+- A pass is not binary reproducibility, functional validation or a statement about the original environments. A failure is reported; recorded artifacts are never regenerated to obtain a pass.
+
 ## Artifacts
 
 Each kind of artifact is kept separate:
