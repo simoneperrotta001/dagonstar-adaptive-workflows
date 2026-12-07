@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 7 December 2026  
-**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25.  
-**Next action:** The next activity is Step 24.5 (CI/CD), not started and not authorized.
+**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: Phase 1 (design) reviewed; Phase 2 (`Coordination CI`) implemented and checked locally, uncommitted, never run on GitHub Actions.  
+**Next action:** Independent ChatGPT review of Phase 2. Commit, push, pull request, merge and any Actions run need separate approval.
 
 ## Completed steps
 
@@ -312,6 +312,53 @@ This is infrastructure testing, not a scientific baseline: full baseline validat
 
 Deferred: whether to build reusable CI test infrastructure (Step 24.5); evidence inventory, private backup and selective cleanup (Step 24.6). Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`. No fork or environment change, installation or removal. The independent ChatGPT review of this closure was positive (export SHA-256 `5cd329a5dc6449133dc97e0927d06286f057a52633159546e594dfab8de16352`, reported by the user), and the user authorized one commit and a normal push to `origin/main` of the coordination repository. The start of Step 24.5 needs explicit authorization.
 
+## Step 24.5 — CI/CD (7 December 2026, in progress)
+
+Starting checkpoint: coordination `88a9456af68a9761bbaa7e027adae931132fec78`, forks at the baseline SHAs, all three clean.
+
+### Phase 1 — Read-only inspection and design
+
+Design reported in the session, without file changes or test execution. The independent ChatGPT review was positive with corrections (reported by the user). Proposed layers: `Coordination CI`, then a staged `Reference CI` (R0: reconstruction and provenance of A, B and C; R1: 46 distinct tests of the Phase 4 `strict` groups, 64 executions). R0 and R1 are not authorized.
+
+Upstream workflow findings, from source: DAGonWeb `docker-publish.yml` publishes a container image on every push to `main`, on `v*` tags and on manual dispatch; the DAGonStar `ci.yml` has release and PyPI jobs on `v*` tags. Whether Actions is enabled on the forks has not been verified.
+
+### Phase 2 — Coordination CI
+
+Objective: run the synthetic coordination tests and the static specification checks on a GitHub-hosted runner. Authorized: the workflow, local synthetic validation, this record and a review export.
+
+New file `.github/workflows/coordination-ci.yml`:
+
+- Triggers: push and pull request targeting `main`, with path filters on the workflow, `.claude/hooks/`, `environments/`, `scripts/` and `tests/`; manual dispatch.
+- `ubuntu-24.04`, system `/usr/bin/python3.12` with the actual version recorded and no patch requirement, `contents: read`, `persist-credentials: false`, `actions/checkout` pinned to `3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1, verified by ChatGPT, reported by the user), concurrency, 10-minute job timeouts.
+- Job `unit`: the two `unittest` suites. Job `spec-consistency`: both forks checked out at the baseline SHAs, actual HEADs verified, `check-spec` for A, B and C and the derivation check of C.
+- No package installation, cache, artifact, external service or deployment. Test counts are not hard-coded.
+
+Local validation (workstation, CPython 3.12.3):
+
+| Command | Result |
+|---|---|
+| `/usr/bin/python3.12 -B -m unittest discover -s tests -v` | 64 tests passed, exit 0 |
+| `/usr/bin/python3.12 -B -m unittest discover -s .claude/hooks -v` | 18 tests passed, exit 0 |
+| `environment_record.py check-spec` for A, B and C (`-I -B`) | Declared inputs verified, exit 0 |
+| `environment_spec.py check` for C (`-I -B`) | Matches the derivation, exit 0 |
+| `exports/evidence/step24/cicd/phase2/static_check.py` | YAML, structure, pins and `bash -n` of every `run` block; no failure, exit 0 |
+
+References, working trees and the Phase 4 harness checksums were identical before and after the tests and specification checks.
+
+Limitations:
+
+- The workflow has never run. `actionlint` and `yamllint` are not installed: the Actions schema and `${{ }}` expressions are not validated.
+- The local checks used the workstation checkouts, not fresh runner checkouts of the forks.
+- `check-spec` verifies declared inputs only: not the installation or smoke evidence, the recorded constraints or the provenance manifests.
+- The runner's Python patch release and Git version follow the image and may differ from the workstation.
+- Documentation-only changes do not trigger the workflow. The fork SHAs in the workflow are maintained by hand.
+
+Modified versioned files: the workflow (new) and this file. Forks, environments, manifests, harnesses, agent configuration and earlier evidence unchanged. No installation, commit, push, merge, pull request, settings change or Actions run. Evidence in `exports/evidence/step24/cicd/phase2/` and review export `exports/step24-5-phase2-review.md` (local, ignored).
+
+Open: `docs/ROADMAP.md` still lists 24.5 as not started and `docs/DECISIONS.md` has no Step 24.5 entry (not in this authorization); the Actions settings of the three repositories.
+
+Required approvals: commit and push of a `feature/*` branch; opening the pull request (first Actions run); merge (second run); documentation of ROADMAP and DECISIONS; R0 and R1.
+
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
@@ -361,4 +408,4 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 2. Check the state with `git status -sb` in the three repositories. Expected: coordination `main` clean and aligned with `origin/main`, at the commit "Record Step 24.4 Phases 5-6 and close testing" or later; `dagonstar` clean at `c5ae84a`; `DAGonWeb` clean at `efcf77b`.
 3. Check the environments without reinstalling or repeating any smoke, from the workspace root, for each `<id>` of `dagonstar-c5ae84a`, `dagonweb-baseline-efcf77b` and `dagonweb-integrated-c5ae84a`: `/usr/bin/python3.12 -I -B scripts/environment_record.py verify environments/<id>/record.json`. Then `python3 -B scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json`.
 4. Keep unchanged the local, ignored inputs of `verify`: `venvs/` (A uses `dagonstar-c5ae84a-attempt2`; `dagonstar-c5ae84a` is the preserved failed attempt), `exports/evidence/step24/` and `exports/proposals/` (script hashes are recorded in the manifests). They are not published and exist only on the workstation. The temporary directories listed in the `created-paths.txt` files are not inputs. Remove nothing without approval; selective cleanup belongs to Step 24.6.
-5. Step 24.4 is completed; start Step 24.5 (CI/CD) only when explicitly authorized, and keep the local evidence under `exports/evidence/step24/testing/`. Testing constraints that stay recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.
+5. Step 24.4 is completed; continue Step 24.5 (CI/CD) only as explicitly authorized (see its section above), and keep the local evidence under `exports/evidence/step24/testing/` and `cicd/`. Testing constraints that stay recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.

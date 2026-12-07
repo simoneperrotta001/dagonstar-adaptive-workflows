@@ -1,0 +1,111 @@
+name: Coordination CI
+
+# Synthetic tests of the coordination scripts and guard hook, and static
+# consistency of the environment specifications with the pinned fork commits.
+# No package installation, upstream test, external service or deployment.
+#
+# check-spec verifies the declared inputs only. It does not validate the original
+# installation or smoke evidence, which exists only on the workstation, nor the
+# recorded constraints and provenance manifests.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/coordination-ci.yml"
+      - ".claude/hooks/**"
+      - "environments/**"
+      - "scripts/**"
+      - "tests/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/coordination-ci.yml"
+      - ".claude/hooks/**"
+      - "environments/**"
+      - "scripts/**"
+      - "tests/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  unit:
+    name: Synthetic unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the coordination repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the checkout and record the tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          {
+            echo "coordination: $GITHUB_SHA"
+            /usr/bin/python3.12 -I -c 'import platform; print("python:", platform.python_implementation(), platform.python_version())'
+            git --version
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Test the coordination scripts
+        run: /usr/bin/python3.12 -B -m unittest discover -s tests -v
+      - name: Test the guard hook
+        run: /usr/bin/python3.12 -B -m unittest discover -s .claude/hooks -v
+
+  spec-consistency:
+    name: Specification consistency
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      DAGONSTAR_SHA: c5ae84a22c2791c61fd54c9d003076f3ef67dd6b
+      DAGONSTAR_DECLARED_SHA: f62ceea7757ae313ce8d7fc6130896c9e7e83326
+      DAGONWEB_SHA: efcf77b4ebe9dd63debb762349c0c0c57b9f1f29
+    steps:
+      - name: Check out the coordination repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the DAGonStar fork
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: simoneperrotta001/dagonstar
+          ref: ${{ env.DAGONSTAR_SHA }}
+          path: dagonstar
+          fetch-depth: 0 # the commit declared by DAGonWeb is an ancestor
+          persist-credentials: false
+      - name: Check out the DAGonWeb fork
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: simoneperrotta001/DAGonWeb
+          ref: ${{ env.DAGONWEB_SHA }}
+          path: DAGonWeb
+          persist-credentials: false
+      - name: Verify the checkouts and record the tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C dagonstar rev-parse HEAD)" = "$DAGONSTAR_SHA"
+          test "$(git -C DAGonWeb rev-parse HEAD)" = "$DAGONWEB_SHA"
+          git -C dagonstar cat-file -e "$DAGONSTAR_DECLARED_SHA^{commit}"
+          {
+            echo "coordination: $GITHUB_SHA"
+            echo "dagonstar: $DAGONSTAR_SHA (declared by DAGonWeb: $DAGONSTAR_DECLARED_SHA)"
+            echo "DAGonWeb: $DAGONWEB_SHA"
+            /usr/bin/python3.12 -I -c 'import platform; print("python:", platform.python_implementation(), platform.python_version())'
+            git --version
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check the declared environment inputs
+        run: |
+          for id in dagonstar-c5ae84a dagonweb-baseline-efcf77b dagonweb-integrated-c5ae84a; do
+            /usr/bin/python3.12 -I -B scripts/environment_record.py check-spec "environments/$id/record.json"
+          done
+      - name: Check the derived requirements of the integrated environment
+        run: /usr/bin/python3.12 -I -B scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json
