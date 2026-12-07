@@ -162,6 +162,16 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | Phase 6 results accepted; no further infrastructure testing campaign is required at this stage. Step 24.4 is closed with 193 successful executions of 156 distinct tests (Phases 4–6). This is not full upstream coverage, real Slurm validation or scientific baseline validation, which remains Step 25 | Independent ChatGPT review of the exported results, reported by the user, 7 December 2026 |
 | The test harness and detailed evidence stay local and ignored. Reusable CI test infrastructure is decided in Step 24.5; evidence inventory, private backup and selective cleanup belong to Step 24.6 | User instruction, 7 December 2026 |
 
+## Decisions taken in Step 24.5 (7 December 2026, approved)
+
+| Decision | Rationale or origin |
+|---|---|
+| CI is introduced in stages. Only `Coordination CI` is implemented. `Reference CI` stays a staged proposal (R0: reconstruction and provenance of A, B and C; R1: selected Phase 4 `strict` tests); neither stage is authorized | Design reviewed positively with corrections by ChatGPT; user authorization limited to the coordination layer |
+| `Coordination CI` runs the synthetic coordination and guard tests and the static specification checks: explicit `ubuntu-24.04`, system Python 3.12 with the version recorded and no patch requirement, `actions/checkout` pinned by full SHA, canonical forks at full baseline SHAs with verified HEADs, `contents: read`, no persisted credentials, package installation, cache or deployment | Review corrections to the design. A GitHub-hosted runner has no access to the original environments or local evidence |
+| Test counts are not workflow requirements. `check-spec` is not presented as validation of installation evidence or provenance manifests | Counts change with the tests; the evidence exists only on the workstation |
+| `feature/ci-coordination` integrated into `main` by fast-forward, without merge commit; the branch is kept | User authorization after the pull request run |
+| `Coordination CI` accepted as completed and validated. Step 24.5 remains in progress | Independent ChatGPT verification of the integration and of runs `47871212863` and `47871826022`, reported by the user |
+
 ## Proposals and open issues
 
 - Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.

@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 7 December 2026  
-**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: Phase 1 (design) reviewed; Phase 2 (`Coordination CI`) implemented and checked locally, uncommitted, never run on GitHub Actions.  
-**Next action:** Independent ChatGPT review of Phase 2. Commit, push, pull request, merge and any Actions run need separate approval.
+**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: `Coordination CI` completed on 7 December 2026, integrated into `main` at `6d1f3e90f7e3fdcee7e52a1fad6fbfe1ca695e3e` and validated by two GitHub Actions runs. `Reference CI` (R0, R1) not started and not authorized.  
+**Next action:** Further Step 24.5 activity requires explicit user authorization. Reference CI (R0, R1) remains proposed and not authorized.
 
 ## Completed steps
 
@@ -314,7 +314,7 @@ Deferred: whether to build reusable CI test infrastructure (Step 24.5); evidence
 
 ## Step 24.5 — CI/CD (7 December 2026, in progress)
 
-Starting checkpoint: coordination `88a9456af68a9761bbaa7e027adae931132fec78`, forks at the baseline SHAs, all three clean.
+Starting checkpoint: coordination `88a9456af68a9761bbaa7e027adae931132fec78`, forks at the baseline SHAs, all three clean. The entries below are chronological; the current state is given by the last entry and by the header.
 
 ### Phase 1 — Read-only inspection and design
 
@@ -359,11 +359,41 @@ Open: `docs/ROADMAP.md` still lists 24.5 as not started and `docs/DECISIONS.md` 
 
 Required approvals: commit and push of a `feature/*` branch; opening the pull request (first Actions run); merge (second run); documentation of ROADMAP and DECISIONS; R0 and R1.
 
+### Coordination CI — integration and validation (7 December 2026)
+
+Each operation was separately authorized by the user.
+
+| Event | Outcome |
+|---|---|
+| Review of Phase 2 | ChatGPT review positive without corrections (reported by the user): export checksum, its 10 items, the 82 test identifiers against the published code, the four specification checks, the 37 static assertions and the STATUS diff |
+| Branch and commit | `feature/ci-coordination` created; commit `6d1f3e90f7e3fdcee7e52a1fad6fbfe1ca695e3e` "Add lightweight coordination CI workflow" on `88a9456`, with the workflow and this file only, sole author and committer with the noreply identity; branch pushed |
+| Pull request #1 | Run `47871212863`: both jobs passed. ChatGPT verified the pull request and the logs (reported by the user) |
+| Integration | `main` fast-forwarded to `6d1f3e9`, without merge commit or rewrite, and pushed to `origin/main` |
+| Push on `main` | Run `47871826022` |
+| Independent verification | ChatGPT verified the fast-forward, the merged state of pull request #1 and the logs of both runs (reported by the user) |
+
+Results of both runs: 82 of 82 synthetic tests and 4 of 4 specification checks passed, with no warning or error in the logs; Ubuntu 24.04, CPython 3.12.3, Git 2.56.1. The run results were observed in the independent review, not by the implementing session.
+
+`Coordination CI` is completed and validated. Step 24.5 as a whole remains in progress.
+
+Limitations:
+
+- It covers the synthetic coordination and guard tests and the consistency of declared specification inputs. It runs no upstream test, installs no environment and does not validate installation or smoke evidence, resolved constraints or provenance manifests.
+- Manual dispatch has not been exercised.
+- Python and Git follow the runner image: Git 2.56.1 differs from the workstation's 2.43.0, and the Python patch release is not pinned.
+- Changes outside the path filters, documentation included, do not trigger it. The fork SHAs in the workflow are maintained by hand.
+
+Modified versioned files: this file, `docs/ROADMAP.md` and `docs/DECISIONS.md` (uncommitted). `feature/ci-coordination` is kept, locally and on `origin`. Forks, environments, manifests and earlier evidence unchanged. No test execution or workflow change in this documentation activity. Review export `exports/step24-5-coordination-ci-docs-review.md` (local, ignored).
+
+Open: the design of R0 and R1; whether Actions is enabled on the forks, to be checked before any push to them because of the DAGonWeb image publication.
+
+Required approvals: commit and push of this documentation; R0 and R1; deletion of the feature branch, if wanted.
+
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
 |---|---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history. Step 24.4 closure: commit "Record Step 24.4 Phases 5-6 and close testing" on top of `d053510` |
+| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history. Step 24.4 closure: commit "Record Step 24.4 Phases 5-6 and close testing" on top of `d053510`. Step 24.5: `6d1f3e9` "Add lightweight coordination CI workflow" on top of `88a9456`; `feature/ci-coordination` kept at the same commit |
 | `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | HEAD `c5ae84a`, clean |
 | `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | HEAD `efcf77b`, clean |
 
