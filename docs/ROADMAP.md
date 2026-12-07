@@ -27,7 +27,7 @@ Every step requires the user's explicit authorization. Detailed acceptance crite
 | 24.2 | Design of environments, testing and CI | Completed, reviewed with corrections |
 | 24.3 | Reference environments A, B and C, constraints and provenance manifests, import-level smoke validation | Completed on 5 December 2026, approved. Full functional baseline validation not included |
 | 24.4 | Testing | Completed on 7 December 2026: Phases 1–6 reviewed through exported evidence; 193 successful executions of 156 distinct tests, selected tests only, mock scheduler. Full functional and scientific baseline validation not included (Step 25) |
-| 24.5 | CI/CD, including the decision on reusable CI test infrastructure | In progress: design reviewed and `Coordination CI` completed and validated on 7 December 2026. `Reference CI` R0 (reconstruction and provenance of A, B and C) implemented locally on 7 December 2026, awaiting review, never run; R1 (selected upstream tests) proposed, not authorized |
+| 24.5 | CI/CD, including the decision on reusable CI test infrastructure | In progress: design reviewed and `Coordination CI` completed and validated on 7 December 2026. `Reference CI` R0 (reconstruction and provenance of A, B and C) completed and technically validated on 7 December 2026, not a functional validation; R1 (selected upstream tests) proposed, not authorized |
 | 24.6 | Final consolidation, including the selective preservation and cleanup of local exports: inventory with checksums, preservation of the inputs needed to verify the environments and of the evidence behind decisions, private backup, then removal only of the approved items | Not started |
 
 ## Subsequent scientific phases

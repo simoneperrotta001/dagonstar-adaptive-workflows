@@ -51,9 +51,11 @@ DAGonWeb is not installed into B or C: its `pyproject.toml` has no build system,
 
 ## Reference CI (R0)
 
-Implemented, not yet run on GitHub Actions and therefore not validated. [reference-ci.yml](../.github/workflows/reference-ci.yml) and `scripts/reference_check.py` rebuild A, B and C on a GitHub-hosted `ubuntu-24.04` runner from the specifications and `constraints.txt`, then compare with `manifest.json`: platform, installation, dependency consistency, provenance and the import-level smoke. No upstream test runs. All commands except `inputs` refuse to run elsewhere.
+Completed and technically validated on 7 December 2026 at `39e27c81a96c857f5a80df0837ba6d2f1670a53c`: runs `47905353068` (pull request) and `47906469579` (manual dispatch on `main`) passed for A, B and C at the first attempt. [reference-ci.yml](../.github/workflows/reference-ci.yml) and `scripts/reference_check.py` rebuild A, B and C on a GitHub-hosted `ubuntu-24.04` runner from the specifications and `constraints.txt`, then compare with `manifest.json`: platform, installation, dependency consistency, provenance and the import-level smoke. No upstream test runs. All commands except `inputs` refuse to run elsewhere.
 
-Trigger limits: manual dispatch, which GitHub offers once the workflow is on the default branch, and pull requests that change the workflow or the script. Changes to specifications, constraints, records, manifests, `environment_record.py`, `environment_spec.py` or the fork SHAs do not start it. Nothing runs on a schedule, so decay stays unnoticed until the next run.
+The validation covers reconstruction and provenance at those two runs, within the limits below. It does not establish that later runs will pass.
+
+Trigger limits: manual dispatch and pull requests that change the workflow or the script. Changes to specifications, constraints, records, manifests, `environment_record.py`, `environment_spec.py` or the fork SHAs do not start it. Nothing runs on a schedule, so decay stays unnoticed until the next run.
 
 Reconstruction limits:
 
@@ -75,6 +77,6 @@ Each kind of artifact is kept separate:
 | Normalized provenance manifest (interpreter, platform, repository SHAs, DAGonStar commit evidence, consistency results, relative paths only) | `environments/<id>/manifest.json` | Yes | A: [manifest.json](dagonstar-c5ae84a/manifest.json); B: [manifest.json](dagonweb-baseline-efcf77b/manifest.json); C: [manifest.json](dagonweb-integrated-c5ae84a/manifest.json) |
 | Raw local evidence (pip reports and logs, `pip freeze`, `direct_url.json`, `pyvenv.cfg`) | `exports/evidence/step24/<id>/` (A: `-attempt2` suffix), ignored | No | Present for A, B and C |
 
-The constraints and manifests of A, B and C were each derived from the evidence of one installation and its smoke run. No reinstallation from them has been verified, and no binary reproducibility is claimed.
+The constraints and manifests of A, B and C were each derived from the evidence of one installation and its smoke run. Their statements that no reinstallation had been verified describe their recording date; reconstruction from the constraints was later verified by Reference CI (above). No binary reproducibility is claimed.
 
 Raw evidence can contain absolute local paths and is never published. Selected evidence is shared only through `scripts/review_export.py`, which scans it and refuses virtual-environment directories such as `venvs/`.

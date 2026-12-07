@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 7 December 2026  
-**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: `Coordination CI` completed on 7 December 2026, integrated into `main` at `6d1f3e90f7e3fdcee7e52a1fad6fbfe1ca695e3e` and validated by two GitHub Actions runs. `Reference CI` R0 implemented locally, with the review correction of the archive download, checked synthetically and statically and awaiting review of the correction; never run on GitHub Actions, not validated.  
-**Next action:** Review of the R0 download correction, then explicit user authorization for commit, push and pull request. R1 is not authorized.
+**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: `Coordination CI` completed on 7 December 2026, integrated into `main` at `6d1f3e90f7e3fdcee7e52a1fad6fbfe1ca695e3e` and validated by two GitHub Actions runs. `Reference CI` R0 completed and technically validated on 7 December 2026: integrated into `main` at `39e27c81a96c857f5a80df0837ba6d2f1670a53c`, two runs with all three environments passing; not binary reproducibility or functional validation.  
+**Next action:** Further Step 24.5 activity requires explicit user authorization. R1 remains proposed and not authorized.
 
 ## Completed steps
 
@@ -437,11 +437,45 @@ The independent review was positive subject to one correction (reported by the u
 
 No network request, installation, upstream import, guarded command, GitHub Actions run, commit, push or pull request. `curl` on the runner and the real download are not verified. Modified versioned files: `scripts/reference_check.py`, `tests/test_reference_check.py`, this file. Incremental export `exports/step24-5-r0-fix1-review.md` (local, ignored).
 
+### Reference CI, R0 — integration and validation (7 December 2026)
+
+Each operation was separately authorized by the user.
+
+| Event | Outcome |
+|---|---|
+| Final review of R0 | Positive (reported by the user): 5 checksums of the incremental export, the diff applied, the 26 new synthetic tests and the static checks reproduced |
+| Branch and commit | `feature/ci-reference` from `e8fb8f1`; commit `39e27c81a96c857f5a80df0837ba6d2f1670a53c` "Add reference environment reconstruction CI" with seven files, sole author and committer with the noreply identity; branch pushed |
+| Pull request #2 | `Coordination CI` run `47905352648`, `Reference CI` run `47905353068` |
+| Integration | `main` fast-forwarded to `39e27c8`, without merge commit or rewrite, and pushed to `origin/main` |
+| After integration | `Coordination CI` run `47905793577`; `Reference CI` run `47906469579`, manual dispatch on `main` |
+
+Independently verified by ChatGPT (reported by the user); the runs were not observed by the implementing session:
+
+- `Coordination CI`: 108 of 108 synthetic tests and 4 of 4 specification checks in each run.
+- `Reference CI`: 3 of 3 jobs passed at the first attempt in both runs. A, B and C match their manifests; provenance, `pip check` and the compatibility smoke passed. No upstream test was run.
+
+This resolves, for these runs, the earlier open points on `venv` creation on the runner, reconstruction from the recorded constraints, the real archive download and manual dispatch of `Reference CI`.
+
+Limits of the validation:
+
+- Technical validation of reconstruction and provenance only: no upstream test, task or workflow execution, functional or scientific baseline validation (Step 25).
+- Not binary reproducibility. Hashes of the locally built DAGonStar and Fabric3 wheels are not compared; artifact hashes are compared after installation.
+- Reconstruction resolves with the recorded constraints, unlike the original installations, and says nothing about the state of the workstation environments.
+- The build-backend pins stay provisional; the `wheel` pin has not been observed in use.
+- Two runs on one date do not establish later success: releases, upstream availability and the runner image can change. Nothing runs on a schedule, and the pull request trigger covers only the workflow and its script.
+- The runner is not a sandbox, and the smoke covers imports, signatures, versions and `--help` only.
+
+The constraints, records and manifests are unchanged and keep their statements as of 5 December 2026, including that no reinstallation had been verified. Forks and environments unchanged. Both feature branches are kept. Manual dispatch of `Coordination CI` has still not been exercised.
+
+Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `environments/README.md` (uncommitted). No code or workflow change, test execution, commit, push or new run in this activity. Review export `exports/step24-5-r0-closure-docs-review.md` (local, ignored).
+
+Required approvals: commit and push of this documentation; R1; deletion of the feature branches, if wanted.
+
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
 |---|---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history. Step 24.4 closure: commit "Record Step 24.4 Phases 5-6 and close testing" on top of `d053510`. Step 24.5: `6d1f3e9` "Add lightweight coordination CI workflow" on top of `88a9456`; `feature/ci-coordination` kept at the same commit |
+| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history. Step 24.4 closure: commit "Record Step 24.4 Phases 5-6 and close testing" on top of `d053510`. Step 24.5: `6d1f3e9` "Add lightweight coordination CI workflow" on top of `88a9456`; `feature/ci-coordination` kept at the same commit. Reference CI R0: `39e27c8` "Add reference environment reconstruction CI" on top of `e8fb8f1`; `feature/ci-reference` kept at the same commit |
 | `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | HEAD `c5ae84a`, clean |
 | `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | HEAD `efcf77b`, clean |
 
