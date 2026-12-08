@@ -1,8 +1,8 @@
 # Project status
 
-**Last update:** 7 December 2026  
+**Last update:** 8 December 2026  
 **Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: `Coordination CI` completed on 7 December 2026, integrated into `main` at `6d1f3e90f7e3fdcee7e52a1fad6fbfe1ca695e3e` and validated by two GitHub Actions runs. `Reference CI` R0 completed and technically validated on 7 December 2026: integrated into `main` at `39e27c81a96c857f5a80df0837ba6d2f1670a53c`, two runs with all three environments passing; not binary reproducibility or functional validation.  
-**Next action:** Further Step 24.5 activity requires explicit user authorization. R1 remains proposed and not authorized.
+**Next action:** Final independent review of the corrected R1 implementation. Commit, push and any run are not authorized.
 
 ## Completed steps
 
@@ -470,6 +470,56 @@ The constraints, records and manifests are unchanged and keep their statements a
 Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `environments/README.md` (uncommitted). No code or workflow change, test execution, commit, push or new run in this activity. Review export `exports/step24-5-r0-closure-docs-review.md` (local, ignored).
 
 Required approvals: commit and push of this documentation; R1; deletion of the feature branches, if wanted.
+
+### Reference CI, R1 — inspection and design (8 December 2026)
+
+Authorized: inspection, design and a review export. Checkpoint `1dca3c9a58dce54ed0f28fe017ac656ed73bb94d`, forks at the baseline SHAs. `Coordination CI` run `47907323285` passed (reported by the user).
+
+Verified, read-only: the four reviewed Phase 4 harness files match their checksums; the three `strict` groups give 64 executions of 46 distinct tests, all present at the pinned commits.
+
+Proposed, not approved: one more step in the `Reference CI` jobs running that selection on the R0 environments, with a reduced version of the Phase 4 guard and, newly, network and process isolation on the hosted runner. The isolation needs `sudo` there and therefore an explicit decision.
+
+No implementation, installation, test execution, commit, push or Actions run. Forks and environments unchanged. Modified versioned files: this file (uncommitted). Plan `exports/evidence/step24/cicd/r1/plan.md` and review export `exports/step24-5-r1-design-review.md` (local, ignored).
+
+Required approvals: the four decisions of the plan and the R1 implementation; then commit, push and pull request (first run).
+
+### Reference CI, R1 — local implementation (8 December 2026)
+
+The design review was positive (reported by the user: 7 export items and the 46 tests at the pinned commits verified) and the four decisions approved, with additions ([docs/DECISIONS.md](docs/DECISIONS.md)). Authorized: local implementation, synthetic and static checks, documentation and one export.
+
+- New: `scripts/reference_test.py`, `scripts/reference_guard.py`, `environments/reference-tests.json`, `tests/test_reference_test.py`. Updated: `.github/workflows/reference-ci.yml` (one step, three trigger paths, comments), `environments/README.md`, this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`. All uncommitted.
+- Differences from the plan: the guard is named `reference_guard.py` (a `test_guard.py` exists among the hook tests); the group is fixed at 65534 instead of the runner's, whose primary group may give access to services (not verified); the guard no longer allows a connection to the synthetic Docker socket; any guard event other than the loopback ephemeral bind rejects the run.
+
+| Check (workstation, CPython 3.12.3) | Result |
+|---|---|
+| `/usr/bin/python3.12 -B -m unittest discover -s tests -v` | 108 tests passed (18 new), exit 0 |
+| `/usr/bin/python3.12 -B -m unittest discover -s .claude/hooks -v` | 18 tests passed, exit 0 |
+| `exports/evidence/step24/cicd/r1/static_check.py` | Workflow, preservation, fidelity to Phase 4; 0 failures |
+| `environment_record.py verify` for A, B, C; derivation check | All exit 0 |
+
+Not verified: `sudo`, `unshare`, `ip` and `setpriv` behaviour on the runner; the isolation checks against a real namespace (an extra interface created by the runner kernel would stop the run); real pytest hooks, replaced here by a stand-in; the guard with the runner's directory layout; the Actions schema (`actionlint` not installed). The R0 static check was not rerun: its trigger, step and no-`sudo` assertions describe R0 only, and the R1 check covers the preservation of the R0 steps.
+
+No `sudo`, namespace, installation, upstream execution, commit, push, pull request or Actions run. `reference_check.py`, `Coordination CI`, environments, forks and manifests unchanged. Review export `exports/step24-5-r1-implementation-review.md` (local, ignored).
+
+Required approvals: commit, push and pull request, which is the first run and the first execution of `sudo`.
+
+### Reference CI, R1 — review correction (8 December 2026)
+
+The independent review was positive subject to one correction (reported by the user: 12 export items verified, the 18 new synthetic tests reproduced, selection and preservation of the R0 steps checked). The position of `sudo` in `reference_test.py` is approved. Authorized: the correction, synthetic tests, the checks, this record and an incremental export.
+
+- The guard now denies and records every bind other than a loopback ephemeral one; the unrecorded permission for Unix sockets inside the run directory is removed.
+- `judge()` requires the guard log to be exactly one event, the Phase 4 bind (`allowed-loopback-ephemeral`, `socket.bind`, `('::1', 0)`): a missing, empty, malformed or different log rejects the run.
+
+| Check (workstation, CPython 3.12.3) | Result |
+|---|---|
+| `/usr/bin/python3.12 -B -m unittest discover -s tests -v` | 109 tests passed (1 new, others extended), exit 0 |
+| `/usr/bin/python3.12 -B -m unittest discover -s .claude/hooks -v` | 18 tests passed, exit 0 |
+| `r1/static_check.py` | 0 failures |
+| `environment_record.py verify` for A, B, C; derivation check | All exit 0 |
+
+Modified versioned files: `scripts/reference_guard.py`, `scripts/reference_test.py`, `tests/test_reference_test.py`, this file (all uncommitted). No `sudo`, installation, upstream execution, commit, push or Actions run. Incremental export `exports/step24-5-r1-fix1-review.md` (local, ignored).
+
+Required approvals: commit, push and pull request (first run and first execution of `sudo`).
 
 ## Repositories
 

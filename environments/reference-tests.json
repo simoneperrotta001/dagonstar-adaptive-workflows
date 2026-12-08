@@ -1,0 +1,92 @@
+{
+  "dagonstar-c5ae84a": {
+    "repository": "dagonstar",
+    "exclude": [
+      "dagon"
+    ],
+    "runner": "unittest",
+    "timeout_seconds": 120,
+    "ids": [
+      "tests.test_workflow_core.WorkflowCoreTests.test_workflow_uses_safe_defaults_for_optional_sections",
+      "tests.test_workflow_core.WorkflowCoreTests.test_dataflow_references_create_dependencies",
+      "tests.test_workflow_core.WorkflowCoreTests.test_make_dependencies_rebuilds_graph_from_current_commands",
+      "tests.test_workflow_core.WorkflowCoreTests.test_transversal_references_resolve_across_loaded_workflows",
+      "tests.test_workflow_core.WorkflowCoreTests.test_unknown_reference_requires_api_service",
+      "tests.test_workflow_core.WorkflowCoreTests.test_explicit_cycle_is_rejected",
+      "tests.test_workflow_core.WorkflowCoreTests.test_workflow_json_serializes_tasks_and_host",
+      "tests.test_workflow_core.WorkflowCoreTests.test_load_json_recreates_task_instances",
+      "tests.test_workflow_core.WorkflowCoreTests.test_save_as_cwl_exports_commands_dependencies_and_terminal_output",
+      "tests.test_workflow_core.WorkflowCoreTests.test_save_as_cwl_preserves_explicit_dependencies",
+      "tests.test_explicit_dependencies.ExplicitDependencyTests.test_rebuilding_keeps_explicit_and_discovered_edges_without_duplicates",
+      "tests.test_explicit_dependencies.ExplicitDependencyTests.test_discovered_edges_are_not_recorded_as_explicit",
+      "tests.test_explicit_dependencies.ExplicitDependencyTests.test_removed_explicit_edge_stays_removed",
+      "tests.test_explicit_dependencies.ExplicitDependencyTests.test_explicit_cycle_is_still_rejected",
+      "tests.test_explicit_dependencies.ExplicitDependencyJsonTests.test_json_round_trip_keeps_explicit_edges",
+      "tests.test_explicit_dependencies.ExplicitDependencyJsonTests.test_discovered_edges_are_serialized_but_not_as_explicit",
+      "tests.test_explicit_dependencies.ExplicitDependencyJsonTests.test_legacy_json_restores_same_workflow_prevs_only",
+      "tests.test_explicit_dependencies.ExplicitDependencyJsonTests.test_unknown_explicit_dependency_is_rejected",
+      "tests.test_explicit_dependencies.ExplicitDependencyJsonTests.test_self_dependency_is_rejected",
+      "tests.test_explicit_dependencies.ExplicitDependencyJsonTests.test_explicit_cycle_in_json_is_rejected",
+      "tests.test_explicit_dependencies.ExplicitDependencyJsonTests.test_mixed_task_types_keep_explicit_edges_through_json",
+      "tests.test_reference_boundary.ReferenceBoundaryTests.test_shell_character_does_not_end_a_reference",
+      "tests.test_reference_boundary.ReferenceBoundaryTests.test_a_space_ends_a_reference_in_both_paths",
+      "tests.test_reference_boundary.ReferenceBoundaryTests.test_reference_at_end_of_command",
+      "tests.test_config.ConfigTests.test_read_config_returns_nested_dictionary",
+      "tests.test_config.ConfigTests.test_read_config_returns_section_or_none",
+      "tests.test_staging.StagingTests.test_generate_command_quotes_paths_and_configuration_values",
+      "tests.test_staging.StagingTests.test_generate_command_supports_all_staging_modes"
+    ]
+  },
+  "dagonweb-baseline-efcf77b": {
+    "repository": "DAGonWeb",
+    "exclude": [],
+    "runner": "pytest",
+    "timeout_seconds": 180,
+    "ids": [
+      "tests/test_app.py::test_workflow_link_uri_contract",
+      "tests/test_app.py::test_every_task_type_has_a_palette_label",
+      "tests/test_app.py::test_graph_validation_rejects_cycles_and_unknown_tasks",
+      "tests/test_app.py::test_graph_validation_creates_links_from_workflow_references",
+      "tests/test_app.py::test_graph_validation_treats_named_current_workflow_as_local_reference",
+      "tests/test_app.py::test_graph_validation_ignores_workflow_examples_in_native_source",
+      "tests/test_app.py::test_graph_validation_creates_links_from_dagonstar_command_references",
+      "tests/test_app.py::test_dagonstar_diamond_document_ignores_explicit_edges_and_uses_references",
+      "tests/test_app.py::test_safe_child_rejects_paths_outside_scratch",
+      "tests/test_app.py::test_web_task_serializes_native_dagonstar_specification",
+      "tests/test_app.py::test_llm_task_serializes_dagonstar_bindings",
+      "tests/test_dagonstar_alignment.py::test_registry_covers_every_dagonstar_task_type",
+      "tests/test_dagonstar_alignment.py::test_command_references_are_space_terminated_for_dagonstar",
+      "tests/test_dagonstar_alignment.py::test_dagonstar_json_loader_accepts_dagonweb_documents",
+      "tests/test_dagonstar_alignment.py::test_plain_dagonstar_documents_import_type_specific_fields",
+      "tests/test_dagonstar_alignment.py::test_explicit_dependencies_round_trip_and_reach_dagonstar",
+      "tests/test_dagonstar_alignment.py::test_meta_inline_source_needs_a_plain_file_name",
+      "tests/test_platform.py::test_python_import_rejects_non_literal_arguments_and_never_executes"
+    ]
+  },
+  "dagonweb-integrated-c5ae84a": {
+    "repository": "DAGonWeb",
+    "exclude": [],
+    "runner": "pytest",
+    "timeout_seconds": 180,
+    "ids": [
+      "tests/test_app.py::test_workflow_link_uri_contract",
+      "tests/test_app.py::test_every_task_type_has_a_palette_label",
+      "tests/test_app.py::test_graph_validation_rejects_cycles_and_unknown_tasks",
+      "tests/test_app.py::test_graph_validation_creates_links_from_workflow_references",
+      "tests/test_app.py::test_graph_validation_treats_named_current_workflow_as_local_reference",
+      "tests/test_app.py::test_graph_validation_ignores_workflow_examples_in_native_source",
+      "tests/test_app.py::test_graph_validation_creates_links_from_dagonstar_command_references",
+      "tests/test_app.py::test_dagonstar_diamond_document_ignores_explicit_edges_and_uses_references",
+      "tests/test_app.py::test_safe_child_rejects_paths_outside_scratch",
+      "tests/test_app.py::test_web_task_serializes_native_dagonstar_specification",
+      "tests/test_app.py::test_llm_task_serializes_dagonstar_bindings",
+      "tests/test_dagonstar_alignment.py::test_registry_covers_every_dagonstar_task_type",
+      "tests/test_dagonstar_alignment.py::test_command_references_are_space_terminated_for_dagonstar",
+      "tests/test_dagonstar_alignment.py::test_dagonstar_json_loader_accepts_dagonweb_documents",
+      "tests/test_dagonstar_alignment.py::test_plain_dagonstar_documents_import_type_specific_fields",
+      "tests/test_dagonstar_alignment.py::test_explicit_dependencies_round_trip_and_reach_dagonstar",
+      "tests/test_dagonstar_alignment.py::test_meta_inline_source_needs_a_plain_file_name",
+      "tests/test_platform.py::test_python_import_rejects_non_literal_arguments_and_never_executes"
+    ]
+  }
+}

@@ -51,11 +51,11 @@ DAGonWeb is not installed into B or C: its `pyproject.toml` has no build system,
 
 ## Reference CI (R0)
 
-Completed and technically validated on 7 December 2026 at `39e27c81a96c857f5a80df0837ba6d2f1670a53c`: runs `47905353068` (pull request) and `47906469579` (manual dispatch on `main`) passed for A, B and C at the first attempt. [reference-ci.yml](../.github/workflows/reference-ci.yml) and `scripts/reference_check.py` rebuild A, B and C on a GitHub-hosted `ubuntu-24.04` runner from the specifications and `constraints.txt`, then compare with `manifest.json`: platform, installation, dependency consistency, provenance and the import-level smoke. No upstream test runs. All commands except `inputs` refuse to run elsewhere.
+Completed and technically validated on 7 December 2026 at `39e27c81a96c857f5a80df0837ba6d2f1670a53c`: runs `47905353068` (pull request) and `47906469579` (manual dispatch on `main`) passed for A, B and C at the first attempt. [reference-ci.yml](../.github/workflows/reference-ci.yml) and `scripts/reference_check.py` rebuild A, B and C on a GitHub-hosted `ubuntu-24.04` runner from the specifications and `constraints.txt`, then compare with `manifest.json`: platform, installation, dependency consistency, provenance and the import-level smoke. R0 itself runs no upstream test. All commands except `inputs` refuse to run elsewhere.
 
 The validation covers reconstruction and provenance at those two runs, within the limits below. It does not establish that later runs will pass.
 
-Trigger limits: manual dispatch and pull requests that change the workflow or the script. Changes to specifications, constraints, records, manifests, `environment_record.py`, `environment_spec.py` or the fork SHAs do not start it. Nothing runs on a schedule, so decay stays unnoticed until the next run.
+Trigger limits: manual dispatch and pull requests that change the workflow, its scripts or the R1 test selection. Changes to specifications, constraints, records, manifests, `environment_record.py`, `environment_spec.py` or the fork SHAs do not start it. Nothing runs on a schedule, so decay stays unnoticed until the next run.
 
 Reconstruction limits:
 
@@ -65,6 +65,18 @@ Reconstruction limits:
 - The build-backend pins stay provisional, and the `wheel` pin is not observed.
 - The runner is not a sandbox: builds and imports have network access and `sudo` exists on the image.
 - A pass is not binary reproducibility, functional validation or a statement about the original environments. A failure is reported; recorded artifacts are never regenerated to obtain a pass.
+
+## Reference CI (R1)
+
+Implemented locally on 8 December 2026; **never run**. After the R0 steps, each job runs the tests listed in [reference-tests.json](reference-tests.json) with `scripts/reference_test.py` and `scripts/reference_guard.py`: A 28, B 18 and C 18 (46 distinct), the Phase 4 `strict` selection. A pass requires the executed identifiers to equal the list and every test to pass, with no skip, expected failure, unexpected success, xfail, xpass or deselection.
+
+The tests run as the runner user with group 65534, no supplementary group, no capability and `no_new_privs`, in new network (loopback only), PID and mount namespaces. The step uses `sudo` on the ephemeral GitHub-hosted runner only, to run system programs that create the namespaces and drop privileges; no Python of this repository runs as root. The child verifies this state by inspection before any test. There is no fallback without isolation.
+
+Limits:
+
+- Neither the namespaces nor the Python audit guard is a complete filesystem sandbox. The guard sees audited Python operations only, not native code; the filesystem is not isolated, and filesystem sockets accessible to the user remain reachable by native code.
+- Definition-level tests only: no task or workflow execution, scheduler, container, LLM, agentic or browser coverage; not functional or scientific baseline validation.
+- It runs on the R0 reconstruction, not on the workstation environments.
 
 ## Artifacts
 

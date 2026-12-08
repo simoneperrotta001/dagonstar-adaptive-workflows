@@ -177,6 +177,17 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | `feature/ci-reference` integrated into `main` by fast-forward at `39e27c8`, without merge commit; the branch is kept | User authorization after the pull request runs |
 | `Reference CI` R0 accepted as completed and technically validated: reconstruction from the recorded constraints, correspondence with the manifests, provenance, consistency and compatibility smoke. Not binary reproducibility, functional validation or scientific baseline validation. Recorded artifacts stay unchanged. R1 is not authorized | Independent ChatGPT verification of runs `47905353068` and `47906469579`, reported by the user, 7 December 2026 |
 
+## Decisions taken in Step 24.5, R1 (8 December 2026, approved)
+
+| Decision | Rationale or origin |
+|---|---|
+| R1 runs the three Phase 4 `strict` groups (46 distinct tests, 64 executions) as one more step of the `Reference CI` jobs, on the environments rebuilt by R0 | Positive independent ChatGPT review and user approval of the four design decisions |
+| Only a reduced guard, a runner, the test selection and synthetic tests are published; the rest of the Phase 4 harness stays local | Same |
+| `sudo` is authorized in the workflow only to create namespaces on the ephemeral GitHub-hosted runner, with system programs at absolute paths and controlled arguments; no repository Python runs as root; never on the workstation or any other project machine. Actually executing it needs the separate authorization of the first run | User instruction |
+| All capability sets are dropped; identity, groups, capabilities, `no_new_privs` and namespace separation are verified by inspection before tests; no fallback without isolation | User instruction |
+| Executed identifiers must equal the selection; expected failures, unexpected successes, xfail, xpass and deselection are rejected | User instruction |
+| The Python guard is documented as not being a complete filesystem sandbox | User instruction |
+
 ## Proposals and open issues
 
 - Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.

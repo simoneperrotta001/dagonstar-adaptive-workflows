@@ -3,14 +3,18 @@ name: Reference CI
 # R0: rebuild the reference environments A, B and C on a GitHub-hosted runner
 # from their recorded specifications and constraints, and compare them with the
 # provenance manifests. Installation, consistency, provenance and an import-level
-# smoke. No upstream test, secret, cache, artifact or deployment.
+# smoke. No secret, cache, artifact or deployment.
+#
+# R1: then run the upstream tests listed in environments/reference-tests.json, and
+# only those, without network. The step uses sudo on the ephemeral hosted runner
+# solely to create the namespaces and drop privileges (scripts/reference_test.py).
 #
 # A pass is not binary reproducibility, functional validation or a statement about
 # the original environments. Locally built wheel hashes are not compared.
 #
-# The pull request trigger covers only this workflow and its script. Changes to
-# specifications, constraints, manifests or environment_record.py do not start
-# it: run it manually.
+# The pull request trigger covers only this workflow, its scripts and the test
+# selection. Changes to specifications, constraints, manifests or
+# environment_record.py do not start it: run it manually.
 
 on:
   workflow_dispatch:
@@ -19,6 +23,9 @@ on:
     paths:
       - ".github/workflows/reference-ci.yml"
       - "scripts/reference_check.py"
+      - "scripts/reference_test.py"
+      - "scripts/reference_guard.py"
+      - "environments/reference-tests.json"
 
 permissions:
   contents: read
@@ -93,3 +100,6 @@ jobs:
       - name: Run the compatibility smoke
         timeout-minutes: 5
         run: /usr/bin/python3.12 -I -B scripts/reference_check.py smoke "$ENVIRONMENT_ID"
+      - name: Run the selected tests without network
+        timeout-minutes: 8
+        run: /usr/bin/python3.12 -I -B scripts/reference_test.py "$ENVIRONMENT_ID"
