@@ -68,7 +68,7 @@ Reconstruction limits:
 
 ## Reference CI (R1)
 
-Implemented locally on 8 December 2026; **never run**. After the R0 steps, each job runs the tests listed in [reference-tests.json](reference-tests.json) with `scripts/reference_test.py` and `scripts/reference_guard.py`: A 28, B 18 and C 18 (46 distinct), the Phase 4 `strict` selection. A pass requires the executed identifiers to equal the list and every test to pass, with no skip, expected failure, unexpected success, xfail, xpass or deselection.
+Completed and technically validated on 8 December 2026 at `ba4fcc2b35d6abbc77ba11092197068738a0bf5f`: runs `48038876972` (pull request) and `48042519628` (manual dispatch on `main`) passed at the first attempt, each with 64 of 64 executions and isolation verified in A, B and C. After the R0 steps, each job runs the tests listed in [reference-tests.json](reference-tests.json) with `scripts/reference_test.py` and `scripts/reference_guard.py`: A 28, B 18 and C 18 (46 distinct), the Phase 4 `strict` selection. A pass requires the executed identifiers to equal the list and every test to pass, with no skip, expected failure, unexpected success, xfail, xpass or deselection.
 
 The tests run as the runner user with group 65534, no supplementary group, no capability and `no_new_privs`, in new network (loopback only), PID and mount namespaces. The step uses `sudo` on the ephemeral GitHub-hosted runner only, to run system programs that create the namespaces and drop privileges; no Python of this repository runs as root. The child verifies this state by inspection before any test. There is no fallback without isolation.
 
@@ -77,6 +77,7 @@ Limits:
 - Neither the namespaces nor the Python audit guard is a complete filesystem sandbox. The guard sees audited Python operations only, not native code; the filesystem is not isolated, and filesystem sockets accessible to the user remain reachable by native code.
 - Definition-level tests only: no task or workflow execution, scheduler, container, LLM, agentic or browser coverage; not functional or scientific baseline validation.
 - It runs on the R0 reconstruction, not on the workstation environments.
+- The validation refers to those two runs; it does not establish that later runs will pass.
 
 ## Artifacts
 

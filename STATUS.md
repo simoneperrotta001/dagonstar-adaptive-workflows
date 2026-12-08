@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 8 December 2026  
-**Current state:** Steps 14–23 and 24.1–24.4 completed. Step 24 (isolated environments, testing and CI/CD) in progress. Step 24.4 (Testing) completed on 7 December 2026: Phases 1–6 independently reviewed through exported evidence; 193 successful upstream test executions of 156 distinct tests. The closure documentation was reviewed positively and its publication authorized. Full scientific baseline validation remains pending under Step 25. Step 24.5 (CI/CD) in progress: `Coordination CI` completed on 7 December 2026, integrated into `main` at `6d1f3e90f7e3fdcee7e52a1fad6fbfe1ca695e3e` and validated by two GitHub Actions runs. `Reference CI` R0 completed and technically validated on 7 December 2026: integrated into `main` at `39e27c81a96c857f5a80df0837ba6d2f1670a53c`, two runs with all three environments passing; not binary reproducibility or functional validation.  
-**Next action:** Final independent review of the corrected R1 implementation. Commit, push and any run are not authorized.
+**Current state:** Steps 14–23 and 24.1–24.5 completed. Step 24 (isolated environments, testing and CI/CD) in progress, with 24.6 remaining. Step 24.4 (Testing) completed on 7 December 2026: 193 successful upstream test executions of 156 distinct tests. Step 24.5 (CI/CD) completed on 8 December 2026: `Coordination CI` and `Reference CI` (R0 reconstruction and provenance, R1 selected upstream tests in isolation) integrated into `main` at `ba4fcc2b35d6abbc77ba11092197068738a0bf5f` and technically validated. Full functional and scientific baseline validation remains pending under Step 25.  
+**Next action:** Step 24.6 (final consolidation), not yet authorized.
 
 ## Completed steps
 
@@ -312,7 +312,7 @@ This is infrastructure testing, not a scientific baseline: full baseline validat
 
 Deferred: whether to build reusable CI test infrastructure (Step 24.5); evidence inventory, private backup and selective cleanup (Step 24.6). Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`. No fork or environment change, installation or removal. The independent ChatGPT review of this closure was positive (export SHA-256 `5cd329a5dc6449133dc97e0927d06286f057a52633159546e594dfab8de16352`, reported by the user), and the user authorized one commit and a normal push to `origin/main` of the coordination repository. The start of Step 24.5 needs explicit authorization.
 
-## Step 24.5 — CI/CD (7 December 2026, in progress)
+## Step 24.5 — CI/CD (7–8 December 2026, completed)
 
 Starting checkpoint: coordination `88a9456af68a9761bbaa7e027adae931132fec78`, forks at the baseline SHAs, all three clean. The entries below are chronological; the current state is given by the last entry and by the header.
 
@@ -521,11 +521,45 @@ Modified versioned files: `scripts/reference_guard.py`, `scripts/reference_test.
 
 Required approvals: commit, push and pull request (first run and first execution of `sudo`).
 
+### Reference CI, R1 — integration, validation and closure of Step 24.5 (8 December 2026)
+
+Each operation was separately authorized by the user.
+
+| Event | Outcome |
+|---|---|
+| Final review of R1 | Positive (reported by the user): 6 items of the incremental export, the checksums of the 3 corrected files and the 19 new synthetic tests |
+| Branch and commit | `feature/ci-reference-r1` from `1dca3c9`; commit `ba4fcc2b35d6abbc77ba11092197068738a0bf5f` "Add isolated reference CI test selection" with nine files, equal to the reviewed versions, sole author and committer with the noreply identity; branch pushed |
+| Pull request #3 | `Coordination CI` run `48038876976`, `Reference CI` run `48038876972` |
+| Integration | `main` fast-forwarded to `ba4fcc2`, without merge commit or rewrite, and pushed to `origin/main` |
+| After integration | `Coordination CI` run `48040665403` on `main`; `Reference CI` run `48042519628`, manual dispatch on `main` |
+
+Verified independently by ChatGPT (reported by the user); the runs were not observed by the implementing session. All four succeeded at the first attempt, without artifacts.
+
+- `Coordination CI`: 109 synthetic tests, 18 guard hook tests and the 4 specification checks passed.
+- `Reference CI`, in each of its two runs: A 28 of 28, B 18 of 18, C 18 of 18 (64 executions of 46 distinct upstream tests); reconstruction, provenance, compatibility smoke and isolation verified in the three environments.
+
+For these runs this resolves the points not verifiable locally: `sudo`, `unshare`, `ip` and `setpriv` on the runner, the isolation checks against real namespaces, the real pytest hooks, the guard with the runner's directory layout and the acceptance of the workflow by Actions.
+
+Limits:
+
+- Technical validation only. It is not functional validation or scientific validation of the baseline, which remain Step 25.
+- Definition-level tests selected for safety, not full upstream coverage: no task or workflow execution, staging transfer, scheduler, container, SSH, LLM, agentic, assistant or browser coverage.
+- Neither the namespaces nor the Python guard is a complete filesystem sandbox: native code is not observed, the filesystem is not isolated, and filesystem sockets accessible to the user remain reachable.
+- `sudo` is used on the ephemeral GitHub-hosted runner only, to create the namespaces and drop privileges.
+- Results refer to the reconstructed environments, not to the workstation ones; no binary reproducibility. Build-backend pins stay provisional.
+- Runs on one date do not establish later success. Nothing runs on a schedule, and the path filters do not cover every input of `Reference CI`.
+
+Step 24.5 is completed. Its three feature branches are kept. Whether Actions is enabled on the forks is still unverified and must be checked before any push to them. Manual dispatch of `Coordination CI` has not been exercised.
+
+Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `environments/README.md` (uncommitted). No code or workflow change, test execution, commit, push, new run, backup or removal in this activity. Review export `exports/step24-5-r1-closure-docs-review.md` (local, ignored).
+
+Required approvals: commit and push of this documentation; Step 24.6.
+
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
 |---|---|---|---|
-| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history. Step 24.4 closure: commit "Record Step 24.4 Phases 5-6 and close testing" on top of `d053510`. Step 24.5: `6d1f3e9` "Add lightweight coordination CI workflow" on top of `88a9456`; `feature/ci-coordination` kept at the same commit. Reference CI R0: `39e27c8` "Add reference environment reconstruction CI" on top of `e8fb8f1`; `feature/ci-reference` kept at the same commit |
+| `simoneperrotta001/dagonstar-adaptive-workflows` (public) | `.` | `main` → `origin/main` | Step 24.1–24.3 commit "Complete isolated reference environments and smoke validation" on top of `871572f`. SHAs refer to the rewritten history. Step 24.4 closure: commit "Record Step 24.4 Phases 5-6 and close testing" on top of `d053510`. Step 24.5: `6d1f3e9` "Add lightweight coordination CI workflow" on top of `88a9456`; `feature/ci-coordination` kept at the same commit. Reference CI R0: `39e27c8` "Add reference environment reconstruction CI" on top of `e8fb8f1`; `feature/ci-reference` kept at the same commit. Reference CI R1: `ba4fcc2` "Add isolated reference CI test selection" on top of `1dca3c9`; `feature/ci-reference-r1` kept at the same commit |
 | `simoneperrotta001/dagonstar`, upstream `DagOnStar/dagonstar` | `dagonstar/` | `main` → `origin/main` | HEAD `c5ae84a`, clean |
 | `simoneperrotta001/DAGonWeb`, upstream `DagOnStar/DAGonWeb` | `DAGonWeb/` | `main` → `origin/main` | HEAD `efcf77b`, clean |
 
@@ -570,4 +604,4 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 2. Check the state with `git status -sb` in the three repositories. Expected: coordination `main` clean and aligned with `origin/main`, at the commit "Record Step 24.4 Phases 5-6 and close testing" or later; `dagonstar` clean at `c5ae84a`; `DAGonWeb` clean at `efcf77b`.
 3. Check the environments without reinstalling or repeating any smoke, from the workspace root, for each `<id>` of `dagonstar-c5ae84a`, `dagonweb-baseline-efcf77b` and `dagonweb-integrated-c5ae84a`: `/usr/bin/python3.12 -I -B scripts/environment_record.py verify environments/<id>/record.json`. Then `python3 -B scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json`.
 4. Keep unchanged the local, ignored inputs of `verify`: `venvs/` (A uses `dagonstar-c5ae84a-attempt2`; `dagonstar-c5ae84a` is the preserved failed attempt), `exports/evidence/step24/` and `exports/proposals/` (script hashes are recorded in the manifests). They are not published and exist only on the workstation. The temporary directories listed in the `created-paths.txt` files are not inputs. Remove nothing without approval; selective cleanup belongs to Step 24.6.
-5. Step 24.4 is completed; continue Step 24.5 (CI/CD) only as explicitly authorized (see its section above), and keep the local evidence under `exports/evidence/step24/testing/` and `cicd/`. Testing constraints that stay recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.
+5. Steps 24.4 and 24.5 are completed; start Step 24.6 only as explicitly authorized, and keep the local evidence under `exports/evidence/step24/testing/` and `cicd/`. Testing constraints that stay recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.

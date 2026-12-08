@@ -187,6 +187,10 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | All capability sets are dropped; identity, groups, capabilities, `no_new_privs` and namespace separation are verified by inspection before tests; no fallback without isolation | User instruction |
 | Executed identifiers must equal the selection; expected failures, unexpected successes, xfail, xpass and deselection are rejected | User instruction |
 | The Python guard is documented as not being a complete filesystem sandbox | User instruction |
+| The guard denies every bind other than a loopback ephemeral one, and a run is accepted only if its guard log is exactly the Phase 4 bind | Correction required by the independent review of the implementation |
+| `sudo` stays in `reference_test.py`, invoked by the workflow step | User approval after review |
+| `feature/ci-reference-r1` integrated into `main` by fast-forward at `ba4fcc2`, without merge commit; the branch is kept | User authorization after the pull request #3 runs |
+| `Reference CI` R1 and Step 24.5 accepted as completed. Technical validation only, not functional or scientific validation of the baseline (Step 25). Step 24.6 is the next activity and is not authorized | Independent ChatGPT verification of runs `48038876976`, `48038876972`, `48040665403` and `48042519628`, reported by the user, 8 December 2026 |
 
 ## Proposals and open issues
 

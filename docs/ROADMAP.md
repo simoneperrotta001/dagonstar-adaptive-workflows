@@ -16,7 +16,7 @@ Every step requires the user's explicit authorization. Detailed acceptance crite
 | 21 | Skills, hooks, rules and granular permissions | Completed on 4 December 2026 |
 | 22 | Compaction, memory, models and Pro quota optimization | Completed on 4 December 2026, approved |
 | 23 | Selective synchronization with ChatGPT: direct review of published commits on GitHub, selective sharing of uncommitted changes, deterministic local test evidence, repository-state reports, confidentiality checks before sharing | Completed on 4 December 2026, approved |
-| 24 | Isolated environments, testing and CI/CD | In progress: 24.1–24.3 completed and approved on 5 December 2026; 24.4 completed on 7 December 2026; 24.5 in progress. Phases below |
+| 24 | Isolated environments, testing and CI/CD | In progress: 24.1–24.3 completed and approved on 5 December 2026; 24.4 completed on 7 December 2026; 24.5 completed on 8 December 2026; 24.6 not started. Phases below |
 | 25 | Study and validation of the original baseline | Not started |
 
 ## Step 24 phases
@@ -27,8 +27,8 @@ Every step requires the user's explicit authorization. Detailed acceptance crite
 | 24.2 | Design of environments, testing and CI | Completed, reviewed with corrections |
 | 24.3 | Reference environments A, B and C, constraints and provenance manifests, import-level smoke validation | Completed on 5 December 2026, approved. Full functional baseline validation not included |
 | 24.4 | Testing | Completed on 7 December 2026: Phases 1–6 reviewed through exported evidence; 193 successful executions of 156 distinct tests, selected tests only, mock scheduler. Full functional and scientific baseline validation not included (Step 25) |
-| 24.5 | CI/CD, including the decision on reusable CI test infrastructure | In progress: design reviewed and `Coordination CI` completed and validated on 7 December 2026. `Reference CI` R0 (reconstruction and provenance of A, B and C) completed and technically validated on 7 December 2026, not a functional validation; R1 (46 selected upstream tests on the R0 environments) implemented locally on 8 December 2026, awaiting review, never run |
-| 24.6 | Final consolidation, including the selective preservation and cleanup of local exports: inventory with checksums, preservation of the inputs needed to verify the environments and of the evidence behind decisions, private backup, then removal only of the approved items | Not started |
+| 24.5 | CI/CD, including the decision on reusable CI test infrastructure | Completed on 8 December 2026: `Coordination CI`; `Reference CI` R0 (reconstruction and provenance of A, B and C) and R1 (46 selected upstream tests, in isolation on the hosted runner). Technical validation only, not functional or scientific baseline validation (Step 25) |
+| 24.6 | Final consolidation, including the selective preservation and cleanup of local exports: inventory with checksums, preservation of the inputs needed to verify the environments and of the evidence behind decisions, private backup, then removal only of the approved items | Next activity, not authorized |
 
 ## Subsequent scientific phases
 
