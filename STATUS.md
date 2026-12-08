@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 8 December 2026  
-**Current state:** Steps 14–24 completed. Step 24 (isolated environments, testing and CI/CD) closed on 8 December 2026 after a positive independent review of Step 24.6.3 (reported by the user): reference environments A, B and C, controlled testing (193 successful executions of 156 distinct tests), `Coordination CI` and `Reference CI` (technical validation), and selective cleanup of local evidence after a verified private backup. Full functional and scientific baseline validation remains pending under Step 25.  
-**Next action:** Step 25 (study and validation of the original baseline), not yet authorized.
+**Current state:** Steps 14–24 completed. Step 24 (isolated environments, testing and CI/CD) closed on 8 December 2026 after a positive independent review of Step 24.6.3 (reported by the user): reference environments A, B and C, controlled testing (193 successful executions of 156 distinct tests), `Coordination CI` and `Reference CI` (technical validation), and selective cleanup of local evidence after a verified private backup. Full functional and scientific baseline validation remains pending under Step 25. Steps 25.1 (preflight and preliminary static mapping), 25.2 (focused static study of task definition and validation) and 25.3 (static study of assisted creation) completed and approved on 8 December 2026. They are a static study, not experimental validation.  
+**Next action:** Step 25.4 (validation protocol design), not authorized. Steps 25.5 and 25.6 are not authorized.
 
 ## Completed steps
 
@@ -594,6 +594,69 @@ The review of the corrected script was positive (reported by the user). Authoriz
 Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md` (uncommitted). Forks, environments, branches, workflows, audit and protected configuration unchanged. Evidence in `exports/evidence/step24/consolidation/` and export `exports/step24-6-3-final-review.md` (local, ignored); these later files are not in the backup.
 
 Required approvals: commit and push of this documentation; Step 25.
+
+## Step 25 — Study and validation of the original baseline
+
+### 25.1 — Preflight and preliminary architectural mapping (8 December 2026)
+
+Authorization (user): Step 25 is started, limited to inspection, study and protocol design; this session covers Step 25.1 only. Not authorized: Step 25.2 and later, adaptive strategies, experiments, upstream imports, tests or execution, installations, network access, commit and push.
+
+Objective: verify the starting state and map the components relevant to assisted workflow creation (Objective 1) and the AI task types.
+
+| Check | Outcome |
+|---|---|
+| Repositories | Coordination `main` at `ccb0af9`, DAGonStar `c5ae84a`, DAGonWeb `efcf77b`, all clean before this activity and matching their remote-tracking refs (no fetch); baseline tags and `v3.0.0` (`f62ceea`) as recorded; no extra worktree |
+| Environments | `environment_record.py verify` for A, B, C and the derivation check of C, all exit 0; no reinstallation or smoke |
+
+Completed: static reading of selected sources of both forks, after reading their `AGENTS.md`; inventory of upstream tests, examples, documentation and Step 24 evidence; a local report with proposed focus for 25.2 and 25.3. Its findings are static, unreviewed and not published.
+
+Modified versioned files: this file only (uncommitted). Forks, environments, harnesses and agent configuration unchanged. No upstream tests were run. Report and preflight record in `exports/evidence/step25/phase1/`, review export `exports/step25-1-review.md` (local, ignored).
+
+Open: `docs/ROADMAP.md` still lists Step 25 as not started (not in this authorization); the open questions of the report.
+
+Required approvals at that time: independent review and user indication before Step 25.2; commit and push of this record.
+
+Review (reported by the user): the independent ChatGPT review of 25.1 was positive, after verifying the export SHA-256, the digests of its contents, the applicability of the STATUS diff and the main findings against the published code. The user approved it. Clarifications were applied to the local report; the reviewed export is preserved unchanged.
+
+### 25.2 — Focused baseline study (8 December 2026)
+
+Authorization (user): targeted static study only, of workflow and task definition, validation and configuration, LLM and Agentic tasks, and their integration in workflows created through DAGonWeb, with priority to Objective 1. Not authorized: Step 25.3, imports, tests, collection, examples, experiments, servers, installations, LLM calls, network access, changes to forks, environments, safeguards or agent configuration, branches, worktrees, commit, push and cleanup.
+
+For this study B is the reference for characterising assisted creation, A for the engine and C for integrated compatibility. This does not decide the baselines of a future scientific comparison.
+
+Completed: static reading of selected sources, upstream documentation and tests and parts of the upstream agentic audit; local report on definition contracts, validation boundaries, implications for assisted creation, existing evidence and open questions. Its findings are static, unreviewed and not published.
+
+Verification: lightweight repository check only (forks clean at `c5ae84a` and `efcf77b`, coordination at `ccb0af9` with the uncommitted 25.1 record); the environment verifications of 25.1 were not repeated. No tests were run.
+
+Modified versioned files: this file and `docs/ROADMAP.md` (uncommitted). Local reports in `exports/evidence/step25/`, review export `exports/step25-2-review.md` (ignored).
+
+Open: the validation questions of the report.
+
+Required approvals at that time: independent review and user indication before Step 25.3; commit and push of this documentation.
+
+Review (reported by the user): the independent ChatGPT review of 25.2 was positive, with non-blocking clarifications, applied to the local reports. The reviewed export is preserved unchanged.
+
+New division of Step 25 (user): 25.3 assisted creation study; 25.4 validation protocol design; 25.5 controlled experimental validation; 25.6 baseline analysis and consolidation. The earlier proposals for the content of later phases are superseded.
+
+### 25.3 — Assisted creation study (8 December 2026)
+
+Authorization (user): static study of assisted workflow creation in DAGonWeb, from the user request to generation, change, validation, application and saving, with B as the original reference. Not authorized: Steps 25.4–25.6, tests, imports, workflows, servers, LLM calls, installations, changes to forks or environments, branches, commit and push.
+
+Completed: static reading of the assistant, editor and related templates; local report on model context, tools and interaction, error feedback, task information, human intervention, observable data and questions for 25.4. Its findings are static, unreviewed and not published.
+
+Verification: essential Git state only (forks clean at `c5ae84a` and `efcf77b`, coordination at `ccb0af9` with the uncommitted Step 25 records); environment verifications not repeated. No tests were run.
+
+Modified versioned files: this file and `docs/ROADMAP.md` (uncommitted). Local reports in `exports/evidence/step25/`, review export `exports/step25-3-review.md` (ignored).
+
+Required approvals at that time: independent review and authorization before Step 25.4; commit and push of this documentation.
+
+### Consolidation of Steps 25.1–25.3 (8 December 2026)
+
+The user approved the positive independent review of Step 25.3, with one clarification applied to the local report. Steps 25.1–25.3 are approved as a static study: no behaviour was verified by execution, and no experimental or scientific validation of the baseline was performed.
+
+Authorized: this record, the update of `docs/ROADMAP.md`, and one commit "Complete Step 25 static baseline study" with these two files, pushed to `origin/main` of the coordination repository. Before editing, both diffs were identical to those of the reviewed export. Local reports, review exports and unpublished findings stay local. No fork, environment or configuration change.
+
+Required approvals: Step 25.4.
 
 ## Repositories
 

@@ -17,7 +17,7 @@ Every step requires the user's explicit authorization. Detailed acceptance crite
 | 22 | Compaction, memory, models and Pro quota optimization | Completed on 4 December 2026, approved |
 | 23 | Selective synchronization with ChatGPT: direct review of published commits on GitHub, selective sharing of uncommitted changes, deterministic local test evidence, repository-state reports, confidentiality checks before sharing | Completed on 4 December 2026, approved |
 | 24 | Isolated environments, testing and CI/CD | Completed on 8 December 2026 (24.1–24.6). Technical validation only. Phases below |
-| 25 | Study and validation of the original baseline | Not started |
+| 25 | Study and validation of the original baseline | In progress since 8 December 2026: inspection, study and protocol design only. 25.1–25.3 completed as a static study, not experimental validation. Phases below |
 
 ## Step 24 phases
 
@@ -29,6 +29,19 @@ Every step requires the user's explicit authorization. Detailed acceptance crite
 | 24.4 | Testing | Completed on 7 December 2026: Phases 1–6 reviewed through exported evidence; 193 successful executions of 156 distinct tests, selected tests only, mock scheduler. Full functional and scientific baseline validation not included (Step 25) |
 | 24.5 | CI/CD, including the decision on reusable CI test infrastructure | Completed on 8 December 2026: `Coordination CI`; `Reference CI` R0 (reconstruction and provenance of A, B and C) and R1 (46 selected upstream tests, in isolation on the hosted runner). Technical validation only, not functional or scientific baseline validation (Step 25) |
 | 24.6 | Final consolidation, including the selective preservation and cleanup of local exports: inventory with checksums, preservation of the inputs needed to verify the environments and of the evidence behind decisions, private backup, then removal only of the approved items | Completed on 8 December 2026: private backup verified, about 1.05 GiB of regenerable files removed, kept evidence unchanged |
+
+## Step 25 phases
+
+| Phase | Activity | Status |
+|---|---|---|
+| 25.1 | Preflight and preliminary architectural mapping (static) | Completed on 8 December 2026, approved |
+| 25.2 | Focused static study of workflow and task definition and validation, including LLM and Agentic tasks | Completed on 8 December 2026, approved |
+| 25.3 | Assisted creation study (static) | Completed on 8 December 2026, approved |
+| 25.4 | Validation protocol design | Not authorized |
+| 25.5 | Controlled experimental validation | Not authorized |
+| 25.6 | Baseline analysis and consolidation | Not authorized |
+
+This division, set by the user on 8 December 2026, supersedes earlier proposals for the later phases.
 
 ## Subsequent scientific phases
 
