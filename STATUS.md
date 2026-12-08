@@ -1,8 +1,8 @@
 # Project status
 
 **Last update:** 8 December 2026  
-**Current state:** Steps 14–23 and 24.1–24.5 completed. Step 24 (isolated environments, testing and CI/CD) in progress, with 24.6 remaining. Step 24.4 (Testing) completed on 7 December 2026: 193 successful upstream test executions of 156 distinct tests. Step 24.5 (CI/CD) completed on 8 December 2026: `Coordination CI` and `Reference CI` (R0 reconstruction and provenance, R1 selected upstream tests in isolation) integrated into `main` at `ba4fcc2b35d6abbc77ba11092197068738a0bf5f` and technically validated. Full functional and scientific baseline validation remains pending under Step 25.  
-**Next action:** Step 24.6 (final consolidation), not yet authorized.
+**Current state:** Steps 14–24 completed. Step 24 (isolated environments, testing and CI/CD) closed on 8 December 2026 after a positive independent review of Step 24.6.3 (reported by the user): reference environments A, B and C, controlled testing (193 successful executions of 156 distinct tests), `Coordination CI` and `Reference CI` (technical validation), and selective cleanup of local evidence after a verified private backup. Full functional and scientific baseline validation remains pending under Step 25.  
+**Next action:** Step 25 (study and validation of the original baseline), not yet authorized.
 
 ## Completed steps
 
@@ -555,6 +555,46 @@ Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `en
 
 Required approvals: commit and push of this documentation; Step 24.6.
 
+## Step 24.6 — Final consolidation (8 December 2026, completed)
+
+### 24.6.1 — Inventory and cleanup planning
+
+Authorized: inventory, dependency analysis, backup and removal proposal, report and export. Checkpoint `c6579c1274bfbd6d2f677ad2efe9ec748e2b47b5`, forks at the baseline SHAs; `Coordination CI` run `48043589963` passed (reported by the user).
+
+Read-only inventory of 43,920 entries under `exports/`. Candidates: 1,064.6 MiB of regenerable source copies and harness shims in test run directories. Verification inputs, harnesses, evidence and review exports are all proposed to stay.
+
+Nothing deleted, copied, compressed or backed up; no installation, test or manifest verification. Modified versioned files: this file (uncommitted). Report and lists in `exports/evidence/step24/consolidation/`, review export `exports/step24-6-1-review.md` (local, ignored).
+
+Required approvals: the removal categories, the backup destination and phase 24.6.2.
+
+### 24.6.2 — Private backup and integrity verification
+
+The 24.6.1 review was positive and the plan approved (reported by the user): only D1 and D2 may be deleted later; O1, K1, K2 and A1–A3 are kept; T1 and everything outside `exports/` are excluded. Authorized: recheck, private backup, verification and a deletion script proposal.
+
+- The approved lists match the reviewed export and all 43,920 inventoried entries are unchanged.
+- One private archive outside the workspace: 24,650,621 bytes, SHA-256 `bb46a1c2f3e8c197f26d90f99c40b74fd969caa163ced3277a23eb9d411aa121`, modes 700/600; 4,273 files, 48 links and 9,791 directories. Controlled extraction matched every path, type, checksum and link target.
+- Deletion script proposed, only syntax-parsed, never executed.
+
+Pending: the second copy on the user's computer. Nothing deleted; no installation, commit or push. Modified versioned files: this file (uncommitted). Record and scripts in `exports/evidence/step24/consolidation/phase2/`, review export `exports/step24-6-2-review.md` (local, ignored).
+
+Required approvals: tests of the deletion script, then the removal itself, and removal of the verification extraction.
+
+The backup review was positive and the user confirmed the second copy on the Mac, verified by SHA-256 (reported by the user). Authorized: corrections and synthetic tests of the deletion script only. The approved archive digest is now fixed in the code and the deletion log is synchronized at every step; 14 synthetic tests passed; the selection is still the 39,609 D1/D2 entries. Limit: verification and removal are not atomic against concurrent writes. The approved plan has not been executed; backup and `verify-extraction/` untouched. Export `exports/step24-6-2-fix1-review.md` (local, ignored).
+
+### 24.6.3 — Selective removal and closure of Step 24
+
+The review of the corrected script was positive (reported by the user). Authorized: one run of the script on the 39,609 D1/D2 entries, checks, removal of `verify-extraction/`, closure documentation and a final export.
+
+- Script, lists and archive checksums verified; no process was using `exports/`.
+- One run, exit 0: 39,609 entries and 4,283 emptied directories removed, equal to the approved list.
+- All kept entries unchanged (4,311 of them also against the approved inventory); `environment_record.py verify` for A, B, C and the derivation check passed.
+- Recovered 1,123,840,000 bytes of disk blocks (about 1.05 GiB). The private backup and its second copy are kept.
+- `verify-extraction/` was verified but **not removed**: the project guard denies recursive deletion outside the project and was not bypassed. Removal is left to the user.
+
+Modified versioned files: this file, `docs/DECISIONS.md`, `docs/ROADMAP.md` (uncommitted). Forks, environments, branches, workflows, audit and protected configuration unchanged. Evidence in `exports/evidence/step24/consolidation/` and export `exports/step24-6-3-final-review.md` (local, ignored); these later files are not in the backup.
+
+Required approvals: commit and push of this documentation; Step 25.
+
 ## Repositories
 
 | Repository | Path | Branch and tracking | Reference |
@@ -603,5 +643,5 @@ The full constraints are in [AGENTS.md](AGENTS.md). The most relevant for the ne
 1. Start at the workspace root. Read `AGENTS.md` (loaded through `CLAUDE.md`), `PROJECT_CONTEXT.md`, this file and `docs/DECISIONS.md`; for fork work, also the fork's `AGENTS.md`.
 2. Check the state with `git status -sb` in the three repositories. Expected: coordination `main` clean and aligned with `origin/main`, at the commit "Record Step 24.4 Phases 5-6 and close testing" or later; `dagonstar` clean at `c5ae84a`; `DAGonWeb` clean at `efcf77b`.
 3. Check the environments without reinstalling or repeating any smoke, from the workspace root, for each `<id>` of `dagonstar-c5ae84a`, `dagonweb-baseline-efcf77b` and `dagonweb-integrated-c5ae84a`: `/usr/bin/python3.12 -I -B scripts/environment_record.py verify environments/<id>/record.json`. Then `python3 -B scripts/environment_spec.py check environments/dagonweb-integrated-c5ae84a/derivation.json`.
-4. Keep unchanged the local, ignored inputs of `verify`: `venvs/` (A uses `dagonstar-c5ae84a-attempt2`; `dagonstar-c5ae84a` is the preserved failed attempt), `exports/evidence/step24/` and `exports/proposals/` (script hashes are recorded in the manifests). They are not published and exist only on the workstation. The temporary directories listed in the `created-paths.txt` files are not inputs. Remove nothing without approval; selective cleanup belongs to Step 24.6.
-5. Steps 24.4 and 24.5 are completed; start Step 24.6 only as explicitly authorized, and keep the local evidence under `exports/evidence/step24/testing/` and `cicd/`. Testing constraints that stay recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.
+4. Keep unchanged the local, ignored inputs of `verify`: `venvs/` (A uses `dagonstar-c5ae84a-attempt2`; `dagonstar-c5ae84a` is the preserved failed attempt), `exports/evidence/step24/` and `exports/proposals/` (script hashes are recorded in the manifests). They are not published and exist only on the workstation. The temporary directories listed in the `created-paths.txt` files are not inputs. Remove nothing without approval. Step 24.6 removed only regenerable source copies and shims from the test run directories.
+5. Step 24 is completed; start Step 25 only as explicitly authorized, and keep the local evidence under `exports/evidence/step24/testing/` and `cicd/`. Testing constraints that stay recorded: no blanket upstream test-suite execution; only reviewed test groups with controlled fixtures; no ipinfo.io requests; no real SSH daemon, Slurm, Docker or Kubernetes tests, `DAGonWeb/tests/test_hpc_sshd.py` included; tests must not change upstream code or the reference environments without approval.

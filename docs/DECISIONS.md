@@ -192,6 +192,16 @@ This log lists decisions and approvals in concise form. Architectural decisions 
 | `feature/ci-reference-r1` integrated into `main` by fast-forward at `ba4fcc2`, without merge commit; the branch is kept | User authorization after the pull request #3 runs |
 | `Reference CI` R1 and Step 24.5 accepted as completed. Technical validation only, not functional or scientific validation of the baseline (Step 25). Step 24.6 is the next activity and is not authorized | Independent ChatGPT verification of runs `48038876976`, `48038876972`, `48040665403` and `48042519628`, reported by the user, 8 December 2026 |
 
+## Decisions taken in Step 24.6 (8 December 2026, approved)
+
+| Decision | Rationale or origin |
+|---|---|
+| Only regenerable material in test run directories is removed: source copies identical to a pinned fork commit and harness-generated shims and links. Verification inputs, harnesses, evidence, review exports and the unused Fabric3 archives are kept; nothing outside `exports/` is part of the removal | Positive independent ChatGPT review of the plan and user approval |
+| One private compressed archive outside the workspace, verified by controlled extraction, with a second copy on the user's computer; no repository or service for backups | User approval; second copy confirmed by the user |
+| Removal by a reviewed script pinned to the approved list and archive digests, with synthetic tests, a synchronized log and no automatic resume | Independent review of the script |
+| The temporary verification extraction is left for the user to remove: the project guard denies recursive deletion outside the project and is not bypassed | Applied during Step 24.6.3 |
+| Step 24 closed. Its results are technical; functional and scientific baseline validation is Step 25, not authorized | Positive independent ChatGPT review of Step 24.6.3, reported by the user, 8 December 2026 |
+
 ## Proposals and open issues
 
 - Explore a modular, reusable solution for adaptive workflow creation, usable independently of the DAGonWeb interface. After studying the original architecture, evaluate placing it in the DAGonStar engine, in DAGonWeb or in an independent module.
